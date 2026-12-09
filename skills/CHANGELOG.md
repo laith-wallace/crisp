@@ -13,6 +13,12 @@ Severity language matches the CRISP framework: P0 (breaking) / P1 (significant) 
 
 ## [Unreleased]
 
+### Next - /crisp-audit 1.5.0 (pack version not bumped yet)
+Source: "Unhobbling agent harnesses" (claude.dev, 8 Dec 2026). Not yet run against `evals/graded`; run `audit-bad-dashboard` and `decisions-suppression` before and after, and compare score and cost.
+- **P1** `/crisp-audit` no longer mandates two sub-agents on every run. It splits Assessment A and B only when independence is at risk (this session built the target, or the codebase would crowd out the design review). Otherwise both run in one context with a new `Method: single-context (<reason>)` header. `DEGRADED` now means a split was called for and could not run. This relaxes the earlier two-sub-agent mandate; revert this bullet's change if the graded evals drop.
+- **P2** `/crisp-audit` Step 0 Slop Check is scoped by target: full for screenshots, Figma links and descriptions; for live code it judges only what the detector can't settle, instead of repeating the scan by hand.
+- **P2** `/crisp-audit` Emotional Journey moved to `references/flow-checks.md` and runs only when the target has a high-stakes moment; otherwise the output carries one `n/a` line. Benchmark list cut to names plus one instruction.
+
 ### 1.15.0 - workflow system: taste rules, finish gate, lessons, Next lines, taste test set, /crisp-brand 1.0.0 (new)
 - **New** `/crisp-brand` asks one question first, website or app, and never guesses. Website: a `/brand` page in the project's stack (logo with clear space and minimum size, colour swatches with contrast and AA pass or fail, type specimens, voice, buttons), reading the project's tokens with zero typed values. App: a tokens file, the core components with every state, and a self-contained `design-system.html` whose token count must equal the token file's. Reads DESIGN.md from /crisp-worlds or /crisp-study; stops with `NO TOKENS` rather than inventing a brand. Listed in the router, README and workflow map; /crisp-worlds and /crisp-study route to it.
 - **New** shared block `taste.md` in 17 design and copy skills (/crisp-3d gets it later): 7 counted taste rules (one client detail per screen, real material first, one system, one bold move per screen, structure that says something true, motion that answers the user, read the taste bank), a table of second-generation copy tells with limits, and an over-correction table. Ideas from Leonxlnx/taste-skill (MIT), rewritten; no text taken.
