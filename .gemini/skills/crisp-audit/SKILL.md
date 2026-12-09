@@ -2,7 +2,7 @@
 name: crisp-audit
 description: "Full CRISP evaluation of a UI design - scores all five dimensions with P0-P3 severity, benchmarks against world-class products, and delivers a prioritised action plan. Use for a thorough design review: 'audit this', 'score this design', 'how good is this UI, really'."
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   checked: "2026-11-22"
   checked-with: "claude-opus-5-5"
 ---
@@ -17,11 +17,12 @@ Analyse the provided design (screenshot, Figma link, description, or live codeba
 
 ## Assessment Orchestration
 
-A full audit runs two independent assessments and synthesises them - never one pass wearing two hats.
+A full audit runs two assessments and synthesises them. Whether they run in separate contexts depends on how much independence this audit needs.
 
 - **Assessment A** (design review) and **Assessment B** (evidence: code inspection + the `crisp detect` scan) are both required for every full audit.
-- Delegate A and B to two isolated sub-agents via the Agent tool whenever one is available. They must not see each other's output or reasoning before both finish. Running them inline in one context is convenient, not permitted, when a sub-agent tool exists - a design director grading their own detector output anchors on it instead of checking it.
-- If no sub-agent/Task tool is exposed in this session, fall back sequentially: finish Assessment A, then Assessment B, then synthesise - and mark the report degraded (see Report header provenance under Output Format). A silent degraded run is a failed audit, not a shortcut.
+- **Split them across two isolated sub-agents when independence is at risk:** this session built or changed the target, or the target is a codebase large enough that reading it would crowd the design review out of context. The two must not see each other's output or reasoning before both finish, because a reviewer who has read the builder's reasoning or the detector's list grades that instead of the screen.
+- **Otherwise run both in this context:** Assessment A first, then Assessment B, then synthesise. Auditing a screenshot, a Figma link, or code this session did not write gains little from a second context and pays for loading the target twice.
+- If a split is called for and no sub-agent tool is exposed in this session, run them in sequence and mark the report degraded (see Report header provenance under Output Format). A silent degraded run is a failed audit, not a shortcut.
 - Only the synthesis step (Output Format) sees both assessments together.
 - Neither assessment gets the builder's change list, plan, or reasons for a choice. Hand each one the target and `.crisp.md`; a reviewer told what a change was meant to do grades the intent, not the screen.
 
@@ -41,7 +42,10 @@ Return this assessment's findings (detector JSON summary + manual evidence) to t
 
 ## Step 0: AI Slop Check
 
-The detector scan in Assessment B now catches most of these tells in code. Run this check regardless - it covers what code can't settle (screenshots, Figma links, judgement calls) and gives Assessment A an independent read to cross-check against Assessment B's findings at synthesis.
+How much of this check to run depends on the target:
+
+- **Screenshot, Figma link or description:** this is the only slop check there is. Run it in full.
+- **Live codebase:** the detector scan in Assessment B settles every tell it has a rule for, and it does so the same way every run. Here, judge only what code can't settle: tells you can see in the rendered surface that have no detector rule, and whether a matched pattern is a real brand decision. Do not hunt the code for tells by hand; that repeats the scan and adds nothing to it.
 
 Before evaluating CRISP dimensions, run a rapid anti-monoculture check. This is a disqualifier, not a dimension - it fires before scoring.
 
@@ -229,28 +233,9 @@ Violation examples:
 
 ## Step 3b: Emotional Journey Check
 
-After scoring the CRISP dimensions, check the emotional arc of the user's experience. This is a short, targeted check - not a full journey map.
+Run this when the target includes a high-stakes moment: a payment, a destructive action, a form submission, or any decision the user can't take back. Load `references/flow-checks.md` for the questions and the violation rules, then fill the Emotional Journey block in the output.
 
-**Peak-end rule**: Users judge an experience primarily by its emotional peak (highest or lowest point) and its ending. A technically competent design can fail if the highest-anxiety moment gets no reassurance, or if the flow ends without confirming success.
-
-Ask:
-- **Where does user anxiety peak?** (Destructive action, payment, form submission, irreversible decision)
-- **Does the design provide reassurance at that exact moment?** (Confirmation copy, undo, preview, progress indicator)
-- **What does the user feel when the flow ends?** (Success state - specific or generic? Any signal of what changed?)
-
-Flag as a violation if:
-- A high-stakes action has no reassurance mechanism (no confirmation, no preview, no undo)
-- The success state is generic ("Done" rather than what specifically changed)
-- The ending leaves the user uncertain about what happened
-
-Add to output:
-```
-### Emotional Journey
-Anxiety peak: [Where in the flow does anxiety spike]
-Reassurance present: [Yes / No - and what form it takes]
-Ending quality: [What the user feels when the flow completes]
-Gap: [Any moment that feels unaddressed - or "None identified"]
-```
+When the target has no such moment (a read-only dashboard, a static marketing section), write `Emotional Journey: n/a (no high-stakes moment)` in the output and move on.
 
 ---
 
@@ -259,11 +244,7 @@ Gap: [Any moment that feels unaddressed - or "None identified"]
 Start with the closest reference, not the whole list. If `.crisp.md` `## Benchmarks` has a `ref:` capture or URL for this surface type, capture it at the same width as the target and put the two side by side. Name the **one biggest difference** first: is the target the emptier, flatter, more boxed, or more crowded of the two? That difference is usually the top Strategic Recommendation.
 
 Then compare against one or more of these exemplars (or the benchmarks from `.crisp.md`):
-- **Stripe**: Clean, trustworthy, progressive disclosure, excellent error handling
-- **Linear**: Minimal, fast, keyboard-native, excellent micro-interactions
-- **Notion**: Flexible, intuitive, powerful yet approachable, great onboarding
-- **Asana**: Task-focused, clear status indicators, seamless collaboration
-- **Slack**: Clear hierarchy, efficient workflows, contextual design
+Stripe, Linear, Notion, Asana, Slack. Pick the one closest to this surface type and name the specific pattern it gets right that the target misses.
 
 <!-- crisp:shared evidence-gate -->
 ## Evidence Gate
@@ -306,13 +287,14 @@ Synthesise Assessment A and Assessment B here - do not just concatenate them. No
 ### Report header provenance
 
 The audit's first line declares how the two assessments were run, so a degraded run is never silent:
-- Dual-agent: `Method: dual-agent (A: <agent-id> · B: <agent-id>)`
-- Degraded: `⚠️ DEGRADED: single-context (<reason, e.g. no sub-agent tool exposed>)`
+- Split: `Method: dual-agent (A: <agent-id> · B: <agent-id>)`
+- One context by choice: `Method: single-context (<reason, e.g. screenshot target, code not written in this session>)`
+- Degraded: `⚠️ DEGRADED: single-context (<why a split was called for, and why it could not run>)`
 
 Structure the audit as:
 
 ```
-Method: dual-agent (A: <agent-id> · B: <agent-id>)
+Method: [one of the three header lines above]
 
 ## CRISP Audit: [Screen/Feature Name]
 
@@ -341,6 +323,7 @@ Anxiety peak: [Where in the flow does anxiety spike]
 Reassurance present: [Yes / No - and what form it takes]
 Ending quality: [What the user feels when the flow completes]
 Gap: [Any moment that feels unaddressed, or "None identified"]
+[Or the single line: Emotional Journey: n/a (no high-stakes moment)]
 
 ### Violations by Priority
 **P0 - Fix immediately**
