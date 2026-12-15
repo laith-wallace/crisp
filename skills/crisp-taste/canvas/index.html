@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · SOURCE NAME</title>
+<!-- Fonts: one <link> here, open-licence faces only. Never link the source's own font files. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root {
+    /* Values: 4 to 12, named by role, never by the source. Every piece reads these. */
+    --taste-ground: #fafaf7;
+    --taste-ink: #16181d;
+    --taste-ink-soft: #5b5f68;
+    --taste-line: rgba(22, 24, 29, .1);
+    --taste-accent: #1f5eff;
+    --taste-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --taste-radius: 8px;
+    --taste-ease: cubic-bezier(.2, .7, .2, 1);
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+
+<header id="taste-header">
+Source:  REPLACE with the URL or file and the date it was measured
+Feels:   REPLACE with one line, three short clauses
+Rules:   - REPLACE: 3 to 6 rules, one line each, each with a number
+         - REPLACE
+         - REPLACE
+Swaps:   none
+Avoid:   REPLACE with what a capable model would add that this source never does
+Scale:   1:1
+</header>
+
+<!-- Example piece. Replace every template below with the source's own pieces. -->
+<template id="example-button" data-name="Button · primary, hover and press" data-w="420" data-h="180">
+  <style>
+    :host { display: grid; place-items: center; height: 100%; background: var(--taste-ground); }
+    button {
+      font: 500 15px/1 var(--taste-sans); letter-spacing: -0.01em;
+      padding: 12px 18px; border: 0; border-radius: var(--taste-radius);
+      background: var(--taste-ink); color: var(--taste-ground); cursor: pointer;
+      transition: background-color 140ms var(--taste-ease), transform 140ms var(--taste-ease);
+    }
+    button:hover { background: var(--taste-accent); }
+    button:active { transform: translateY(1px); }
+    button:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 3px; }
+  </style>
+  <button type="button">Start a project</button>
+</template>
+
+</body>
+</html>
