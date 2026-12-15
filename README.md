@@ -37,6 +37,7 @@ as the agent works and reports only the problems that edit added.
 | `/crisp-ux-laws`    | Grounds a design argument in cognitive laws (Fitts, Hick, Miller, Jakob, and more) with the specific violation and fix. |
 | `/crisp-unslop`     | The Slop Check for words. Edits prose (landing copy, blog posts, docs, release notes, PR bodies) with the minimum effective edit and a Voice Card that must survive, or detects slop patterns by id with quoted lines - never scores, never claims AI authorship. UI strings stay with `/crisp-copy`. |
 | `/crisp-study`      | Study a reference. Extracts the design DNA of a URL, screenshot, or codebase into a `DESIGN.md` (Google's open token format) with provenance for every token. Study, not clone. |
+| `/crisp-taste`      | Show a reference's taste in code. Rebuilds one URL, image, video or app as a canvas of live pieces (palette, fonts, type scale, its signature moment, key elements with their states, and one new application), with 3 to 6 numbered rules a model would otherwise get wrong. Checked by `crisp taste check`; `--refine` versions it toward the source. |
 | `/crisp-tune`       | Tone dials for a UI that is right but feels wrong: `bolder`, `quieter`, `simpler`, plus VARIANCE, MOTION, and DENSITY dials (1-10). Every move is on-token and checked by the detector. |
 | `/crisp-stress`     | Worst-case data stress test: empty, one item, 1000 items, 200-char names, RTL, emoji, 200% zoom, 320px, slow network, +40% translations. Pass/fail table with P0-P3 fixes. |
 | `/crisp-worlds`     | Visual directions before any code. Shows the category default next to 3 distinct worlds from a curated library of 30, in a local picker with a Build this button. The pick becomes a linted `DESIGN.md`. |
@@ -232,6 +233,7 @@ are grounded in your specific context, not generic advice.
 /crisp-brief       ->  structures your idea into a .brief.md
 /crisp-research    ->  competitor patterns, anti-patterns, brief gaps
 /crisp-study       ->  DESIGN.md from a reference URL, screenshot, or codebase (optional)
+/crisp-taste       ->  live code canvas of a reference's taste, saved to the taste bank (optional)
 /crisp-worlds      ->  category default vs 3 visual worlds in a picker, pick one (optional)
 /crisp-brand       ->  asks website or app: a /brand page, or a design system + design-system.html
 /feature-design    ->  user flows + component decisions, reads .crisp.md + .brief.md

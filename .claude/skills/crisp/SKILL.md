@@ -19,6 +19,7 @@ One place to find the right CRISP skill. Read the user's situation, name the mat
 | Scope | `/crisp-brief` | A request is vague - converts it into a `.brief.md` with success criteria and scope boundaries |
 | Research | `/crisp-research` | Before designing - competitive patterns, anti-patterns, dimension risks, writes `.research.md` |
 | Research | `/crisp-study` | A URL, screenshot, or codebase has a look worth learning from - extracts its design DNA into a `DESIGN.md` with provenance |
+| Research | `/crisp-taste` | A reference's look should be shown, not described - rebuilds its palette, fonts, type scale, signature moment and key elements as a live code canvas in the taste bank |
 | Direction | `/crisp-worlds` | Nothing has a look yet - shows the category default plus 3 distinct visual worlds in a local picker; the chosen one becomes a `DESIGN.md` |
 | Direction | `/crisp-brand` | A look is chosen and needs a home - asks website or app first; builds a `/brand` page, or a design system plus `design-system.html` |
 | Design | `/feature-design` | Designing a new feature from a problem statement - reads `.brief.md` and `.research.md` |
@@ -52,6 +53,7 @@ One place to find the right CRISP skill. Read the user's situation, name the mat
 | "grade this", "quick look" | `/crisp-review` | `/crisp-audit` (that is the full /50 score) |
 | "make it bolder", "tone it down" | `/crisp-tune` | `/crisp-redesign` (that changes identity) |
 | "show me directions" before anything exists | `/crisp-worlds` | `/crisp-variants` (that varies one component in code) |
+| "in the style of X", "capture the taste of" | `/crisp-taste` | `/crisp-study` (that writes tokens, not live pieces) |
 | "brand page", "design system", "showcase our components" | `/crisp-brand` | `/crisp-worlds` (that picks the look; brand builds with it) |
 | "let me click on it and tell you" | `/crisp-live` | `/crisp-variants` |
 | "prove it works" | `/crisp-evidence` | `/crisp-proof` (that is before/after visuals) |
@@ -82,4 +84,4 @@ If no `.crisp.md` exists yet, suggest `/crisp-teach` first - every skill above r
 
 The design detector runs without being asked once its hooks are installed (plugin installs get them automatically; the npm installer offers them). After each UI file edit it reports only the issues that edit added. Before the agent stops, the finish gate blocks on new P0/P1 findings, on a suppression added without a reason of 12+ characters, and on more than 5 suppressions added. It blocks again while the open findings change, up to 3 rounds a turn. Run it by hand with `npx @laith-wallace/crisp detect <path>`.
 
-Every skill reads `.crisp/lessons.md` (the user's past corrections) before it starts, and ends with a `Next:` line naming the skill to run after it. Design skills also read `.crisp/taste-bank/` (fill it with `/crisp-study <url> --bank`). The visual map of this pipeline is `docs/workflow-map.html`.
+Every skill reads `.crisp/lessons.md` (the user's past corrections) before it starts, and ends with a `Next:` line naming the skill to run after it. Design skills also read `.crisp/taste-bank/` (fill it with `/crisp-study <url> --bank`, or with a live canvas from `/crisp-taste <url>`). The visual map of this pipeline is `docs/workflow-map.html`.

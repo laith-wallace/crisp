@@ -13,6 +13,12 @@ Severity language matches the CRISP framework: P0 (breaking) / P1 (significant) 
 
 ## [Unreleased]
 
+### Next - /crisp-taste 1.0.0 (new), `crisp taste` CLI
+- **New** `/crisp-taste` turns one reference (URL, image, video, app, PDF, object, code) into a canvas of live code pieces in `.crisp/taste-bank/<slug>/`: Source, Palette, Fonts, Type scale, Signature, the medium's own elements with their states, and an Application piece the source never had. A header holds 4 to 12 role-named `--taste-*` values and 3 to 6 one-line rules, each with a number and no coordinates. `--refine` saves versions (v1, v2 ...) with a `decisions.md` that binds later versions, and with no request it uses the source as the brief. Idea from ibelick/skills extract-taste and refine-taste; no code or text taken.
+- **New** `crisp taste init|site|image|pick|crop|check`. `site` captures desktop and phone screens, first-screen hover pairs with what changed, and a digest of type, ink, fills, edges, spacing, transitions and keyframes in use. `image` gives a palette with shares and a labelled grid. `check` runs file checks (required pieces, widths, rules, repeated lines, pictures, reduced motion, focus styles) and rendered checks per piece at rest (fonts loaded, console errors, content cut off, text against the frame, grey boxes), with per-piece shots for comparison.
+- **New** `skills/crisp-taste/canvas/canvas.js`: pannable, zoomable board; each piece in its own shadow root; drag to move, click a name to copy, Pause motion, `?solo=<id>`, and a version strip in refine mode.
+- **P3** `render-check.mjs` exports `loadPlaywright` and `launch` for reuse.
+
 ### Next - /crisp-audit 1.5.0 (pack version not bumped yet)
 Source: "Unhobbling agent harnesses" (claude.dev, 8 Dec 2026). Not yet run against `evals/graded`; run `audit-bad-dashboard` and `decisions-suppression` before and after, and compare score and cost.
 - **P1** `/crisp-audit` no longer mandates two sub-agents on every run. It splits Assessment A and B only when independence is at risk (this session built the target, or the codebase would crowd out the design review). Otherwise both run in one context with a new `Method: single-context (<reason>)` header. `DEGRADED` now means a split was called for and could not run. This relaxes the earlier two-sub-agent mandate; revert this bullet's change if the graded evals drop.

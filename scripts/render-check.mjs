@@ -42,7 +42,7 @@ export function browserScript(select) {
   return `(${collectSnapshot.toString()})(${JSON.stringify({ select: select || null })})`;
 }
 
-async function loadPlaywright() {
+export async function loadPlaywright() {
   const req = createRequire(join(process.cwd(), 'noop.js'));
   for (const name of ['playwright', 'playwright-core']) {
     try {
@@ -54,7 +54,7 @@ async function loadPlaywright() {
   return null;
 }
 
-async function launch(chromium) {
+export async function launch(chromium) {
   try {
     return await chromium.launch();
   } catch (err) {

@@ -65,6 +65,11 @@ if (subcommand === 'worlds') {
   await exitAfterFlush(await runWorlds(subArgs));
 }
 
+if (subcommand === 'taste') {
+  const { runTaste } = await import(join(PKG_ROOT, 'scripts', 'taste.mjs'));
+  await exitAfterFlush(await runTaste(subArgs));
+}
+
 if (subcommand === 'help' || process.argv.includes('--help') || process.argv.includes('-h')) {
   console.log(`@laith-wallace/crisp
 
@@ -76,6 +81,7 @@ if (subcommand === 'help' || process.argv.includes('--help') || process.argv.inc
   crisp design-md lint [file] [--json]    lint a DESIGN.md (tokens, references, contrast)
   crisp design-md diff <old> <new>        token-level diff of two DESIGN.md files
   crisp worlds list|show|picker|serve|choice|to-design-md   visual worlds and the direction picker
+  crisp taste init|site|image|pick|crop|check   measure a reference and check a taste canvas (/crisp-taste)
   crisp critique slug|write|trend    per-surface review history in .crisp/critique/
   crisp doctor [--fix]                check .crisp.md and .crisp/config.json for drift
   crisp live start|next|respond|status|stop   dev-only in-page toolbar that sends edits to your agent
