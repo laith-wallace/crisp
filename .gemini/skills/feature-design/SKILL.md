@@ -109,7 +109,7 @@ For each key UI element in the flow, document:
 
 **Invariants** are rules that must hold no matter which path the user takes. Write each one so a test or a reviewer can check it. Good: "A product with at least one sale can be hidden, never deleted." Bad: "Data stays consistent." Aim for 3-7; if you have none, the feature has no business rules or you have not found them yet.
 
-**Critical journeys** are the 2-5 end-to-end paths that must work for the feature to count as done: the main happy path, the most common failure, and any path that touches an invariant. Each gets a pass condition someone else could check, so `/crisp-evidence` or a test can prove it later.
+**Critical journeys** are the 2-5 end-to-end paths that must work for the feature to count as done: the main happy path, the most common failure, and any path that touches an invariant. Each gets a pass condition someone else could check, so `/crisp-proof --runtime` or a test can prove it later.
 
 ## Step 6: Open Questions
 

@@ -6,7 +6,7 @@ Every case is a directory holding a `prompt.md` (frontmatter = run limits, body 
 
 | Folder | Cases | What it measures |
 |---|---|---|
-| `triggering/<skill>/` | 32 | A natural request (no skill name in it) makes Claude invoke that skill. One free `tool_used: Skill` grader each |
+| `triggering/<case>/` | 35 | A natural request (no skill name in it) makes Claude invoke that skill. One free `tool_used: Skill` grader each |
 | `negative/<name>/` | 5 | Ordinary coding requests where no CRISP skill may fire. `tool_used` with `min: 0`, `max: 0`, `arm: both` |
 | `graded/<name>/` | 12 | Output quality: 7 regression fixtures from `tests/fixtures/` graded against `tests/expected/`, plus 5 `taste-*` cases graded against `skills/_shared/taste.md` |
 
@@ -85,6 +85,7 @@ node scripts/gallery.mjs evals/results/<timestamp> --out gallery
 - `crisp` (router) sets `disable-model-invocation: true`, so Claude cannot pick it on its own. Its triggering case is tagged `model-invocation-disabled` and will score 0 until that flag changes. It stays in the suite as a record of the intended trigger phrasing.
 - `crisp-teach` no longer sets the flag, so its triggering case is a normal case and should pass.
 - `crisp-study`, `crisp-tune`, `crisp-stress`, and `crisp-variants` are tagged `new-skill` so they can be run on their own while their descriptions settle.
+- `crisp-study-canvas` and `crisp-proof-runtime` are second cases for the merged skills: the old `/crisp-taste` and `/crisp-evidence` requests must now pick `crisp-study` and `crisp-proof`.
 - `crisp-study` and `crisp-variants` need network or write access to do their work. Their triggering grader only checks that the skill was chosen, so no grant is needed.
 
 ## Add a case

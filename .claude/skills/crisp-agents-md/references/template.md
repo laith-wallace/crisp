@@ -17,7 +17,7 @@ Every task in this repo moves through six beats. Each beat names the skill that 
 1. **Isolate - {{`/crisp-isolate`}}.** Every task starts in its own worktree and branch cut from `origin/{{default_branch}}`, after a scope check against open PRs and other agents' uncommitted work. Never build on `{{default_branch}}`. {{fallback: One branch per task. Check `gh pr list` for overlap first.}}
 2. **Scope - {{`/crisp-brief`}}.** When the request is vague, write `.brief.md` with an observable done-condition and scope boundaries before touching code. A clear bug fix skips this beat. {{fallback: Restate the task as one sentence plus a done-condition.}}
 3. **Build - {{`/crisp-structure`}}.** Actions own the why and when; a service layer owns the how, with explicit inputs and structured returns. Ask it where new code belongs before writing it. {{UI extras: `/feature-design` for new UI features, `/crisp-copy` for any user-facing string.}} {{fallback: Smallest change that passes the checks. No duplicated mechanics.}}
-4. **Prove - {{`/crisp-evidence`}}.** Run the checks below, then record runtime proof: drive the app live, annotate each assertion passed / failed / untested, and keep `report.md` and `manifest.json` for the PR. Capture the before state while the bug still reproduces. {{ffmpeg line: "ffmpeg is installed; the recorder captures video" or "ffmpeg is not installed; the recorder falls back to numbered screenshots. Install with `brew install ffmpeg`."}} {{UI extra: `/crisp-a11y` where inputs or forms changed.}}
+4. **Prove - {{`/crisp-proof --runtime`}}.** Run the checks below, then record runtime proof: drive the app live, annotate each assertion passed / failed / untested, and keep `report.md` and `manifest.json` for the PR. Capture the before state while the bug still reproduces. {{ffmpeg line: "ffmpeg is installed; the recorder captures video" or "ffmpeg is not installed; the recorder falls back to numbered screenshots. Install with `brew install ffmpeg`."}} {{UI extra: `/crisp-a11y` where inputs or forms changed.}}
 5. **Ship - {{`/crisp-proof`, then `/crisp-loop`}}.** Put before and after pairs with grades on both sides in the PR body. Run the review-fix-review loop until the target grade with zero P0. {{UI extra: `/crisp-production-ready` for launch-tagged work.}} Finish by presenting the PR URL. {{fallback: Plain-language PR body: what changed, how it was tested, risks.}}
 6. **Write - {{`/crisp-unslop`}}.** Run it over anything a person will read before you commit, post, or send it: commit messages, PR title and body, README and doc edits, code comments, the closing reply. Apply it to text you wrote or changed, never to prose you did not touch. {{fallback: No em dashes, no filler openers, no recap endings, active voice, sentence-case headings.}}
 <!-- crisp-agents-md:end workflow -->
@@ -36,7 +36,7 @@ Every task in this repo moves through six beats. Each beat names the skill that 
 
 1. Keep changes limited to the assigned task.
 2. Run every command in Commands & checks. All must pass.
-3. Assemble the evidence captured along the way: the `/crisp-evidence` report and the `/crisp-proof` before and after pairs.
+3. Assemble the evidence captured along the way: the `/crisp-proof --runtime` report and the `/crisp-proof` before and after pairs.
 4. Commit with a clear message, rebase onto the latest `origin/{{default_branch}}`, and rerun the checks.
 5. Push with `git push -u origin <branch>`. After rebasing an already-pushed branch, `--force-with-lease`.
 6. Open the PR. The body states what changed, how it was tested with evidence for every claim, before and after proof, and any risks or follow-up work. Run the title and body through the Write beat before posting.
@@ -83,7 +83,7 @@ Names only. Values are never written here. {{If no example file: <!-- TODO: no .
 
 | Skill | Source |
 |---|---|
-| {{`crisp-isolate`, `crisp-brief`, `crisp-structure`, `crisp-evidence`, `crisp-proof`, `crisp-loop`, `crisp-unslop`, and any UI extras found}} | `@laith-wallace/crisp` - `npx skills add laith-wallace/crisp` |
+| {{`crisp-isolate`, `crisp-brief`, `crisp-structure`, `crisp-proof`, `crisp-loop`, `crisp-unslop`, and any UI extras found}} | `@laith-wallace/crisp` - `npx skills add laith-wallace/crisp` |
 | {{other installed skill}} | {{path or package it came from}} |
 <!-- crisp-agents-md:end skills -->
 ```

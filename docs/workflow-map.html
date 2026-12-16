@@ -179,7 +179,7 @@ section { margin-top: 56px; }
       </div>
       <div class="note">
         <h3>Taste bank</h3>
-        <p>Save a great site with <code>/crisp-study &lt;url&gt; --bank</code>, or as a live canvas with <code>/crisp-taste &lt;url&gt;</code>. Design skills read <code>.crisp/taste-bank/</code> before they design and name what they borrow.</p>
+        <p>Save a great site with <code>/crisp-study &lt;url&gt; --bank</code>, or as a live canvas with <code>/crisp-study &lt;url&gt; --canvas</code>. Design skills read <code>.crisp/taste-bank/</code> before they design and name what they borrow.</p>
       </div>
       <div class="note">
         <h3>Taste test set</h3>
@@ -209,8 +209,7 @@ const STAGES = [
   { n: 1, name: "Understand the job", why: "Know what you are building and for whom before you draw anything.", skills: [
     ["/crisp-brief", "both", "The request is vague. Get a .brief.md with the problem, the user, success criteria and scope."],
     ["/crisp-research", "both", "See how others solve it: patterns, anti-patterns and real screens, Mobbin first when connected."],
-    ["/crisp-study", "both", "A site, screenshot or codebase has a look to learn from. Extract it into a DESIGN.md, or add --bank to save it to your taste bank."],
-    ["/crisp-taste", "both", "A look should be shown, not described. Rebuild a reference as a canvas of live code pieces in your taste bank; --refine brings it closer to the source."]
+    ["/crisp-study", "both", "A site, screenshot or codebase has a look to learn from. Extract it into a DESIGN.md, or add --bank to save it to your taste bank. When a look should be shown, not described, add --canvas to rebuild it as live code pieces in your taste bank; --refine brings a canvas closer to the source."]
   ]},
   { n: 2, name: "Pick a direction", why: "Choose the look or the option before you commit to code.", skills: [
     ["/crisp-worlds", "web", "Nothing has a look yet. See the category default plus 3 different visual worlds, then pick one."],
@@ -243,8 +242,7 @@ const STAGES = [
     ["/crisp-live", "both", "Click parts of your running site and say what to change."]
   ]},
   { n: 6, name: "Prove and ship", why: "Show that it works and that it got better, then hand it over.", skills: [
-    ["/crisp-proof", "both", "Before and after screenshots with the change in grade, for the PR."],
-    ["/crisp-evidence", "both", "A recorded run of the live app that proves the change works."],
+    ["/crisp-proof", "both", "Before and after screenshots with the change in grade, for the PR. Add --runtime for a recorded run of the live app that proves the change works."],
     ["/handoff", "feature", "A developer-ready spec: states, tokens, edge cases and an accessibility list."],
     ["/crisp-production-ready", "both", "Pre-launch audit through 24 lenses, ending in an HTML fix playbook."]
   ]}
@@ -270,7 +268,7 @@ const STUCK = [
   ["“It works but does not look like the reference”", "/crisp-loop --target-image", "/crisp-loop grade mode counts faults, not looks"],
   ["“The copy sounds like AI”", "/crisp-unslop", "/crisp-copy is for buttons and errors"],
   ["“Fix this error message”", "/crisp-copy", "/crisp-unslop is for long prose"],
-  ["“Prove it works”", "/crisp-evidence", "/crisp-proof is before and after pictures"],
+  ["“Prove it works”", "/crisp-proof --runtime", "/crisp-proof alone is before and after pictures"],
   ["“Make a brand page” or “build our design system”", "/crisp-brand", "/crisp-worlds picks the look; brand builds with it"],
   ["“Build a 3D website”", "/crisp-3d", "/crisp-design-eng is one effect inside a page"],
   ["“Make it awwwards-level” or “score my site like a jury”", "/crisp-awwwards", "/crisp-3d is a site made of one 3D scene; /crisp-funnel is built to convert"],

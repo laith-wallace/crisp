@@ -60,7 +60,7 @@ Run the phases in order. Each phase writes a file the next phase reads. Skip a p
 | Phase | Skill | Writes | The next phase needs |
 |---|---|---|---|
 | 1 Brief | `/crisp-brief` | `.brief.md` | Who visits, what they must feel, the pages, the one action |
-| 2 References | `/crisp-research`, or `/crisp-taste` per reference | `.research.md` | 2 references, each seen, one idea taken from each |
+| 2 References | `/crisp-research`, or `/crisp-study --canvas` per reference | `.research.md` | 2 references, each seen, one idea taken from each |
 | 3 Direction | this skill | `.crisp/awwwards/direction.md` | Six lines and the budgets, approved by the user |
 | 4 System | `/crisp-worlds --refs`, or `/crisp-study` for an existing brand | `DESIGN.md` | Type, colour roles, grid, spacing, one easing curve |
 | 5 Signature | this skill | `.crisp/awwwards/signature.md` | Trigger, phases, timing, phone version, still version |

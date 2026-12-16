@@ -51,7 +51,7 @@ grep -hoE '^[A-Z][A-Z0-9_]+=' .env.example .env.sample .env.template 2>/dev/null
 ls AGENTS.md CLAUDE.md .crisp.md .cursor/rules 2>/dev/null
 grep -c 'crisp-agents-md:begin' AGENTS.md 2>/dev/null                              # managed markers present?
 grep -n '^## ' ~/.claude/CLAUDE.md 2>/dev/null                                      # global rules other agents cannot see
-command -v ffmpeg >/dev/null && echo 'ffmpeg present' || echo 'ffmpeg absent'      # /crisp-evidence recorder
+command -v ffmpeg >/dev/null && echo 'ffmpeg present' || echo 'ffmpeg absent'      # /crisp-proof --runtime recorder
 ```
 
 Never open `.env`, `.env.local`, or any file that holds values. Names come from example files only. If no example file exists, the Environment section becomes a TODO.
@@ -65,7 +65,7 @@ Every task in the generated file moves through the same beats. This is the house
 | **Isolate** | `/crisp-isolate` | Own worktree and branch from `origin/<default>` after a scope check against open PRs and other agents' uncommitted work | "One branch per task from `origin/<default>`. Never build on `<default>`. Check open PRs for overlap first." |
 | **Scope** | `/crisp-brief` | Only when the request is vague - writes `.brief.md` with success criteria and scope. A clear bug fix skips this beat | "Restate the task as one sentence plus an observable done-condition before editing" |
 | **Build** | `/crisp-structure` | Actions own the why and when, a service layer owns the how. Decides where new code goes and flags copy-pasted mechanics | "Smallest change that passes the checks. Match the surrounding code. No duplicated mechanics." |
-| **Prove** | `/crisp-evidence` | Runtime proof: recorded session with passed / failed / untested assertions, `report.md` and `manifest.json` for the PR. Capture the before while the bug still reproduces | "Run the checks. Capture before and after evidence while the bug still reproduces." |
+| **Prove** | `/crisp-proof --runtime` | Runtime proof: recorded session with passed / failed / untested assertions, `report.md` and `manifest.json` for the PR. Capture the before while the bug still reproduces | "Run the checks. Capture before and after evidence while the bug still reproduces." |
 | **Ship** | `/crisp-proof`, then `/crisp-loop` | Before and after pairs with grades on both sides in the PR body, then review-fix-review until the target grade with zero P0 | "Plain-language PR body: what changed, how it was tested, risks. Present the PR URL." |
 | **Write** | `/crisp-unslop` | Runs over every human-facing text before it ships: commit messages, PR title and body, doc edits, the closing reply | "No em dashes, no filler openers, no recap endings, active voice." |
 
@@ -73,7 +73,7 @@ UI extras, added to the beat when the repo has a UI and the skill is installed: 
 
 Non-UI repos (CLI, API, library) keep all six beats and drop only the UI extras. Say which applies in the intro line of the Workflow section.
 
-Recorder note for Prove: `/crisp-evidence` records video only when `ffmpeg` is on the machine. Check with `command -v ffmpeg`. When absent, the file says so and names the screenshot fallback, so the agent does not stall on a missing tool.
+Recorder note for Prove: `/crisp-proof --runtime` records video only when `ffmpeg` is on the machine. Check with `command -v ffmpeg`. When absent, the file says so and names the screenshot fallback, so the agent does not stall on a missing tool.
 
 ## Step 2 - Ask only for decisions
 

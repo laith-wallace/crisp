@@ -1,12 +1,12 @@
 ---
 name: crisp-proof
-description: Visual proof that a design change did what it claims - before/after screenshot pairs across states and breakpoints (camera stops for 3D and canvas pages, captured from the same camera with time frozen), a PR-ready markdown table, and /crisp-review grades on both sides so the improvement is a measured delta, not a sentence. Use when a PR needs screenshots, 'show me before and after', 'prove the redesign is better', or after /crisp-redesign, /crisp-improve-ui, or /crisp-loop lands changes.
+description: Proof that a change did what it claims, in one of two kinds. Default is visual proof - before/after screenshot pairs across states and breakpoints (camera stops for 3D and canvas pages, captured from the same camera with time frozen), a PR-ready markdown table, and /crisp-review grades on both sides so the improvement is a measured delta, not a sentence. With --runtime (formerly /crisp-evidence) it is runtime proof that a change works - the agent drives the app live while a recorder captures the session with timestamped setup, test_start and assertion annotations (passed, failed, untested), then writes report.md and manifest.json for the PR; headless environments use numbered screenshots and non-UI changes ship measured numbers or output pairs. Use when a PR needs screenshots, 'show me before and after', 'prove the redesign is better', 'prove it works', when reproducing a bug before fixing it, before any PR that says 'tested', or after /crisp-redesign, /crisp-improve-ui, or /crisp-loop lands changes.
 metadata:
-  version: "1.2.0"
+  version: "2.0.0"
   checked: "2026-11-22"
   checked-with: "claude-opus-5-5"
   author: Laith Wallace - FlowConverts
-  adapted-from: vercel-labs/before-and-after skill (workflow only, no vendored code), michaelshimeles/skills evidence-driven-testing, benjitaylor/skills stageshow (MIT - blind review, rendered-frame checks, handover lines)
+  adapted-from: vercel-labs/before-and-after skill (workflow only, no vendored code), michaelshimeles/skills evidence-driven-testing (annotation protocol and guardrails; recorder rewritten as bash), benjitaylor/skills stageshow (MIT - blind review, rendered-frame checks, handover lines)
 ---
 
 # /crisp-proof - Show It, Don't Say It
@@ -14,6 +14,17 @@ metadata:
 A sentence in a PR body that says "improved the empty state" is a claim. Two screenshots side by side are evidence. This skill captures the pair, captures the states and breakpoints the change touched, grades both sides with `/crisp-review`, and writes the whole thing as a table another person can check in ten seconds.
 
 Load `.crisp.md` if it exists - its breakpoints, theme modes, and register decide what the evidence matrix must contain.
+
+## Two kinds of proof
+
+| The claim | Mode | Follow |
+|---|---|---|
+| "It looks better": a design change, a redesign, a PR that needs screenshots | default | this file |
+| "It works": a behaviour, a bug fix, a PR that says "tested", or the old `/crisp-evidence` command | `--runtime` | `references/runtime-mode.md`, in full. Its inputs, protocol, guardrails and report replace the steps below |
+
+A change that claims both gets both: run `--runtime` for the behaviour, then the default mode for the before/after table. When the request could mean either, ask once: "Proof that it looks better (before/after pairs) or that it works (a recorded test run)?"
+
+In runtime mode, read `references/runtime-mode.md` before anything else. Its recorder is `scripts/evidence.sh` in this skill's folder. The Handover Lines and Lessons sections of this file apply to both modes.
 
 ## Hard rules
 
@@ -274,6 +285,8 @@ Append one line to `## History` in `.crisp.md` if it exists. Date from `date +%Y
 <!-- /crisp:shared lessons -->
 
 ## Next step
+
+In runtime mode, use the Next step list in `references/runtime-mode.md`.
 
 End the report with one line, `Next: <command> - <why>`, picked from these by what this run found. It is the report's only next-step line: where the report template above has a **Next:** field or a `Ready for /<command>` line, write this line there instead (a status line such as `Status: Ready for development` stays as it is). Where the report ends with Handover lines, put it directly above them.
 
