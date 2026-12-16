@@ -75,7 +75,14 @@ function createOrUpdateSymlink(linkPath, targetPath) {
   return 'conflict';
 }
 
-let created = 0, updated = 0, skipped = 0, conflicts = 0, errors = 0;
+// Skill names that no longer exist, and the command that replaced each.
+const RETIRED_INTO = {
+  'crisp-taste':    '/crisp-study --canvas',
+  'crisp-evidence': '/crisp-proof --runtime',
+};
+const RETIRED = Object.keys(RETIRED_INTO);
+
+let created = 0, updated = 0, skipped = 0, conflicts = 0, errors = 0, removed = 0;
 
 console.log(`\nCRISP install-global - ${SKILLS.length} skills, ${PLATFORMS.length} platforms\n`);
 
@@ -119,8 +126,24 @@ for (const platform of PLATFORMS) {
     }
   }
 
+  // Skills merged into another skill. Remove only this pack's own link to one;
+  // a real folder, or a link that points anywhere else, is left alone.
+  for (const skill of RETIRED) {
+    const linkPath = join(platform.globalDir, skill);
+    const status   = symlinkStatus(linkPath);
+    if (status === 'absent' || status.type !== 'symlink' || status.current !== platform.srcForSkill(skill)) continue;
+    try {
+      unlinkSync(linkPath);
+      console.log(`  - ${linkPath.replace(HOME, '~')} (retired: now part of ${RETIRED_INTO[skill]})`);
+      removed++;
+    } catch (err) {
+      console.error(`  ✗ ${skill}: ${err.message}`);
+      errors++;
+    }
+  }
+
   console.log('');
 }
 
-console.log(`Done: ${created} created, ${updated} updated, ${skipped} already correct, ${conflicts} conflicts, ${errors} errors.\n`);
+console.log(`Done: ${created} created, ${updated} updated, ${skipped} already correct, ${removed} retired links removed, ${conflicts} conflicts, ${errors} errors.\n`);
 if (errors > 0 || conflicts > 0) process.exit(1);

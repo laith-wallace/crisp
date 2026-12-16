@@ -113,7 +113,7 @@ git branch -D <branch-prefix>/<task-name>
 
 ## What comes next
 
-`/crisp-structure` for where the code goes, `/crisp-evidence` while testing it, `/crisp-proof` and `/crisp-loop` before the PR, `/crisp-unslop` on the PR text.
+`/crisp-structure` for where the code goes, `/crisp-proof --runtime` while testing it, `/crisp-proof` and `/crisp-loop` before the PR, `/crisp-unslop` on the PR text.
 
 ## Lessons
 

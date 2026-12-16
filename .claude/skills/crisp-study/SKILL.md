@@ -1,12 +1,12 @@
 ---
 name: crisp-study
-description: Study a reference - a live URL, a screenshot, or the current codebase - and extract its design DNA into a DESIGN.md file in Google's DESIGN.md format (YAML tokens plus prose rationale), with provenance for every token and a lint pass at the end. Use when "study this site", "extract the design system from this URL", "what makes this look good", "turn this screenshot into tokens", "write a DESIGN.md", or before a redesign that should borrow a reference's direction. Interviewing the team for product context belongs to /crisp-teach; competitive pattern research belongs to /crisp-research; applying the tokens to a live surface belongs to /crisp-redesign.
+description: Study a reference - a URL, a screenshot, a video, an app, or the current codebase - in one of two outputs. Default writes its design DNA as a DESIGN.md file in Google's DESIGN.md format (YAML tokens plus prose rationale), with provenance for every token and a lint pass at the end. With --canvas (formerly /crisp-taste) it rebuilds the reference's palette, fonts, type scale, signature moment and key elements as a taste canvas of live, measured code pieces in the taste bank, and --refine versions that canvas toward the source. Use when "study this site", "extract the design system from this URL", "what makes this look good", "turn this screenshot into tokens", "write a DESIGN.md", "capture the taste of this", "build it in the style of X", "make a style canvas", or before a redesign that should borrow a reference's direction. Interviewing the team for product context belongs to /crisp-teach; competitive pattern research belongs to /crisp-research; applying the tokens to a live surface belongs to /crisp-redesign.
 metadata:
-  version: "1.1.0"
+  version: "2.0.0"
   checked: "2026-11-22"
   checked-with: "claude-opus-5-5"
   author: Laith Wallace - FlowConverts
-  adapted-from: workflow inspired by nutlope/hallmark study and superdesign extract-website (no vendored code)
+  adapted-from: workflow inspired by nutlope/hallmark study and superdesign extract-website (no vendored code); canvas mode idea from ibelick/skills extract-taste and refine-taste (canvas of examples, rules with numbers), rewritten for CRISP, no code or text taken
 ---
 
 # /crisp-study - Study, Not Clone
@@ -14,6 +14,18 @@ metadata:
 A reference is useful for the decisions behind it: the type scale, the colour ratios, the spacing rhythm, the one radius it commits to. It is useless, and a legal risk, as something to copy. This skill reads a reference, measures what it can, records where every value came from, and writes the result as a DESIGN.md another agent can build from.
 
 The output is **direction to adapt**, never a clone. Every DESIGN.md this skill writes says so in its Overview.
+
+## Two outputs
+
+| The user wants | Mode | Follow |
+|---|---|---|
+| A token file: "study this", "write a DESIGN.md", "extract the design system" | default | this file |
+| The look shown in code: "capture the taste of", "in the style of X", "make a style canvas", or the old `/crisp-taste` command | `--canvas` | `references/canvas-mode.md`, in full. Its steps, rules, stop conditions and report replace the ones below |
+| An existing canvas brought closer to its source | `--canvas --refine` | Refine mode in `references/canvas-mode.md` |
+
+The DESIGN.md is the vocabulary and the canvas is the accent. They can share a source, and one run does one of them. When the request could mean either, ask once: "A token file (DESIGN.md) or a live canvas of pieces?"
+
+In canvas mode, read `references/canvas-mode.md` before anything else. The canvas runtime it copies lives in this skill's `canvas/` folder, and the `crisp taste` CLI does its measuring and checking. The Taste rules and Lessons sections of this file apply to both modes.
 
 Load `.crisp.md` if it exists. Its register and Named Rules decide which extracted values are relevant: a Product-register app studying a Brand-register marketing site takes the type and colour discipline, not the hero layout. Read its `## Decisions` section; a decision that rejects a pattern ("no gradients", "no serif display") means that pattern is recorded under Do's and Don'ts as a Don't, not as a token.
 
@@ -25,6 +37,7 @@ Load `.crisp.md` if it exists. Its register and Named Rules decide which extract
 | "Make ours feel like X" before a redesign | Competitive patterns across many products -> `/crisp-research` |
 | The repo has scattered CSS vars and no single source of tokens | Product, users, register -> `/crisp-teach` (writes `.crisp.md`) |
 | A DESIGN.md exists but drifted from the code | Applying tokens to a surface -> `/crisp-redesign` or `/crisp-tune` |
+| An agent keeps producing generic UI from a reference link -> `--canvas` | No reference, only a mood -> `/crisp-worlds` |
 
 ## Inputs
 
@@ -35,6 +48,7 @@ Load `.crisp.md` if it exists. Its register and Named Rules decide which extract
 | `--pages` | the given URL only | Up to 3 extra URLs on the same site; more pages adds noise, not signal |
 | `--name` | inferred | The `name:` field; never the reference brand's trademark (see rule 4) |
 | `--bank` | off | Bank mode: save the study into the taste bank instead of the project's DESIGN.md. See **Bank mode** under Steps |
+| `--canvas` | off | Canvas mode: a canvas of live code pieces in `.crisp/taste-bank/<slug>/` instead of a token file. Takes `--slug`, `--out` and `--refine`; all of it is in `references/canvas-mode.md` |
 
 ## Steps
 
@@ -247,3 +261,5 @@ End the report with one line, `Next: <command> - <why>`, picked from these by wh
 - A landing or sales page: `/crisp-funnel`
 - An existing UI to restyle: `/crisp-redesign`, or `/crisp-tune` when only the tone changes
 - Saved with `--bank`: the skill in the bank line's `for:` field, or `/crisp` when it says none
+- An agent needs to see the look, not read it: `/crisp-study <same source> --canvas`
+- Canvas mode: use the Next step list in `references/canvas-mode.md`

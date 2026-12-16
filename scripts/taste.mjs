@@ -2,7 +2,7 @@
 /**
  * scripts/taste.mjs
  *
- * `crisp taste` - the measuring and checking half of /crisp-taste.
+ * `crisp taste` - the measuring and checking half of /crisp-study --canvas (was /crisp-taste).
  *
  *   crisp taste init <dir> [--title <name>]       copy the canvas runtime and a starter index.html
  *   crisp taste site <url> <outdir>               screens, hover states and a digest of what renders
@@ -27,7 +27,7 @@ import { checkStatic } from './taste/check-static.mjs';
 import { digestPage, acceptConsent, firstScreenActions, actionStyle, imageWork, inspectSoloPiece } from './taste/browser.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const CANVAS_SRC = join(HERE, '..', 'skills', 'crisp-taste', 'canvas');
+const CANVAS_SRC = join(HERE, '..', 'skills', 'crisp-study', 'canvas');
 
 const USAGE = `Usage:
   crisp taste init <dir> [--title <name>]

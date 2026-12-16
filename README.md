@@ -36,8 +36,7 @@ as the agent works and reports only the problems that edit added.
 | `/crisp-redesign`   | Overhauls an existing UI or site without breaking what works - audit baseline, Mechanical Pre-Flight Checks, and a re-review that must beat the baseline grade. |
 | `/crisp-ux-laws`    | Grounds a design argument in cognitive laws (Fitts, Hick, Miller, Jakob, and more) with the specific violation and fix. |
 | `/crisp-unslop`     | The Slop Check for words. Edits prose (landing copy, blog posts, docs, release notes, PR bodies) with the minimum effective edit and a Voice Card that must survive, or detects slop patterns by id with quoted lines - never scores, never claims AI authorship. UI strings stay with `/crisp-copy`. |
-| `/crisp-study`      | Study a reference. Extracts the design DNA of a URL, screenshot, or codebase into a `DESIGN.md` (Google's open token format) with provenance for every token. Study, not clone. |
-| `/crisp-taste`      | Show a reference's taste in code. Rebuilds one URL, image, video or app as a canvas of live pieces (palette, fonts, type scale, its signature moment, key elements with their states, and one new application), with 3 to 6 numbered rules a model would otherwise get wrong. Checked by `crisp taste check`; `--refine` versions it toward the source. |
+| `/crisp-study`      | Study a reference. Extracts the design DNA of a URL, screenshot, or codebase into a `DESIGN.md` (Google's open token format) with provenance for every token. Study, not clone. With `--canvas` (formerly `/crisp-taste`) it shows the reference's taste in code instead: rebuilds one URL, image, video or app as a canvas of live pieces (palette, fonts, type scale, its signature moment, key elements with their states, and one new application), with 3 to 6 numbered rules a model would otherwise get wrong. Checked by `crisp taste check`; `--refine` versions it toward the source. |
 | `/crisp-tune`       | Tone dials for a UI that is right but feels wrong: `bolder`, `quieter`, `simpler`, plus VARIANCE, MOTION, and DENSITY dials (1-10). Every move is on-token and checked by the detector. |
 | `/crisp-stress`     | Worst-case data stress test: empty, one item, 1000 items, 200-char names, RTL, emoji, 200% zoom, 320px, slow network, +40% translations. Pass/fail table with P0-P3 fixes. |
 | `/crisp-worlds`     | Visual directions before any code. Shows the category default next to 3 distinct worlds from a curated library of 30, in a local picker with a Build this button. The pick becomes a linted `DESIGN.md`. |
@@ -70,7 +69,7 @@ as the agent works and reports only the problems that edit added.
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/crisp-production-ready` | Complete production-readiness audit: repeated passes through 24 lenses (security, auth, claims-vs-code, data shapes, perf, a11y, config, concurrency and more) until two consecutive passes find nothing new. Outputs a flat findings list plus `production-playbook.html` - a visual, checkable, step-by-step fix plan with a binary READY / FIX FIRST / NOT READY verdict. |
 | `/crisp-loop`             | Bounded review-fix-review loop. Detector + `/crisp-review`, fix only the cited P0/P1s, re-review, stop on TARGET MET (default B, zero P0), CAP REACHED (default 5), STALLED, or SCOPE BLOCKED. Reports the grade trend per iteration. Never lowers the target or widens scope. `--target-image` mode builds toward a picture of the finished look instead, scored out of 10 by a fresh judge each round. |
-| `/crisp-proof`            | Visual proof a change did what it claims: before/after screenshot pairs across states and breakpoints, `/crisp-review` grades on both sides, detector on After, and a binary IMPROVED / NO CHANGE / REGRESSED verdict in a PR-ready markdown table. Never switches branches to fake a Before. |
+| `/crisp-proof`            | Visual proof a change did what it claims: before/after screenshot pairs across states and breakpoints, `/crisp-review` grades on both sides, detector on After, and a binary IMPROVED / NO CHANGE / REGRESSED verdict in a PR-ready markdown table. Never switches branches to fake a Before. With `--runtime` (formerly `/crisp-evidence`) it is runtime proof a change works: the agent drives the app live while a bundled recorder stamps `passed` / `failed` / `untested` assertions into the video and writes `report.md` for the PR. Headless path with numbered captures; non-UI changes ship measured numbers. |
 
 ### Repo setup
 
@@ -78,8 +77,7 @@ as the agent works and reports only the problems that edit added.
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `/crisp-isolate`          | Starts every task in its own Git worktree and branch cut from `origin/main` after a scope check against open PRs and other agents' work. Prints an Isolation receipt before any code. Never builds on main, never `--force`. |
 | `/crisp-structure`        | Two-layer code structure: actions own the why and when, services own the how with explicit inputs and structured returns. Audit (file:line findings), Design (placement table), and Extract (one-caller-at-a-time migration) modes. |
-| `/crisp-evidence`         | Runtime proof a change works: the agent drives the app live while a bundled recorder stamps `passed` / `failed` / `untested` assertions into the video and writes `report.md` for the PR. Headless path with numbered captures; non-UI changes ship measured numbers. |
-| `/crisp-agents-md`  | Generates or refreshes a repo's `AGENTS.md` from evidence: discovers installed skills and real repo facts (scripts, stack, CI, env var names), maps them onto the CRISP workflow chain (`/crisp-isolate` -> `/crisp-brief` -> `/crisp-structure` -> `/crisp-evidence` -> `/crisp-proof` + `/crisp-loop` -> `/crisp-unslop`), and keeps managed sections it can regenerate later without touching hand-written rules. Wires `CLAUDE.md` to include it. |
+| `/crisp-agents-md`  | Generates or refreshes a repo's `AGENTS.md` from evidence: discovers installed skills and real repo facts (scripts, stack, CI, env var names), maps them onto the CRISP workflow chain (`/crisp-isolate` -> `/crisp-brief` -> `/crisp-structure` -> `/crisp-proof --runtime` -> `/crisp-proof` + `/crisp-loop` -> `/crisp-unslop`), and keeps managed sections it can regenerate later without touching hand-written rules. Wires `CLAUDE.md` to include it. |
 
 ### Maintenance
 
@@ -225,7 +223,7 @@ are grounded in your specific context, not generic advice.
 ```
 /crisp-isolate     ->  own worktree + branch from origin/main, scope check, receipt
 /crisp-structure   ->  actions decide, services do - where each piece of code goes
-/crisp-evidence    ->  recorded, annotated proof the change works (before + after)
+/crisp-proof --runtime  ->  recorded, annotated proof the change works (before + after)
 /crisp-proof       ->  before/after screenshot table with a grade delta
 /crisp-loop        ->  review-fix-review until the target grade
 /crisp-unslop      ->  the PR title and body
@@ -239,7 +237,7 @@ are grounded in your specific context, not generic advice.
 /crisp-brief       ->  structures your idea into a .brief.md
 /crisp-research    ->  competitor patterns, anti-patterns, brief gaps
 /crisp-study       ->  DESIGN.md from a reference URL, screenshot, or codebase (optional)
-/crisp-taste       ->  live code canvas of a reference's taste, saved to the taste bank (optional)
+/crisp-study --canvas  ->  live code canvas of a reference's taste, saved to the taste bank (optional)
 /crisp-worlds      ->  category default vs 3 visual worlds in a picker, pick one (optional)
 /crisp-brand       ->  asks website or app: a /brand page, or a design system + design-system.html
 /feature-design    ->  user flows + component decisions, reads .crisp.md + .brief.md
