@@ -226,19 +226,17 @@ const STAGES = [
     ["/crisp-3d", "web", "The whole site is one 3D scene, with the camera moving between stops as you scroll."],
     ["/crisp-copy", "both", "UI words: labels, errors, empty states, tooltips and buttons."],
     ["/crisp-unslop", "both", "Prose that sounds like AI: landing copy, docs, posts, release notes."],
-    ["/crisp-design-eng", "both", "Motion, micro-interactions and polish. Use it when something feels off."],
-    ["/crisp-ux-laws", "both", "Back a design choice with Fitts, Hick, Miller and the other laws."]
+    ["/crisp-design-eng", "both", "Motion, micro-interactions and polish. Use it when something feels off."]
   ]},
   { n: 4, name: "Check", why: "Find the problems. Run the quick check often and the full one before you ship.", skills: [
     ["/crisp-review", "both", "30 seconds: a grade from A to F and the top 3 issues with fixes."],
-    ["/crisp-audit", "both", "The full score across all five CRISP dimensions, with a ranked action plan."],
+    ["/crisp-audit", "both", "The full score across all five CRISP dimensions, with a ranked action plan. Add --plans to tighten an existing screen without a redesign (writes plans to design-plans/), or --laws to back a design choice with Fitts, Hick, Miller and the other laws."],
     ["/crisp-stress", "both", "Worst-case data: empty, 1000 items, long names, RTL, slow network, 200% zoom, 320px."],
     ["/crisp-a11y", "both", "A deep WCAG 2.2 AA check with fixes at code level."]
   ]},
   { n: 5, name: "Fix and polish", why: "Fix what the checks found, then check again.", skills: [
     ["/crisp-loop", "both", "Review, fix P0 and P1, review again, until grade B or 5 rounds. Add --target-image to match a picture."],
     ["/crisp-tune", "both", "The design is right but the tone is wrong: bolder, quieter or simpler."],
-    ["/crisp-improve-ui", "both", "Tighten an existing screen without a redesign. Writes plans to design-plans/."],
     ["/crisp-live", "both", "Click parts of your running site and say what to change."]
   ]},
   { n: 6, name: "Prove and ship", why: "Show that it works and that it got better, then hand it over.", skills: [

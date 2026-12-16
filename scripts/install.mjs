@@ -79,6 +79,8 @@ function createOrUpdateSymlink(linkPath, targetPath) {
 const RETIRED_INTO = {
   'crisp-taste':    '/crisp-study --canvas',
   'crisp-evidence': '/crisp-proof --runtime',
+  'crisp-improve-ui': '/crisp-audit --plans',
+  'crisp-ux-laws':  '/crisp-audit --laws',
 };
 const RETIRED = Object.keys(RETIRED_INTO);
 

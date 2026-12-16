@@ -113,7 +113,7 @@ The element is the scope. Pass the selector and the source file:line; never wide
 | Chip | Skill | Scope note |
 |---|---|---|
 | Bolder, Quieter, Simpler | `/crisp-tune bolder\|quieter\|simpler` | The element's component only; register caps still apply |
-| Fix layout | `/crisp-improve-ui` | Apply only the findings that sit on this element; its usual mode is read-only, here you implement the passing findings |
+| Fix layout | `/crisp-audit --plans` | Apply only the findings that sit on this element; its usual mode is read-only, here you implement the passing findings |
 | Animate | `/crisp-design-eng` | Motion for this element; honour `prefers-reduced-motion` |
 | Adapt for mobile | `/crisp-stress` cases S12 and S13, then fix | Fix P0 and P1 failures on this element |
 | Rewrite copy | `/crisp-copy` (generate mode) | This element's strings only |

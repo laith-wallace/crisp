@@ -1,8 +1,8 @@
 ---
 name: crisp-audit
-description: "Full CRISP evaluation of a UI design - scores all five dimensions with P0-P3 severity, benchmarks against world-class products, and delivers a prioritised action plan. Use for a thorough design review: 'audit this', 'score this design', 'how good is this UI, really'."
+description: "Deep evaluation of a UI design, in three modes. Default is the full CRISP audit - scores all five dimensions with P0-P3 severity, benchmarks against world-class products, and delivers a prioritised action plan. With --plans (formerly /crisp-improve-ui) it is an evidence-locked improvement audit of an existing surface - read-only on product source, keeps only findings that pass a three-proof gate, writes self-contained implementation plans to design-plans/, and preserves the product's identity. With --laws (formerly /crisp-ux-laws) it checks a component or flow against cognitive and perceptual laws - Fitts, Hick, Miller, Doherty Threshold, Von Restorff, Proximity, Common Region - with the violation and the fix. Use for a thorough design review - 'audit this', 'score this design', 'how good is this UI, really', 'improve this UI', 'tighten this up without redesigning', 'find design drift', 'why does this page feel inconsistent', 'which UX laws does this break'. For overhauls use /crisp-redesign."
 metadata:
-  version: "1.5.0"
+  version: "2.0.0"
   checked: "2026-11-22"
   checked-with: "claude-opus-5-5"
 ---
@@ -10,6 +10,18 @@ metadata:
 # /crisp-audit - Full CRISP Evaluation
 
 Analyse the provided design (screenshot, Figma link, description, or live codebase) with the critical eye of a senior product designer. If `.crisp.md` exists in the project root, load it before beginning - your analysis should be grounded in the specific product context, users, and benchmarks documented there.
+
+## Three modes
+
+| The user wants | Mode | Follow |
+|---|---|---|
+| A score and a grade: "audit this", "how good is this, really" | default | this file |
+| Proven problems and plans to fix them, with no redesign: "improve this UI", "tighten this up", "find design drift", or the old `/crisp-improve-ui` command | `--plans` | `references/plans-mode.md`, in full. Its ten boundaries, steps and report replace everything below except Taste rules and Lessons. It never edits product source and never scores |
+| A design argument grounded in how people perceive and act: "which UX laws does this break", "why is this hard to click", or the old `/crisp-ux-laws` command | `--laws` | `references/ux-laws.md`. Report with its Output Format, not the audit report below |
+
+When the request could mean a score or a set of plans, ask once: "A scored audit, or proven findings with plans to fix them?"
+
+A full audit also uses the laws: once Step 3 has found a violation, read `references/ux-laws.md` and name the law behind it where one applies, using that file's "Using These Laws in Audits" section. Name a law only when it explains the violation; never add a law to pad a finding.
 
 ## Surface Register
 
@@ -362,7 +374,7 @@ The `Next` block turns the audit into an action. Group the reported findings int
 | Copy issues (empty states, errors, generic toasts, vague CTAs) | `/crisp-copy` |
 | Motion, transitions, press feedback, component craft | `/crisp-design-eng` |
 | Missing states or fragile layouts under real data | `/crisp-stress` |
-| Drift from the design system (off-token spacing, colour, type) | `/crisp-improve-ui` |
+| Drift from the design system (off-token spacing, colour, type) | `/crisp-audit --plans` |
 | Broken IA or structure, or the brand is changing | `/crisp-redesign` |
 | Several P0 and P1 across dimensions, to fix to a target grade | `/crisp-loop` |
 

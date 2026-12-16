@@ -1,22 +1,14 @@
----
-name: crisp-improve-ui
-description: Evidence-locked improvement audit of an existing UI surface - read-only on product source, keeps only findings that pass a three-proof gate, writes self-contained implementation plans to design-plans/. Use for 'improve this UI', 'tighten this up without redesigning', 'find design drift', or 'why does this page feel inconsistent'. Identity is preserved - for overhauls use /crisp-redesign.
-metadata:
-  version: "1.2.0"
-  checked: "2026-11-22"
-  checked-with: "claude-opus-5-5"
-  author: Laith Wallace - FlowConverts
----
+# Plans mode (`/crisp-audit --plans`) - Improve Without Replacing
 
-# /crisp-improve-ui - Improve Without Replacing
+This file is the whole of plans mode. It was the `/crisp-improve-ui` skill until it was folded into `/crisp-audit`; a request for `/crisp-improve-ui` now means `/crisp-audit --plans`. The Taste rules and the Lessons log in `SKILL.md` apply here too. Nothing else in `SKILL.md` does: plans mode gives no scores and no grade.
 
 Audit one coherent product surface against the system that actually governs it, prove every problem before reporting it, and write plans another agent can execute cold. The product's identity is preserved. Existing owners are reused. No finding beats an unsupported finding.
 
-This is the evidence-locked sibling of the pack:
+This is the evidence-locked mode of the pack:
 
-- **/crisp-review** grades fast on judgement. This skill reports nothing it cannot prove.
-- **/crisp-redesign** changes the design. This skill conforms the implementation to the design it already has.
-- **/crisp-design-eng** fixes how things feel. This skill fixes where the code contradicts its own system.
+- **/crisp-review** grades fast on judgement, and a full **/crisp-audit** scores all five dimensions. This mode reports nothing it cannot prove.
+- **/crisp-redesign** changes the design. This mode conforms the implementation to the design it already has.
+- **/crisp-design-eng** fixes how things feel. This mode fixes where the code contradicts its own system.
 
 If `.crisp.md` exists in the project root, load it first. Its documented design system, tokens, and benchmark references count as binding design sources in Step 2. Its **register** scopes judgement: on a Product surface, drift from the system is the enemy; on a Brand surface, a deliberate one-off may be identity - demand stronger contract evidence before calling it a defect.
 
@@ -111,21 +103,9 @@ Re-open every cited source and try to falsify each finding. Six checks, all bina
 
 Only findings that pass all six enter the report.
 
-<!-- crisp:shared decisions -->
 ## Settled Decisions
 
-Before reporting, read the `## Decisions` section of `.crisp.md` if it exists. Each line is a finding the team already ruled on:
-
-```
-- YYYY-MM-DD | <rule, tell, or issue> | <surface path, or "all"> | accepted | <reason>
-```
-
-- **Same issue, same surface:** drop the finding. Add `Suppressed by decisions: N` as the last line of the output so nothing disappears silently.
-- **The reason no longer holds** (the decision cites Brand register but this surface is Product, or the accepted element now blocks a task): report the finding, cite the decision's date, and state in one line what changed.
-- **Never re-raise a settled decision on judgement alone.** New evidence reopens it; a different opinion does not.
-
-When the user rejects a finding in this session with explicit words ("that's intentional", "on-brand", "won't fix", "leave it"), append one line to `## Decisions`, creating the section at the end of `.crisp.md` if it is missing. Get the date from `date +%Y-%m-%d`. Record only what the user said. Never log a decision on your own initiative.
-<!-- /crisp:shared decisions -->
+Apply the Settled Decisions block in `SKILL.md` here: a finding that a logged decision already settles is suppressed, by the rules written there.
 
 ## 5. Report
 
@@ -158,35 +138,13 @@ If findings survive, stop and ask which to turn into plans. If the user already 
 
 ## 6. Write plans
 
-Load `references/plan-template.md`. Write one plan per selected change - never one per symptom - to `design-plans/<kebab-case-outcome>.md`.
+Load `references/plan-template.md` (in this skill's folder, beside this file). Write one plan per selected change - never one per symptom - to `design-plans/<kebab-case-outcome>.md`.
 
 Before writing: re-open every cited source, record the current commit (`git rev-parse --short HEAD`, or `unavailable`), name the exact reusable primitives and exemplars, and trace every affected consumer. If a plan for this change already exists in `design-plans/`, reconcile it - update stale evidence, affected surfaces, and status - instead of duplicating it.
 
 A plan's proposed change must add zero of these tells to the surface. This check gates the plan only. A tell already on the surface is not a finding unless a cited contract forbids it (Step 3):
 
-<!-- crisp:shared slop-tells -->
-**Would someone look at this and immediately say "AI made that"?**
-
-| Tell | What it looks like |
-|------|--------------------|
-| Hero metric template | Big number, small label, supporting stats below, gradient accent, with no context that explains the product |
-| Identical card grid | Same-sized cards repeating icon + heading + text with equal visual weight |
-| Side-stripe borders | Coloured left or right border (>1px) on cards or alerts as the primary decorative element, not a real alert or status |
-| Gradient text | `background-clip: text` treatment on headings or CTAs |
-| Off-brand purple-blue gradient | Purple or indigo to blue gradient on a background, button, or accent when the brand colour is not purple |
-| Glassmorphism default | Blur + transparency used as the primary surface treatment, not as a specific elevated element |
-| Glow halo | Radial glow, blurred colour blob, or soft spotlight behind a hero or section to show importance |
-| Hero pill badge | Pill or eyebrow label above the hero headline ("New", "Introducing", "Now with AI") |
-| Icon tile stack | An icon in a rounded-square tile above every card or section heading |
-| Nested cards | A bordered or shadowed card inside another bordered or shadowed card |
-| Fake sequence labels | Numbered labels (01, 02, 03) on items that are not steps a user follows in order |
-| Decorative motion | Pulsing dots, bounce or elastic easing, hover zoom on cards, or an auto-scrolling logo strip where no state changes |
-| Template copy | "Supercharge", "world-class", "seamless", or "Not a feature. A platform." in a headline or hero |
-| SaaS cream + generic sans | Off-white background with no tint, Inter, Geist, Roboto or DM Sans on every level, zero distinctive colour decision |
-| Saturated aesthetic lane | Editorial-typographic (italic display serif + mono labels + ruled separators) used as a default not a deliberate choice |
-
-**Binary rule: one or more tells present = Fail. Zero tells = Pass.** It is a disqualifier, not a dimension. A tell recorded in `.crisp.md` `## Decisions` as accepted for this surface does not count. A purple gradient on a brand that is purple is not a tell. A pattern documented in the project's DESIGN.md or .crisp.md tokens is a decision, not a tell.
-<!-- /crisp:shared slop-tells -->
+Use the slop tells list under Step 0 in `SKILL.md` ("Would someone look at this and immediately say AI made that?").
 
 Introduce a new primitive only after proving the existing system cannot express the decision, where the primitive lives, and which consumers share it. Repetition alone never justifies a new shared primitive.
 
@@ -197,68 +155,10 @@ If asked to reconcile, recheck every existing plan in `design-plans/` against cu
 After the report (not after plan-writing), append one line to `## History` in `.crisp.md` if it exists. Get the date from `date +%Y-%m-%d` - never from memory:
 
 ```
-- [YYYY-MM-DD] | /crisp-improve-ui | [surface] | Findings: [N] ([P0 count] P0) | Top: [top finding in <10 words]
+- [YYYY-MM-DD] | /crisp-audit --plans | [surface] | Findings: [N] ([P0 count] P0) | Top: [top finding in <10 words]
 ```
 
-If prior `/crisp-improve-ui` entries exist for the same surface, state whether drift is shrinking or growing since the last run.
-
-## Taste rules
-
-<!-- crisp:shared taste -->
-**Taste rules.** Each rule is a count, so a check can say pass or fail. Rules 1 to 7 apply when this skill makes or judges a rendered UI (a screen, a page, a component). The copy tells apply to all copy, prose included. Where this skill states a stricter limit for the same pattern, the stricter limit wins. Em dashes follow this skill's own rule where it has one.
-
-1. **One detail only this client has.** Each screen shows at least 1 detail taken from the brief or the product: its units, its terms, its real prices, hours or numbers. A screen that would fit any business in the category fails.
-2. **Real material first.** The client's own product, UI, photos and words lead. A stand-in (stock photo, mock data, coined name) is listed in the report as a stand-in. Zero stand-ins are presented as the client's own.
-3. **One system.** 1 primary and 1 secondary button style, 1 card style, 1 radius scale, 1 heading scale, 1 link style per surface.
-4. **One bold move per screen.** At most 1 element per screen breaks the system (an oversized heading, a full-bleed photo, a colour block). Everything around it stays quiet.
-5. **Structure says something true.** Numbers (01, 02) only on steps a user follows in order. A label over a heading only when it adds information the heading does not.
-6. **Motion answers the user.** Every button, link and linked card answers hover and press. Zero sections fade in on scroll by default. Anything that moves for more than 5 seconds has a pause control.
-7. **Read the taste bank.** When `.crisp/taste-bank/` exists, read it before designing and name the 1 or 2 references this work borrows from, and what it borrows. Never copy a reference's code, copy, images or signature effect.
-
-**Copy tells that current models still write.** These look like good copy, so they pass review. Count them on the whole surface.
-
-| Tell | Limit | Fix |
-|---|---|---|
-| Invented specifics: room numbers, batch numbers, times, percentages the brief does not give | 0 | Use a fact from the brief, or write a plainer line |
-| A strip of 3 or 4 figures over one-word labels | 0, unless every figure is a brief fact (price, hours, count) | Put each figure in the sentence it proves |
-| Two-fragment heading, "X. Y." ("Twelve rooms. Three ways to stay.") | 1 | A name with a claim under it, a verb and the thing, or one plain sentence |
-| Number-pair heading ("Four projects, four problems") | 0 | Say what the section holds |
-| Contrast frames: "not X but Y", "isn't X", "rather than", "instead of", "without the" | 2, all forms counted together | State the positive fact alone |
-| Negation runs ("No forms, no waiting") | 1 | Keep it only when each item is a refusal the buyer can check |
-| Virtue words about the client: honest, calm, quiet, quietly, genuinely, truly, simply, thoughtful, carefully, intentional | 0 | Show it with a fact or an admission |
-| A dry closing quip at the end of a paragraph | 1 | End on information |
-| Default cast names: Priya, Okafor, Marcus, Dana, Aisha, Theo, Kestrel, Halcyon, Acme, Northwind, Lumen, Nimbus, Zenith | 0 | Names only from the brief; mock names that fit the place and age |
-| The same section shape (label, heading, short lede, 3 cards) used back to back | 2 in a row | Shape each section from the question the reader has there |
-| Testimonials or quotes the brief does not give word for word | 0 | Leave them out |
-| Unsourced proof figures ("3x faster", "10,000+ teams", "98% happy") | 0 | Only figures from the brief, with their unit, in a sentence |
-| The page talks about itself ("Below you'll find", "This section shows") | 0 | Say the thing |
-
-**Over-correction.** Every ban breeds a substitute. Check for the substitute too.
-
-| Rule applied | Habit it breeds | Counter |
-|---|---|---|
-| No em dashes | Comma splices and nothing but full stops | Rewrite the sentence: split it in two, or join the parts with a plain word ("and", "so", "because") |
-| No "not X but Y" | "rather than", "instead of", "without the" | Count them together; state the positive |
-| No hype words | Calm words: quietly, steady, honest, practical | A fact in place of the adjective |
-| Avoid lists of three | Everything in pairs | List as many items as there are |
-| Be specific | Invented numbers and stories | Brief facts, or a plainer line |
-| Short sentences | A drumbeat of fragments | Let 1 sentence per section run long |
-| End strong | A moral or quip on every paragraph | End on information |
-| Vary section length | One huge and one tiny section on every page | Length follows the material |
-<!-- /crisp:shared taste -->
-
-## Lessons
-
-<!-- crisp:shared lessons -->
-**Lessons log.** The pack learns the user's taste from their corrections.
-
-- **Before you start:** when `.crisp/lessons.md` exists, read it. Apply every line tagged with this skill or with `all`.
-- **This file is always writable.** Appending to `.crisp/lessons.md` is allowed in every skill, read-only ones and ones limited to their target's files included. It never counts against a skill's scope, clean-tree or zero-writes rules.
-- **When the user corrects or rejects your output:** append 1 line to `.crisp/lessons.md` (create it if needed) in this shape:
-  `- YYYY-MM-DD | <skill or all> | <what was wrong> | <the rule that would have prevented it>`
-  Write the rule as a count or a yes/no check, so a later run can test it. One correction, one line. Never log praise, and never log a line the user did not cause.
-- **Promote:** when the same rule appears 3 times, tell the user it is ready to move into the pack's shared taste rules (`skills/_shared/taste.md` in the CRISP repo).
-<!-- /crisp:shared lessons -->
+If prior `/crisp-audit --plans` or `/crisp-improve-ui` entries exist for the same surface, state whether drift is shrinking or growing since the last run.
 
 ## Next step
 

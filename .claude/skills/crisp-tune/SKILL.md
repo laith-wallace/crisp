@@ -1,6 +1,6 @@
 ---
 name: crisp-tune
-description: Turn the tone of an existing UI up or down without redesigning it - three modes (bolder, quieter, simpler) each made of a fixed, countable list of moves, plus --dial overrides for VARIANCE, MOTION, and DENSITY on a 1-10 scale, all inside the project's tokens. Use when "make it bolder", "tone it down", "this is too loud", "too busy", "simplify this", "distill it", "more personality", "less motion", or "denser". Fixing specific usability issues belongs to /crisp-improve-ui; changing the brand or the IA belongs to /crisp-redesign; motion craft details belong to /crisp-design-eng.
+description: Turn the tone of an existing UI up or down without redesigning it - three modes (bolder, quieter, simpler) each made of a fixed, countable list of moves, plus --dial overrides for VARIANCE, MOTION, and DENSITY on a 1-10 scale, all inside the project's tokens. Use when "make it bolder", "tone it down", "this is too loud", "too busy", "simplify this", "distill it", "more personality", "less motion", or "denser". Fixing specific usability issues belongs to /crisp-audit --plans; changing the brand or the IA belongs to /crisp-redesign; motion craft details belong to /crisp-design-eng.
 metadata:
   version: "1.0.1"
   checked: "2026-11-22"
@@ -19,7 +19,7 @@ Load `.crisp.md` if it exists. Its **register** caps how far a mode may go (tabl
 
 | Use this | Use the neighbour instead |
 |---|---|
-| The surface works but the tone is wrong (too loud, too flat, too busy) | Specific usability problems -> `/crisp-improve-ui` |
+| The surface works but the tone is wrong (too loud, too flat, too busy) | Specific usability problems -> `/crisp-audit --plans` |
 | A quick, reversible shift on one surface | New brand, new IA, new visual language -> `/crisp-redesign` |
 | Setting VARIANCE / MOTION / DENSITY to a number | How a single animation should feel -> `/crisp-design-eng` |
 | | No tokens exist yet -> `/crisp-study .` first to extract them |
