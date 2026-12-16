@@ -17,12 +17,12 @@ Edit the block here, never inside a skill. `npm run sync` rewrites every marked 
 | `slop-tells.md` | /crisp-audit, /crisp-review, /crisp-redesign, /crisp-funnel, /crisp-improve-ui, /crisp-tune, /crisp-variants |
 | `evidence-gate.md` | /crisp-audit, /crisp-review, /crisp-a11y, /crisp-ai |
 | `decisions.md` | /crisp-audit, /crisp-review, /crisp-a11y, /crisp-ai, /crisp-improve-ui |
-| `history.md` | /crisp-audit, /crisp-review, /crisp-loop, /crisp-proof, /crisp-tune, /crisp-variants |
+| `history.md` | /crisp-audit, /crisp-review, /crisp-loop, /crisp-proof, /crisp-tune, /crisp-variants, /crisp-3d, /crisp-awwwards |
 | `blind-review.md` | /crisp-loop, /crisp-proof |
 | `never-intentional.md` | /crisp-loop, /crisp-proof |
-| `handover.md` | /crisp-loop, /crisp-proof, /crisp-evidence |
+| `handover.md` | /crisp-loop, /crisp-proof, /crisp-evidence, /crisp-3d, /crisp-awwwards |
 | `fix-order.md` | /crisp-audit, /crisp-loop, /crisp-review |
-| `taste.md` | Every skill that makes or judges design or copy (18 skills, /crisp-taste included; /crisp-3d gets it later). Adapted from github.com/Leonxlnx/taste-skill (MIT): the copy-tell and over-correction ideas, rewritten as counted rules |
+| `taste.md` | Every skill that makes or judges design or copy (19 skills, /crisp-taste and /crisp-awwwards included; /crisp-3d gets it later). Adapted from github.com/Leonxlnx/taste-skill (MIT): the copy-tell and over-correction ideas, rewritten as counted rules |
 | `lessons.md` | Every skill except the /crisp router (/crisp-3d gets it later) |
 | `finish-check.md` | /feature-design, /crisp-funnel, /crisp-redesign, /crisp-tune, /crisp-variants, /crisp-live, /crisp-brand |
 
