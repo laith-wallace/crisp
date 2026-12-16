@@ -59,6 +59,7 @@ One place to find the right CRISP skill. Read the user's situation, name the mat
 | "prove it works" | `/crisp-evidence` | `/crisp-proof` (that is before/after visuals) |
 | "fix this error message" | `/crisp-copy` | `/crisp-unslop` (that is long-form prose) |
 | "build a 3D website" | `/crisp-3d` | `/crisp-design-eng` (that is one effect inside a page) |
+| "awwwards-level", "agency-grade site", "score my site like a jury" | `/crisp-awwwards` | `/crisp-3d` (that is a site made of one 3D scene) or `/crisp-funnel` (that is built to convert) |
 | "it works but doesn't look right" | `/crisp-loop --target-image` | `/crisp-loop` grade mode (that counts faults, not looks) |
 
 ## Whole-surface work
@@ -68,6 +69,7 @@ One place to find the right CRISP skill. Read the user's situation, name the mat
 | `/crisp-redesign` | Overhauling an existing UI or site without breaking what works |
 | `/crisp-improve-ui` | Tightening an existing surface without redesigning it - evidence-locked, writes plans to `design-plans/` |
 | `/crisp-funnel` | Landing pages, sales pages, funnels, conversion problems - ATM methodology |
+| `/crisp-awwwards` | A portfolio, studio, brand or launch site that must reach award-jury standard - chains brief, two references, an approved direction, one signature moment, a static build before motion, hardening, and a blind jury score weighted Design 40, Usability 30, Creativity 20, Content 10; `--review` scores an existing site |
 | `/crisp-3d` | A whole site that is one 3D scene - chains brief, reference blend, worlds, scene plan, a target-image loop per camera stop, checks and proof |
 | `/crisp-production-ready` | Pre-launch audit of the whole product - 24 lenses, HTML remediation playbook |
 

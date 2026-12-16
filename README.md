@@ -52,6 +52,12 @@ as the agent works and reports only the problems that edit added.
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/crisp-funnel`  | Assembles a mobile-first funnel from a brief: classifies the funnel type, sequences sections from the CRISP Funnel Kit (10 tested sections) to the audience's awareness level, writes the copy, and runs `/crisp-review` before delivery. Ships with the `crisp-funnel-kit.html` section library. |
 
+### Award-standard websites
+
+| Command           | What it does |
+| ----------------- | ------------ |
+| `/crisp-awwwards` | A premium site from idea to a jury score. Chains `/crisp-brief`, 2 references, a six-line direction you approve, `DESIGN.md` tokens, one signature moment specified before code, a complete static build shown before any motion, motion on a single scroll engine, a craft pass, speed and accessibility hardening on a throttled phone profile, then a blind judge scoring Design 40%, Usability 30%, Creativity 20%, Content 10% until the weighted score reaches 7.0 or the round cap. `--review` scores an existing site and changes nothing. |
+
 ### 3D websites
 
 | Command     | What it does |

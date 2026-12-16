@@ -1,9 +1,9 @@
 ---
 name: crisp-3d
-description: Run an immersive 3D website from idea to proof as one chain - brief, two references blended into one concept, a single scene where scroll moves the camera between chapter stops, the right medium chosen per object, a target-image loop per camera stop scored by a blind judge out of 10, then render, performance, accessibility and before/after checks. Calls the existing CRISP skills in order and holds the hand-offs, stop rules and 3D build rules between them. Use when "build a 3D website", "immersive landing page", "Three.js / WebGL site", "scroll-driven 3D scene", "make it feel like an experience, not a template", or "awwwards-level site". Not for one 3D effect inside an existing page (use /crisp-design-eng), a flat landing page that has to convert (use /crisp-funnel), or 3D product renders and video (use an image or video tool).
+description: Run an immersive 3D website from idea to proof as one chain - brief, two references blended into one concept, a single scene where scroll moves the camera between chapter stops, the right medium chosen per object, a target-image loop per camera stop scored by a blind judge out of 10, then render, performance, accessibility and before/after checks. Calls the existing CRISP skills in order and holds the hand-offs, stop rules and 3D build rules between them. Use when "build a 3D website", "immersive landing page", "Three.js / WebGL site", "scroll-driven 3D scene", or "make it feel like an experience, not a template". Not for a premium site that is not one 3D scene (use /crisp-awwwards), one 3D effect inside an existing page (use /crisp-design-eng), a flat landing page that has to convert (use /crisp-funnel), or 3D product renders and video (use an image or video tool).
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: Laith Wallace - FlowConverts
   adapted-from: Meng's Tracewood 3D website build video (workflow idea only) and the dream-loop idea (ashimala/dream-loop, idea only, no code read)
 ---
@@ -23,6 +23,7 @@ Load `.crisp.md` if it exists. If `/3d-website-builder` is installed, read it fo
 | A whole site or landing page that is one 3D scene | One 3D hover or one canvas effect in an existing page -> `/crisp-design-eng` |
 | "It must feel like an experience" | A page whose only job is conversion -> `/crisp-funnel` |
 | A 3D build that "works but does not look right" | A flat UI that needs fixes -> `/crisp-loop` |
+| | A premium site built around one motion idea, not one 3D scene -> `/crisp-awwwards` |
 
 ## Inputs
 
