@@ -1,6 +1,6 @@
 ---
 name: crisp-awwwards
-description: Build or score a website to award-jury standard as one chain - brief, two references, a six-line direction the user approves, tokens, one signature moment specified before code, a complete static page first, then motion on a single scroll engine, a craft pass, speed and accessibility hardening, and a blind jury score out of 10 weighted Design 40, Usability 30, Creativity 20, Content 10. Calls the existing CRISP skills in order and holds the rules none of them hold. Use when "awwwards-level site", "award-winning website", "agency-grade", "make this portfolio / studio / brand / launch site feel premium", "site of the day quality", "is my site awwwards-worthy", or "score my site like a jury". Not for a site that is one 3D scene (use /crisp-3d), a page whose only job is conversion (use /crisp-funnel), app screens and dashboards (use /crisp-redesign or /crisp-improve-ui), or one effect in an existing page (use /crisp-design-eng).
+description: Build or score a website to award-jury standard as one chain - brief, two references, a six-line direction the user approves, tokens, one signature moment specified before code, a complete static page first, then motion on a single scroll engine, a craft pass, speed and accessibility hardening, and a blind jury score out of 10 weighted Design 40, Usability 30, Creativity 20, Content 10. Calls the existing CRISP skills in order and holds the rules none of them hold. Use when "awwwards-level site", "award-winning website", "agency-grade", "make this portfolio / studio / brand / launch site feel premium", "site of the day quality", "is my site awwwards-worthy", or "score my site like a jury". Not for a site that is one 3D scene (use /crisp-3d), a page whose only job is conversion (use /crisp-funnel), app screens and dashboards (use /crisp-redesign or /crisp-audit --plans), or one effect in an existing page (use /crisp-design-eng).
 license: MIT
 metadata:
   version: "1.0.0"
@@ -37,7 +37,7 @@ Load `.crisp.md` if it exists.
 | A portfolio, studio, brand or launch site that has to look and feel premium | A page whose only job is conversion -> `/crisp-funnel` |
 | "Is my site awwwards-worthy?" (`--review`) | A quick grade of any UI -> `/crisp-review` |
 | A site with one scroll or motion idea at its centre | A site that is one 3D scene -> `/crisp-3d` |
-| | Admin screens, dashboards, settings -> `/crisp-redesign` or `/crisp-improve-ui` |
+| | Admin screens, dashboards, settings -> `/crisp-redesign` or `/crisp-audit --plans` |
 | | One hover or one canvas effect in an existing page -> `/crisp-design-eng` |
 
 If the target is a dashboard, a CRUD screen or a settings page, say this skill is the wrong tool, name the neighbour, and stop.

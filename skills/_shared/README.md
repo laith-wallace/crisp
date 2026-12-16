@@ -14,15 +14,15 @@ Edit the block here, never inside a skill. `npm run sync` rewrites every marked 
 |---|---|
 | `severity.md` | /crisp-audit, /crisp-review, /crisp-stress |
 | `grade-scale.md` | /crisp-audit, /crisp-review |
-| `slop-tells.md` | /crisp-audit, /crisp-review, /crisp-redesign, /crisp-funnel, /crisp-improve-ui, /crisp-tune, /crisp-variants |
+| `slop-tells.md` | /crisp-audit, /crisp-review, /crisp-redesign, /crisp-funnel, /crisp-tune, /crisp-variants (/crisp-audit's plans mode uses the audit's copy) |
 | `evidence-gate.md` | /crisp-audit, /crisp-review, /crisp-a11y, /crisp-ai |
-| `decisions.md` | /crisp-audit, /crisp-review, /crisp-a11y, /crisp-ai, /crisp-improve-ui |
+| `decisions.md` | /crisp-audit, /crisp-review, /crisp-a11y, /crisp-ai (/crisp-audit's plans mode uses the audit's copy) |
 | `history.md` | /crisp-audit, /crisp-review, /crisp-loop, /crisp-proof, /crisp-tune, /crisp-variants, /crisp-3d, /crisp-awwwards |
 | `blind-review.md` | /crisp-loop, /crisp-proof |
 | `never-intentional.md` | /crisp-loop, /crisp-proof |
 | `handover.md` | /crisp-loop, /crisp-proof (both modes), /crisp-3d, /crisp-awwwards |
 | `fix-order.md` | /crisp-audit, /crisp-loop, /crisp-review |
-| `taste.md` | Every skill that makes or judges design or copy (18 skills, /crisp-awwwards and /crisp-study's canvas mode included; /crisp-3d gets it later). Adapted from github.com/Leonxlnx/taste-skill (MIT): the copy-tell and over-correction ideas, rewritten as counted rules |
+| `taste.md` | Every skill that makes or judges design or copy (17 skills, /crisp-awwwards included, and the modes folded into /crisp-study and /crisp-audit; /crisp-3d gets it later). Adapted from github.com/Leonxlnx/taste-skill (MIT): the copy-tell and over-correction ideas, rewritten as counted rules |
 | `lessons.md` | Every skill except the /crisp router (/crisp-3d gets it later) |
 | `finish-check.md` | /feature-design, /crisp-funnel, /crisp-redesign, /crisp-tune, /crisp-variants, /crisp-live, /crisp-brand |
 

@@ -221,5 +221,5 @@ End the report with one line, `Next: <command> - <why>`, picked from these by wh
 - render-check untested: `/crisp-brand` again once a local URL and Playwright are available
 - Website route, pages still in the old look: `/crisp-redesign` to apply the brand, or `/crisp-funnel` for a landing page
 - App route, first screen to build: `/feature-design`
-- App route, existing screens: `/crisp-improve-ui` to find where they drift from the tokens
+- App route, existing screens: `/crisp-audit --plans` to find where they drift from the tokens
 - Built and checked, nothing else pending: `/crisp-review` on the page

@@ -25,7 +25,7 @@ One place to find the right CRISP skill. Read the user's situation, name the mat
 | Design | `/crisp-variants` | Choosing between options for one component in real code - 3 to 5 live variants of one component behind a dev-only switcher, then deletes the losers |
 | Build | `/crisp-structure` | Deciding where code goes - actions own why and when, services own how; auditing duplicated mechanics or leaky services |
 | Check | `/crisp-review` | 30-second scan mid-iteration - grade A-F plus top 3 issues |
-| Check | `/crisp-audit` | Full scored evaluation across all five dimensions with a prioritised action plan |
+| Check | `/crisp-audit` | Full scored evaluation across all five dimensions with a prioritised action plan. `--plans` (formerly `/crisp-improve-ui`) tightens an existing surface without redesigning it - evidence-locked, writes plans to `design-plans/`. `--laws` (formerly `/crisp-ux-laws`) grounds a design argument in cognitive laws (Fitts, Hick, Miller, ...) |
 | Check | `/crisp-stress` | Worst-case data - empty, 1000 items, 200-char names, RTL, 200% zoom, 320px, slow network - with a pass/fail table |
 | Ship | `/handoff` | Design has passed review - produces the developer-ready spec |
 | Ship | `/crisp-loop` | Fixes should land with a measured result - review, fix P0/P1s, re-review, stop at the target grade or the cap |
@@ -42,7 +42,6 @@ One place to find the right CRISP skill. Read the user's situation, name the mat
 | `/crisp-copy` | Any UI wording - labels, errors, empty states, CTAs - audit or generate |
 | `/crisp-a11y` | Deep WCAG 2.2 AA evaluation with code-level remediation |
 | `/crisp-ai` | The feature's primary interaction is AI - chat, streaming, generative UI, agents |
-| `/crisp-ux-laws` | Grounding a design argument in cognitive laws (Fitts, Hick, Miller, ...) |
 | `/crisp-unslop` | Prose a person will read - landing copy, posts, docs, release notes, PR bodies - sounds like AI or needs tightening; UI strings go to `/crisp-copy` |
 
 ## Confusable pairs
@@ -50,6 +49,7 @@ One place to find the right CRISP skill. Read the user's situation, name the mat
 | They said | Pick | Not |
 |---|---|---|
 | "grade this", "quick look" | `/crisp-review` | `/crisp-audit` (that is the full /50 score) |
+| "improve this UI", "tighten it up", "find design drift" | `/crisp-audit --plans` | `/crisp-audit` alone (that scores; plans mode proves findings and writes plans) or `/crisp-redesign` (that changes identity) |
 | "make it bolder", "tone it down" | `/crisp-tune` | `/crisp-redesign` (that changes identity) |
 | "show me directions" before anything exists | `/crisp-worlds` | `/crisp-variants` (that varies one component in code) |
 | "in the style of X", "capture the taste of" | `/crisp-study --canvas` | `/crisp-study` alone (that writes tokens, not live pieces) |
@@ -66,7 +66,7 @@ One place to find the right CRISP skill. Read the user's situation, name the mat
 | Skill | Reach for it when |
 |---|---|
 | `/crisp-redesign` | Overhauling an existing UI or site without breaking what works |
-| `/crisp-improve-ui` | Tightening an existing surface without redesigning it - evidence-locked, writes plans to `design-plans/` |
+| `/crisp-audit --plans` | Tightening an existing surface without redesigning it - evidence-locked, writes plans to `design-plans/` |
 | `/crisp-funnel` | Landing pages, sales pages, funnels, conversion problems - ATM methodology |
 | `/crisp-awwwards` | A portfolio, studio, brand or launch site that must reach award-jury standard - chains brief, two references, an approved direction, one signature moment, a static build before motion, hardening, and a blind jury score weighted Design 40, Usability 30, Creativity 20, Content 10; `--review` scores an existing site |
 | `/crisp-3d` | A whole site that is one 3D scene - chains brief, reference blend, worlds, scene plan, a target-image loop per camera stop, checks and proof |

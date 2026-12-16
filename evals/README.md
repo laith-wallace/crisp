@@ -85,7 +85,7 @@ node scripts/gallery.mjs evals/results/<timestamp> --out gallery
 - `crisp` (router) sets `disable-model-invocation: true`, so Claude cannot pick it on its own. Its triggering case is tagged `model-invocation-disabled` and will score 0 until that flag changes. It stays in the suite as a record of the intended trigger phrasing.
 - `crisp-teach` no longer sets the flag, so its triggering case is a normal case and should pass.
 - `crisp-study`, `crisp-tune`, `crisp-stress`, and `crisp-variants` are tagged `new-skill` so they can be run on their own while their descriptions settle.
-- `crisp-study-canvas` and `crisp-proof-runtime` are second cases for the merged skills: the old `/crisp-taste` and `/crisp-evidence` requests must now pick `crisp-study` and `crisp-proof`.
+- `crisp-study-canvas`, `crisp-proof-runtime`, `crisp-audit-plans` and `crisp-audit-laws` are second cases for the merged skills: the old `/crisp-taste`, `/crisp-evidence`, `/crisp-improve-ui` and `/crisp-ux-laws` requests must now pick `crisp-study`, `crisp-proof` and `crisp-audit`.
 - `crisp-study` and `crisp-variants` need network or write access to do their work. Their triggering grader only checks that the skill was chosen, so no grant is needed.
 
 ## Add a case

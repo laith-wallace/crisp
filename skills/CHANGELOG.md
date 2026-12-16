@@ -13,6 +13,14 @@ Severity language matches the CRISP framework: P0 (breaking) / P1 (significant) 
 
 ## [Unreleased]
 
+### Next - /crisp-audit 2.0.0: /crisp-improve-ui and /crisp-ux-laws folded in, 33 skills to 31
+- **P1 (breaking command names)** `/crisp-improve-ui` is now `/crisp-audit --plans`. Its whole skill moved to `skills/crisp-audit/references/plans-mode.md` and its plan template to `skills/crisp-audit/references/plan-template.md`. The ten boundaries are unchanged: read-only on product source, no scores, plans only under `design-plans/`.
+- **P1 (breaking command names)** `/crisp-ux-laws` is now `/crisp-audit --laws`. Its content moved whole to `skills/crisp-audit/references/ux-laws.md`. A full audit now also reads that file after Step 3 and names the law behind a violation where one applies.
+- `/crisp-audit` gets a **Three modes** table at its top and its description carries the old trigger phrases. Nothing was cut from either moved skill except their copies of the shared Taste, Lessons, Decisions and slop-tells blocks, which the audit already holds. `.crisp.md` History lines from plans mode now read `/crisp-audit --plans`; the drift trend still counts older `/crisp-improve-ui` lines.
+- Router, README, workflow map, `/crisp-tune`, `/crisp-live`, `/crisp-brand`, `/crisp-proof`, `/crisp-awwwards` and the shared-block table point at the new commands. `npm run install-global` removes its own links to the two retired names. The two old triggering evals became `crisp-audit-plans` and `crisp-audit-laws`.
+- **Not changed:** `tutorials/ux-laws-for-interface-design.md` still names `/crisp-ux-laws` and links to `/skills/crisp-ux-laws`, because it is published content tied to a live URL.
+- Not yet run against `evals/graded`; run `audit-bad-dashboard` and `decisions-suppression` before and after, since the audit skill itself changed.
+
 ### Next - /crisp-study 2.0.0, /crisp-proof 2.0.0: two merges, 35 skills to 33
 - **P1 (breaking command names)** `/crisp-taste` is now `/crisp-study --canvas`. Its whole skill moved to `skills/crisp-study/references/canvas-mode.md` and its runtime to `skills/crisp-study/canvas/`. `--refine`, `--slug` and `--out` work as before, and the `crisp taste` CLI keeps its name. `/crisp-study`'s description carries the old trigger phrases, and a new **Two outputs** table at its top routes between the token file and the canvas.
 - **P1 (breaking command names)** `/crisp-evidence` is now `/crisp-proof --runtime`. Its whole skill moved to `skills/crisp-proof/references/runtime-mode.md` and the recorder to `skills/crisp-proof/scripts/evidence.sh`. `/crisp-proof`'s description carries the old trigger phrases, and a new **Two kinds of proof** table routes between before/after pairs and a recorded run.

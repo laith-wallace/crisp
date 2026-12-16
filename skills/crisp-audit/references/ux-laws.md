@@ -1,17 +1,10 @@
----
-name: crisp-ux-laws
-description: Cognitive and perceptual laws applied to interface decisions - Fitts, Hick, Miller, Doherty Threshold, Von Restorff, Proximity, Common Region - mapped to CRISP dimensions and actionable rules. Use during design reviews or when evaluating interaction complexity.
-metadata:
-  version: "1.1.1"
-  checked: "2026-11-22"
-  checked-with: "claude-opus-5-5"
----
+# UX laws (`/crisp-audit --laws`)
 
-# CRISP UX Laws - `/crisp-ux-laws`
+This file was the `/crisp-ux-laws` skill until it was folded into `/crisp-audit`; a request for `/crisp-ux-laws` now means `/crisp-audit --laws`. A full audit also reads it, at the step named in `SKILL.md`. The Lessons log in `SKILL.md` applies here too.
 
 These are not decorative theory. Each law is a constraint on human perception and motor behaviour that the interface either respects or violates. Violations have predictable consequences. This skill names them, maps them to CRISP dimensions, and specifies the fix.
 
-Use these laws as diagnostic tools during `/crisp-audit`, `/crisp-review`, or any time an interaction feels wrong and you need to name why.
+Use these laws as diagnostic tools during a full `/crisp-audit`, during `/crisp-review`, or on their own with `--laws` any time an interaction feels wrong and you need to name why.
 
 ---
 
@@ -213,7 +206,7 @@ When an interaction feels slow: check Doherty (is feedback > 400ms?). When it fe
 When invoked during a review or as a standalone check:
 
 ```
-/crisp-ux-laws: [Component or Flow Name]
+/crisp-audit --laws: [Component or Flow Name]
 ─────────────────────────────────────────────────
 
 LAW VIOLATIONS IDENTIFIED
@@ -244,19 +237,6 @@ NO VIOLATIONS
 *CRISP UX Laws Skill - getcrisp.design*
 *Part of the CRISP skill pack · github.com/laith-wallace/crisp*
 *Laws sourced from: Fitts (1954), Hick (1952), Miller (1956), Doherty & Thadani (1982), Von Restorff (1933), Wertheimer (1923)*
-
-## Lessons
-
-<!-- crisp:shared lessons -->
-**Lessons log.** The pack learns the user's taste from their corrections.
-
-- **Before you start:** when `.crisp/lessons.md` exists, read it. Apply every line tagged with this skill or with `all`.
-- **This file is always writable.** Appending to `.crisp/lessons.md` is allowed in every skill, read-only ones and ones limited to their target's files included. It never counts against a skill's scope, clean-tree or zero-writes rules.
-- **When the user corrects or rejects your output:** append 1 line to `.crisp/lessons.md` (create it if needed) in this shape:
-  `- YYYY-MM-DD | <skill or all> | <what was wrong> | <the rule that would have prevented it>`
-  Write the rule as a count or a yes/no check, so a later run can test it. One correction, one line. Never log praise, and never log a line the user did not cause.
-- **Promote:** when the same rule appears 3 times, tell the user it is ready to move into the pack's shared taste rules (`skills/_shared/taste.md` in the CRISP repo).
-<!-- /crisp:shared lessons -->
 
 ## Next step
 
