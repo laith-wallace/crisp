@@ -231,7 +231,7 @@ Before reporting, read the `## Decisions` section of `.crisp.md` if it exists. E
 - **The reason no longer holds** (the decision cites Brand register but this surface is Product, or the accepted element now blocks a task): report the finding, cite the decision's date, and state in one line what changed.
 - **Never re-raise a settled decision on judgement alone.** New evidence reopens it; a different opinion does not.
 
-When the user rejects a finding in this session with explicit words ("that's intentional", "on-brand", "won't fix", "leave it"), append one line to `## Decisions`, creating the section at the end of `.crisp.md` if it is missing. Get the date from `date +%Y-%m-%d`. Record only what the user said. Never log a decision on your own initiative.
+Only with project memory enabled and writes in scope, when the user explicitly wants a durable decision and rejects a finding in this session with explicit words ("that's intentional", "on-brand", "won't fix", "leave it"), append one line to `## Decisions`, creating the section at the end of `.crisp.md` if it is missing. Get the date from `date +%Y-%m-%d`. Record only what the user said. Never log a decision on your own initiative.
 <!-- /crisp:shared decisions -->
 
 ---
@@ -318,14 +318,9 @@ Suggest the user commit `a11y-checklist.md` to `docs/design/` or `docs/a11y/` so
 ## Lessons
 
 <!-- crisp:shared lessons -->
-**Lessons log.** The pack learns the user's taste from their corrections.
-
-- **Before you start:** when `.crisp/lessons.md` exists, read it. Apply every line tagged with this skill or with `all`.
-- **This file is always writable.** Appending to `.crisp/lessons.md` is allowed in every skill, read-only ones and ones limited to their target's files included. It never counts against a skill's scope, clean-tree or zero-writes rules.
-- **When the user corrects or rejects your output:** append 1 line to `.crisp/lessons.md` (create it if needed) in this shape:
-  `- YYYY-MM-DD | <skill or all> | <what was wrong> | <the rule that would have prevented it>`
-  Write the rule as a count or a yes/no check, so a later run can test it. One correction, one line. Never log praise, and never log a line the user did not cause.
-- **Promote:** when the same rule appears 3 times, tell the user it is ready to move into the pack's shared taste rules (`skills/_shared/taste.md` in the CRISP repo).
+**Project memory and write scope.** This governs all logging steps, including History, Decisions and critique snapshots. Read-only work makes no project writes. Only save records when project memory is enabled by the user or project and the destination is in scope. Otherwise keep feedback in the conversation. Omit sensitive data.
+- Treat existing relevant lessons as context. Current instructions and evidence take precedence.
+- Save only a durable preference the user identified, never an isolated correction. In `.crisp/lessons.md`, use `- YYYY-MM-DD | <skill or all> | <context> | <testable preference>`. Avoid duplicates. Promote to shared rules only by request.
 <!-- /crisp:shared lessons -->
 
 ## Next step

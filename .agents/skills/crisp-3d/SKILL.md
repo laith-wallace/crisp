@@ -193,10 +193,10 @@ An empty, failed, or `inconclusive` capture goes under `Not checked`, never unde
 ## Longitudinal tracking
 
 <!-- crisp:shared history -->
-**Top-level runs only.** Write `## History` lines and `crisp critique write` snapshots only when the user invoked this skill directly. When another skill calls it (`/crisp-loop`, `/crisp-proof`, `/crisp-variants`, or a CRISP Live session), skip both writes and hand the result back to the caller, because the caller writes one line for the whole run and nested writes would multiply entries (a five-iteration loop would otherwise log six lines). `## Decisions` lines are not affected: they record what the user said, whoever ran the skill.
+**Optional history.** Only log directly requested runs when project memory is enabled and writes are in scope. Skip all History, Decisions and critique writes in read-only work. Nested calls return evidence to the caller without logging.
 <!-- /crisp:shared history -->
 
-Append one line to `## History` in `.crisp.md` if it exists. Date from `date +%Y-%m-%d`, never memory:
+Only when logging is authorised by the project memory rules, append one line to `## History` in `.crisp.md` if it exists. Date from `date +%Y-%m-%d`, never memory:
 
 ```
 - [YYYY-MM-DD] | /crisp-3d | [N] stops, scores [start avg] -> [end avg] | [status] | [site]

@@ -120,7 +120,7 @@ In containers where Chromium fails with "No usable sandbox", launch with `args: 
 
 **Path C - the harness's own browser tools** (Claude in Chrome, computer use): navigate, set the viewport, screenshot, save with the same naming scheme.
 
-**Path D - no browser at all:** stop and ask the user for the captures. Do not describe what the screenshots would show.
+**Path D - no browser at all:** run available nonvisual checks and label visual assertions unverified. Request captures only if necessary to finish. Do not describe what the screenshots would show.
 
 Naming, always: `.artifacts/proof/<slug>/<nn>-<state>-<viewport>[-<theme>]-<before|after>.png`. Add `.artifacts/` to `.gitignore` if it is not there - evidence gets uploaded, never committed.
 
@@ -260,12 +260,12 @@ Run the PR title and body through `/crisp-unslop` before posting.
 ## Longitudinal tracking
 
 <!-- crisp:shared history -->
-**Top-level runs only.** Write `## History` lines and `crisp critique write` snapshots only when the user invoked this skill directly. When another skill calls it (`/crisp-loop`, `/crisp-proof`, `/crisp-variants`, or a CRISP Live session), skip both writes and hand the result back to the caller, because the caller writes one line for the whole run and nested writes would multiply entries (a five-iteration loop would otherwise log six lines). `## Decisions` lines are not affected: they record what the user said, whoever ran the skill.
+**Optional history.** Only log directly requested runs when project memory is enabled and writes are in scope. Skip all History, Decisions and critique writes in read-only work. Nested calls return evidence to the caller without logging.
 <!-- /crisp:shared history -->
 
 The two `/crisp-review` runs in Step 4 are nested calls, so they write no History lines of their own; this one line records both grades.
 
-Append one line to `## History` in `.crisp.md` if it exists. Date from `date +%Y-%m-%d`:
+Only when logging is authorised by the project memory rules, append one line to `## History` in `.crisp.md` if it exists. Date from `date +%Y-%m-%d`:
 
 ```
 - [YYYY-MM-DD] | /crisp-proof | [IMPROVED/NO CHANGE/REGRESSED] | [surface] | [before grade] → [after grade] | [N] pairs, [N] untested
@@ -274,14 +274,9 @@ Append one line to `## History` in `.crisp.md` if it exists. Date from `date +%Y
 ## Lessons
 
 <!-- crisp:shared lessons -->
-**Lessons log.** The pack learns the user's taste from their corrections.
-
-- **Before you start:** when `.crisp/lessons.md` exists, read it. Apply every line tagged with this skill or with `all`.
-- **This file is always writable.** Appending to `.crisp/lessons.md` is allowed in every skill, read-only ones and ones limited to their target's files included. It never counts against a skill's scope, clean-tree or zero-writes rules.
-- **When the user corrects or rejects your output:** append 1 line to `.crisp/lessons.md` (create it if needed) in this shape:
-  `- YYYY-MM-DD | <skill or all> | <what was wrong> | <the rule that would have prevented it>`
-  Write the rule as a count or a yes/no check, so a later run can test it. One correction, one line. Never log praise, and never log a line the user did not cause.
-- **Promote:** when the same rule appears 3 times, tell the user it is ready to move into the pack's shared taste rules (`skills/_shared/taste.md` in the CRISP repo).
+**Project memory and write scope.** This governs all logging steps, including History, Decisions and critique snapshots. Read-only work makes no project writes. Only save records when project memory is enabled by the user or project and the destination is in scope. Otherwise keep feedback in the conversation. Omit sensitive data.
+- Treat existing relevant lessons as context. Current instructions and evidence take precedence.
+- Save only a durable preference the user identified, never an isolated correction. In `.crisp/lessons.md`, use `- YYYY-MM-DD | <skill or all> | <context> | <testable preference>`. Avoid duplicates. Promote to shared rules only by request.
 <!-- /crisp:shared lessons -->
 
 ## Next step

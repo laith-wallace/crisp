@@ -1,6 +1,6 @@
 ---
 name: crisp-brief
-description: "Turn a vague design request into a structured, unambiguous design brief - writes .brief.md with problem statement, target user, observable success criteria, scope, constraints, and CRISP priority. Use when a request is vague or before designing anything new: 'write a brief', 'scope this feature', 'what exactly are we building'."
+description: "Turn a vague design request into a structured, unambiguous design brief - writes .brief.md with problem statement, target user, observable success criteria, scope, constraints, and CRISP priority. Use when scope is unclear or the user requests a brief: 'write a brief', 'scope this feature', 'what exactly are we building'."
 metadata:
   version: "1.4.2"
   checked: "2026-11-22"
@@ -24,8 +24,8 @@ A brief that agrees with everything protects nothing. While interviewing and sha
 ## Intake Protocol
 
 Interview rules, in force for every question below:
-1. Ask one question at a time. Wait for the answer before asking the next.
-2. If a *fact* can be found in the environment (framework, existing components, analytics events, current copy), look it up instead of asking. The *decisions* - success criteria, scope, priorities - are the user's: put each one to them and wait.
+1. Batch material gaps in one message. Use one question at a time only for a requested interview.
+2. Look up available facts first. Draft reversible assumptions and label them. Leave unresolved business decisions to the user.
 3. Skip any question the request already answers.
 4. Do not write the brief until the Readiness Gate below is passed.
 5. Headless exception: if no reply is possible (a scheduled, CI, or other unattended run), do not wait. Answer each question from the request and the environment, list every answer you inferred as an assumption under Open Questions, and go straight to writing with `Status: Draft - confirmation pending`.
@@ -39,7 +39,7 @@ Ask only:
 3. "What observable outcome would tell you this worked?"
 
 **If `.crisp.md` does not exist** (no project context):
-Ask all six questions:
+Check these six topics for material gaps:
 1. "Describe the request in one sentence - what did someone ask you to design or improve?"
 2. "Who specifically will use this? (role, how often, technical level)"
 3. "How do people handle this today, and where does that break down?"
@@ -64,21 +64,19 @@ Before writing the brief, flag any of these patterns and prompt for clarificatio
 | An existing component, pattern, or product already covers most of it | "This may not need new design" | "What does [existing thing] fail to do for this user?" |
 | A success criterion only the requester could judge ("feels cleaner", "more intuitive") | "Nobody else can check this" | "What would a stranger watch the user do to know it worked?" |
 
-Do not write the brief until flagged items are resolved or the user explicitly accepts the ambiguity.
+Do not finalise an ambiguous brief until flagged items are resolved or the user explicitly accepts the ambiguity.
 
 ---
 
 ## Readiness Gate
 
-Before writing, restate the brief as a working hypothesis in 2-3 sentences: who, what breaks for them today, and what will be observably different. Then ask one question: "Write the brief from this, or adjust it first?"
-
-Write only on a yes. On an adjustment, fold it in and restate. If no reply is possible (a headless or scheduled run), write the brief anyway with `Status: Draft - confirmation pending` (see interview rule 5), and put the hypothesis and the gate question first under Open Questions. This is the moment a misunderstanding costs one sentence instead of a whole design.
+Draft the requested brief directly when the outcome is clear. Summarise the user, problem and observable change. If decisions remain open, label a provisional draft and list them together. Wait before finalising only for reserved decisions or requested sign-off. Never infer approval from silence.
 
 ---
 
 ## CRISP Dimension Mapping
 
-Read the request, determine the most likely primary CRISP dimension, then **assert it and ask for confirmation** rather than presenting a menu. This is faster and treats the user as a collaborator.
+Infer the primary dimension from evidence. Ask only when a competing priority would change the work.
 
 Dimension signals:
 - **C (Contextual)** - users are confused about where they are, what happened, or what to do next
@@ -87,9 +85,9 @@ Dimension signals:
 - **S (Seamless)** - users are interrupted, redirected, or forced out of their workflow
 - **P (Powerful)** - complexity is poorly managed, or expert users can't work efficiently
 
-Assert-then-confirm format:
+Example rationale:
 ```
-Primary dimension: S (Seamless) - this is a workflow interruption problem. Confirm, or tell me which dimension is more relevant.
+Primary dimension: S (Seamless) - this is a workflow interruption problem.
 ```
 
 Not a menu:
@@ -103,7 +101,7 @@ Use the register and product type from `.crisp.md` to weight dimension priority 
 
 ## Output Format
 
-Write `.brief.md` to the project root. If one already exists, ask "Replace the existing brief for [its title], or keep both?" and on "keep both" (or no reply) write `.brief-<slug>.md` instead, because silently overwriting a brief loses decisions someone already made. Every later step - the cold read, the report, the `/feature-design` suggestion - uses the file you actually wrote, called the brief file below.
+Write `.brief.md` to the project root. If one already exists, preserve it unless replacement was requested. Choose an unused filename such as `.brief-<slug>.md` instead, because silently overwriting a brief loses decisions someone already made. Every later step - the cold read, the report, the `/feature-design` suggestion - uses the file you actually wrote, called the brief file below.
 
 Two rules for filling the template, kept outside it so they are never copied into the file:
 - **Problem** is the underlying need, not the request. Bad: "We need a dashboard redesign". Good: "Account managers can't identify at-risk accounts without switching between three tools".
@@ -195,7 +193,7 @@ No praise. No rewrites. Findings only, most severe first. If a lens has nothing,
 
 **Folding findings back in:**
 - A gap you can close from facts already in the environment: fix the brief directly.
-- A gap that needs a decision: put it to the user, one question at a time, P0 first. Update the brief with the answer.
+- Batch remaining decisions with P0 first. Update the brief with confirmed answers.
 - A finding the user chooses not to resolve: add it to Open Questions, tagged `(cold read)`.
 - Then fill the `Check:` line with what actually ran: `Cold read`, `Self-check`, or `Skipped at user request`. Set `Status: Stress-tested` only after a cold read. A `Draft - confirmation pending` status stays as it is until the user confirms the brief; the check never clears it.
 
@@ -210,14 +208,9 @@ Tell the user which file was written and what check it got: cold read, self-chec
 ## Lessons
 
 <!-- crisp:shared lessons -->
-**Lessons log.** The pack learns the user's taste from their corrections.
-
-- **Before you start:** when `.crisp/lessons.md` exists, read it. Apply every line tagged with this skill or with `all`.
-- **This file is always writable.** Appending to `.crisp/lessons.md` is allowed in every skill, read-only ones and ones limited to their target's files included. It never counts against a skill's scope, clean-tree or zero-writes rules.
-- **When the user corrects or rejects your output:** append 1 line to `.crisp/lessons.md` (create it if needed) in this shape:
-  `- YYYY-MM-DD | <skill or all> | <what was wrong> | <the rule that would have prevented it>`
-  Write the rule as a count or a yes/no check, so a later run can test it. One correction, one line. Never log praise, and never log a line the user did not cause.
-- **Promote:** when the same rule appears 3 times, tell the user it is ready to move into the pack's shared taste rules (`skills/_shared/taste.md` in the CRISP repo).
+**Project memory and write scope.** This governs all logging steps, including History, Decisions and critique snapshots. Read-only work makes no project writes. Only save records when project memory is enabled by the user or project and the destination is in scope. Otherwise keep feedback in the conversation. Omit sensitive data.
+- Treat existing relevant lessons as context. Current instructions and evidence take precedence.
+- Save only a durable preference the user identified, never an isolated correction. In `.crisp/lessons.md`, use `- YYYY-MM-DD | <skill or all> | <context> | <testable preference>`. Avoid duplicates. Promote to shared rules only by request.
 <!-- /crisp:shared lessons -->
 
 ## Next step
