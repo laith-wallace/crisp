@@ -1,6 +1,6 @@
 ---
 name: crisp-brand
-description: Turn a project's chosen look into a usable brand system, after asking one question first - is this a website or an app? Website route builds a /brand page in the project's own stack (logo rules, colour with contrast, type, voice, buttons). App route builds the design system (tokens file plus core components with every state) and one self-contained design-system.html that shows every token and component. Reads DESIGN.md from /crisp-worlds or /crisp-study and never invents a brand. Use when "make a brand page", "build our design system", "showcase our components", "brand guidelines page", "set up tokens and components", or right after a direction is picked. Not for choosing the look (use /crisp-worlds), extracting tokens from a reference (use /crisp-study), or restyling a live surface (use /crisp-redesign).
+description: Build a website brand page or an app design system and offline showcase from an existing visual direction. Use when asked to document a brand or implement a token and component library. Use crisp-worlds for choosing a direction and crisp-study for extracting one from references.
 license: MIT
 metadata:
   version: "1.0.0"
@@ -11,7 +11,7 @@ metadata:
 
 # /crisp-brand - Brand Page or Design System
 
-A chosen direction is only useful once the team can see it and build with it. A website needs a `/brand` page that shows the brand to people. An app needs a design system that developers build with, and a page that shows it. This skill asks which one you are building, then builds that, from the tokens you already chose.
+A chosen direction is only useful once the team can see it and build with it. A website needs a `/brand` page that shows the brand to people. An app needs a design system that developers build with, and a page that shows it. Build the requested deliverable from the tokens you already chose.
 
 ## When to use / not use
 
@@ -22,32 +22,24 @@ A chosen direction is only useful once the team can see it and build with it. A 
 | An app needs tokens, core components and a showcase page | Restyle a live surface to the tokens -> `/crisp-redesign` |
 | Components drifted and need one source again | Spec one new feature -> `/feature-design` |
 
-## Step 0: ask the route (always first)
+## Step 0: resolve the route
 
-Before reading files or writing anything, ask exactly one question and wait for the answer:
-
-> What are you building?
-> 1. **A website** - I build a `/brand` page in your site.
-> 2. **An app** - I build the design system (tokens and components) and a `design-system.html` page that shows it.
-
-- Ask even when the request seems to say which. If it does, ask as a confirmation: "You said website, so I will build the `/brand` page. Right?" One word back is enough.
-- Product with both (a marketing site and an app): ask which to build first. Run the skill again for the other.
-- No reply possible (headless run, sub-agent): stop with `WAITING: route`. Never guess the route.
+Use the requested deliverable and project evidence. A website gets a `/brand` page. An app gets tokens, components and `design-system.html`. If both are requested, run the route-specific steps and output template separately for each. Only ask when the distinction remains ambiguous and changes the deliverable. Keep unresolved work pending without blocking independent checks.
 
 ## Inputs
 
 | Input | Default | Notes |
 |---|---|---|
-| Route | asked in Step 0 | `website` or `app`. Never inferred |
+| Route | resolved in Step 0 | `website` or `app` |
 | Token source | the project's token file in code (CSS variables, `@theme`, `tailwind.config.*`) | Else the first of `DESIGN.md`, `DESIGN.worlds.md`, `DESIGN.study.md` at the repo root: this is the design file below. None of the four found: stop with `NO TOKENS` |
 | Brand facts | `.crisp.md`, `.brief.md` | Name, logo files, voice. Missing facts are asked for once, in one message |
 | `--out` | by route and stack | See the route steps. An existing file is overwritten only after the user says so |
 
 ## Steps
 
-1. **Ask the route** (Step 0). Write the answer in the report's first line.
+1. **Resolve the route** (Step 0). State the choice.
 2. **Load the tokens.** Read the token source. List every token by role: colours, type styles, spacing, radius, shadow, motion. Note which have a dark value. The token file in code wins over the design file for values (the Inputs order), and any difference between them goes in the report as drift.
-3. **Load the brand facts.** From `.crisp.md` and `.brief.md`: the brand name, the logo files that exist in the repo (search for `logo`, `wordmark`, `mark` in svg, png and webp files), and the voice rules. Ask once for anything missing. Whatever is still missing after that is left out, never invented, and listed in the report.
+3. **Load the brand facts.** From `.crisp.md` and `.brief.md`: the brand name, the logo files that exist in the repo (search for `logo`, `wordmark`, `mark` in svg, png and webp files), and the voice rules. Batch only essential missing facts. Omit optional gaps. Whatever is still missing after that is left out, never invented, and listed in the report.
 4. **Detect the stack.** Next.js app router, Next.js pages router, Astro, SvelteKit, Vue or Nuxt, Vite with React, plain HTML, or Tailwind on top of any of them. Build in the stack and conventions the project already uses.
 5. **Build the route** (below).
 6. **Check.** Run the finish check below on the built page. Then the binary rules. Fix and re-check, at most 3 rounds.
@@ -92,7 +84,7 @@ Reuse a component that already exists: restyle it to the tokens, never duplicate
 
 ## Binary rules
 
-1. Zero routes guessed: the route came from the user's answer.
+1. Ground the route in the request or project evidence. Ask only about unresolved ambiguity.
 2. Zero invented tokens: every colour, type, spacing and radius value on the page traces to the token source.
 3. Zero invented brand facts: no logo, voice line, tagline or history the files and the user did not give. Placeholders are listed in the report.
 4. Website route: every colour swatch shows its value and a contrast ratio with AA pass or fail. Zero values typed into the page instead of read from tokens.
@@ -130,25 +122,26 @@ Next: <command> - <why>
 
 ## Longitudinal tracking
 
-Append one line to `## History` in `.crisp.md` if it exists. Date from `date +%Y-%m-%d`:
+Only when logging is authorised by the project memory rules, append one line to `## History` in `.crisp.md` if it exists. Date from `date +%Y-%m-%d`:
 
 `- YYYY-MM-DD | /crisp-brand | <website or app> | <stop reason> | <file built>`
 
 ## Finish check
 
 <!-- crisp:shared finish-check -->
-**Finish check.** Before you say a built or changed page is done, measure it as the browser draws it. Screenshots go to `.crisp/render/`: tool output, git-ignored, and never counted as an edit outside this skill's scope.
+**Finish check.** Measure changed pages in the browser. Use a fresh private temporary directory for each run. Keep captures local and exclude secrets. Store project evidence only within scope. Never clear earlier runs.
 
 ```bash
-mkdir -p .crisp/render && { grep -qx '\*' .crisp/render/.gitignore 2>/dev/null || printf '\n*\n' >> .crisp/render/.gitignore; } && find .crisp/render -name '*.png' -delete
-npx @laith-wallace/crisp render-check "<local url>" --width 1280,375 --shots .crisp/render
+shots=$(mktemp -d) || exit 1
+printf 'Capture directory: %s\n' "$shots"
+npx @laith-wallace/crisp render-check "<local url>" --width 1280,375 --shots "$shots"
 ```
 
 - Exit 0: clean. Say so in the report.
 - Exit 2: findings. `page-overflow-x`, `overlapping-text`, `text-cut` and `text-spills` are bugs, never style choices. Fix them and run it again, at most 3 rounds.
 - Exit 3 (inconclusive), exit 1 (no URL, no Playwright, or the page did not load), or no local URL to give it: report `render-check: untested` with the reason. Never report the page as checked, and open no screenshots: an untested or inconclusive run proves nothing about the layout.
 
-Only after exit 0 or 2, open `.crisp/render/render-1280.png` and `.crisp/render/render-375.png` (the folder was emptied first, so both are from this run) and look at them once against the taste rules. A clean exit code proves the layout holds, not that the page has taste.
+Only after exit 0 or 2, open `$shots/render-1280.png` and `$shots/render-375.png` (the directory is unique, so both are from this run) and look at them once against the taste rules. A clean exit code proves the layout holds, not that the page has taste.
 <!-- /crisp:shared finish-check -->
 
 For the app route's `design-system.html`, serve its folder first (`python3 -m http.server 4321`) and pass `http://localhost:4321/design-system.html` as the URL.
@@ -156,9 +149,9 @@ For the app route's `design-system.html`, serve its folder first (`python3 -m ht
 ## Taste rules
 
 <!-- crisp:shared taste -->
-**Taste rules.** Each rule is a count, so a check can say pass or fail. Rules 1 to 7 apply when this skill makes or judges a rendered UI (a screen, a page, a component). The copy tells apply to all copy, prose included. Where this skill states a stricter limit for the same pattern, the stricter limit wins. Em dashes follow this skill's own rule where it has one.
+**Design defaults.** Use rules 1 to 7 for rendered UI and the copy guidance for all writing, including UI strings. Treat stylistic counts as starting points. Adapt them to the audience, product, approved identity and brief. Explain meaningful exceptions. Keep factual accuracy, accessibility, attribution and explicit constraints mandatory.
 
-1. **One detail only this client has.** Each screen shows at least 1 detail taken from the brief or the product: its units, its terms, its real prices, hours or numbers. A screen that would fit any business in the category fails.
+1. **Specificity.** Prefer relevant product details where available. Never invent facts to meet a quota.
 2. **Real material first.** The client's own product, UI, photos and words lead. A stand-in (stock photo, mock data, coined name) is listed in the report as a stand-in. Zero stand-ins are presented as the client's own.
 3. **One system.** 1 primary and 1 secondary button style, 1 card style, 1 radius scale, 1 heading scale, 1 link style per surface.
 4. **One bold move per screen.** At most 1 element per screen breaks the system (an oversized heading, a full-bleed photo, a colour block). Everything around it stays quiet.
@@ -201,14 +194,9 @@ For the app route's `design-system.html`, serve its folder first (`python3 -m ht
 ## Lessons
 
 <!-- crisp:shared lessons -->
-**Lessons log.** The pack learns the user's taste from their corrections.
-
-- **Before you start:** when `.crisp/lessons.md` exists, read it. Apply every line tagged with this skill or with `all`.
-- **This file is always writable.** Appending to `.crisp/lessons.md` is allowed in every skill, read-only ones and ones limited to their target's files included. It never counts against a skill's scope, clean-tree or zero-writes rules.
-- **When the user corrects or rejects your output:** append 1 line to `.crisp/lessons.md` (create it if needed) in this shape:
-  `- YYYY-MM-DD | <skill or all> | <what was wrong> | <the rule that would have prevented it>`
-  Write the rule as a count or a yes/no check, so a later run can test it. One correction, one line. Never log praise, and never log a line the user did not cause.
-- **Promote:** when the same rule appears 3 times, tell the user it is ready to move into the pack's shared taste rules (`skills/_shared/taste.md` in the CRISP repo).
+**Project memory and write scope.** This governs all logging steps, including History, Decisions and critique snapshots. Read-only work makes no project writes. Only save records when project memory is enabled by the user or project and the destination is in scope. Otherwise keep feedback in the conversation. Omit sensitive data.
+- Treat existing relevant lessons as context. Current instructions and evidence take precedence.
+- Save only a durable preference the user identified, never an isolated correction. In `.crisp/lessons.md`, use `- YYYY-MM-DD | <skill or all> | <context> | <testable preference>`. Avoid duplicates. Promote to shared rules only by request.
 <!-- /crisp:shared lessons -->
 
 ## Next step

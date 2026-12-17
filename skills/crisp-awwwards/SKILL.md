@@ -1,6 +1,6 @@
 ---
 name: crisp-awwwards
-description: Build or score a website to award-jury standard as one chain - brief, two references, a six-line direction the user approves, tokens, one signature moment specified before code, a complete static page first, then motion on a single scroll engine, a craft pass, speed and accessibility hardening, and a blind jury score out of 10 weighted Design 40, Usability 30, Creativity 20, Content 10. Calls the existing CRISP skills in order and holds the rules none of them hold. Use when "awwwards-level site", "award-winning website", "agency-grade", "make this portfolio / studio / brand / launch site feel premium", "site of the day quality", "is my site awwwards-worthy", or "score my site like a jury". Not for a site that is one 3D scene (use /crisp-3d), a page whose only job is conversion (use /crisp-funnel), app screens and dashboards (use /crisp-redesign or /crisp-audit --plans), or one effect in an existing page (use /crisp-design-eng).
+description: Build or score a website to award-jury standard as one chain - brief, two references, a six-line direction aligned with the brief, tokens, one signature moment specified before code, a complete static page first, then motion on a single scroll engine, a craft pass, speed and accessibility hardening, and a blind jury score out of 10 weighted Design 40, Usability 30, Creativity 20, Content 10. Calls the existing CRISP skills in order and holds the rules none of them hold. Use when "awwwards-level site", "award-winning website", "agency-grade", "make this portfolio / studio / brand / launch site feel premium", "site of the day quality", "is my site awwwards-worthy", or "score my site like a jury". Not for a site that is one 3D scene (use /crisp-3d), a page whose only job is conversion (use /crisp-funnel), app screens and dashboards (use /crisp-redesign or /crisp-audit --plans), or one effect in an existing page (use /crisp-design-eng).
 license: MIT
 metadata:
   version: "1.0.0"
@@ -26,7 +26,7 @@ Two things follow, and every phase below serves them:
 
 This is an acceptance bar. Never call the result award-winning, award-level or jury-approved in the site, the copy or the report. The score in Phase 10 is a prediction by a judge in this session, and the report says so.
 
-You are the manager. The agent builds. You pick the references, approve the direction, and decide when it is good enough. This skill never makes those three calls for an attended user.
+Honour user-supplied references and reserved decisions. When delivery is delegated, choose appropriate references and a reversible direction within the brief.
 
 Load `.crisp.md` if it exists.
 
@@ -61,7 +61,7 @@ Run the phases in order. Each phase writes a file the next phase reads. Skip a p
 |---|---|---|---|
 | 1 Brief | `/crisp-brief` | `.brief.md` | Who visits, what they must feel, the pages, the one action |
 | 2 References | `/crisp-research`, or `/crisp-study --canvas` per reference | `.research.md` | 2 references, each seen, one idea taken from each |
-| 3 Direction | this skill | `.crisp/awwwards/direction.md` | Six lines and the budgets, approved by the user |
+| 3 Direction | this skill | `.crisp/awwwards/direction.md` | Six lines and the budgets, approved or delegated |
 | 4 System | `/crisp-worlds --refs`, or `/crisp-study` for an existing brand | `DESIGN.md` | Type, colour roles, grid, spacing, one easing curve |
 | 5 Signature | this skill | `.crisp/awwwards/signature.md` | Trigger, phases, timing, phone version, still version |
 | 6 Static build | this skill, `/crisp-copy` | the site, no motion | Every page complete and usable with JavaScript off |
@@ -79,7 +79,7 @@ A link is not a reference until the agent has looked at the picture.
 - Take pacing, contrast, image treatment and motion principle. Never take a reference's layout, copy, images, logo, code or its signature effect.
 - When `.crisp/taste-bank/` holds a fitting reference, use it and say so.
 
-## Phase 3 - the direction, then stop
+## Phase 3 - direction
 
 Write `.crisp/awwwards/direction.md` before any markup. Six lines, each drawn from what the product does and who it is for, never from a trend.
 
@@ -107,7 +107,7 @@ Add the budgets to the same file. They are design decisions made here, because t
 | Motion libraries | 1 | 2 |
 | Smooth-scroll engines | 1 | 1 |
 
-Show the user the six lines, the register and the 2 references, and wait for a yes before Phase 4. Use a question tool when one exists. Skip the wait only when the user already said to carry on without asking. Headless runs state each pick as an assumption.
+Record the direction, register and references. Proceed for delegated delivery. Otherwise wait for approval of the references and direction before Phase 4. Honour requested checkpoints even when delegated. In unattended runs leave any required approval pending and report the proposed direction.
 
 ## Phase 5 - the signature moment
 
@@ -219,7 +219,7 @@ For "is my site awwwards-worthy?". Changes no files.
 10. Every speed number in the report was measured this run on a throttled phone profile.
 11. The judge is a fresh sub-agent. Without one, the report says `Judge: degraded (same context)`.
 12. The words award-winning, award-level and jury-approved appear nowhere in the site or the report.
-13. The user picks the references, approves the direction, and decides when it is good enough.
+13. Honour reserved choices and checkpoints. Document any delegated reference or direction decisions.
 
 ## Stop conditions
 
@@ -281,9 +281,9 @@ An empty, failed, or `inconclusive` capture goes under `Not checked`, never unde
 ## Taste
 
 <!-- crisp:shared taste -->
-**Taste rules.** Each rule is a count, so a check can say pass or fail. Rules 1 to 7 apply when this skill makes or judges a rendered UI (a screen, a page, a component). The copy tells apply to all copy, prose included. Where this skill states a stricter limit for the same pattern, the stricter limit wins. Em dashes follow this skill's own rule where it has one.
+**Design defaults.** Use rules 1 to 7 for rendered UI and the copy guidance for all writing, including UI strings. Treat stylistic counts as starting points. Adapt them to the audience, product, approved identity and brief. Explain meaningful exceptions. Keep factual accuracy, accessibility, attribution and explicit constraints mandatory.
 
-1. **One detail only this client has.** Each screen shows at least 1 detail taken from the brief or the product: its units, its terms, its real prices, hours or numbers. A screen that would fit any business in the category fails.
+1. **Specificity.** Prefer relevant product details where available. Never invent facts to meet a quota.
 2. **Real material first.** The client's own product, UI, photos and words lead. A stand-in (stock photo, mock data, coined name) is listed in the report as a stand-in. Zero stand-ins are presented as the client's own.
 3. **One system.** 1 primary and 1 secondary button style, 1 card style, 1 radius scale, 1 heading scale, 1 link style per surface.
 4. **One bold move per screen.** At most 1 element per screen breaks the system (an oversized heading, a full-bleed photo, a colour block). Everything around it stays quiet.
@@ -326,23 +326,18 @@ An empty, failed, or `inconclusive` capture goes under `Not checked`, never unde
 ## Lessons
 
 <!-- crisp:shared lessons -->
-**Lessons log.** The pack learns the user's taste from their corrections.
-
-- **Before you start:** when `.crisp/lessons.md` exists, read it. Apply every line tagged with this skill or with `all`.
-- **This file is always writable.** Appending to `.crisp/lessons.md` is allowed in every skill, read-only ones and ones limited to their target's files included. It never counts against a skill's scope, clean-tree or zero-writes rules.
-- **When the user corrects or rejects your output:** append 1 line to `.crisp/lessons.md` (create it if needed) in this shape:
-  `- YYYY-MM-DD | <skill or all> | <what was wrong> | <the rule that would have prevented it>`
-  Write the rule as a count or a yes/no check, so a later run can test it. One correction, one line. Never log praise, and never log a line the user did not cause.
-- **Promote:** when the same rule appears 3 times, tell the user it is ready to move into the pack's shared taste rules (`skills/_shared/taste.md` in the CRISP repo).
+**Project memory and write scope.** This governs all logging steps, including History, Decisions and critique snapshots. Read-only work makes no project writes. Only save records when project memory is enabled by the user or project and the destination is in scope. Otherwise keep feedback in the conversation. Omit sensitive data.
+- Treat existing relevant lessons as context. Current instructions and evidence take precedence.
+- Save only a durable preference the user identified, never an isolated correction. In `.crisp/lessons.md`, use `- YYYY-MM-DD | <skill or all> | <context> | <testable preference>`. Avoid duplicates. Promote to shared rules only by request.
 <!-- /crisp:shared lessons -->
 
 ## Longitudinal tracking
 
 <!-- crisp:shared history -->
-**Top-level runs only.** Write `## History` lines and `crisp critique write` snapshots only when the user invoked this skill directly. When another skill calls it (`/crisp-loop`, `/crisp-proof`, `/crisp-variants`, or a CRISP Live session), skip both writes and hand the result back to the caller, because the caller writes one line for the whole run and nested writes would multiply entries (a five-iteration loop would otherwise log six lines). `## Decisions` lines are not affected: they record what the user said, whoever ran the skill.
+**Optional history.** Only log directly requested runs when project memory is enabled and writes are in scope. Skip all History, Decisions and critique writes in read-only work. Nested calls return evidence and any explicitly requested durable decision to the caller for a single authorised write.
 <!-- /crisp:shared history -->
 
-Append one line to `## History` in `.crisp.md` if it exists. Date from `date +%Y-%m-%d`, never memory:
+Only when logging is authorised by the project memory rules, append one line to `## History` in `.crisp.md` if it exists. Date from `date +%Y-%m-%d`, never memory:
 
 ```
 - [YYYY-MM-DD] | /crisp-awwwards | weighted [start] -> [end], usability [end] | [status] | [site]

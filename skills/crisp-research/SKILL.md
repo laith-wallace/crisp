@@ -1,6 +1,6 @@
 ---
 name: crisp-research
-description: "Design research synthesis before designing - searches designated reference sources (the Mobbin connector first when connected, with screenshots the agent actually looks at), surfaces competitive patterns, anti-patterns, CRISP dimension risks, and brief gaps, and for brand, 3D and immersive work blends two references into one concept. Writes .research.md, which /feature-design and /crisp-3d read. Use when a brief exists and you need patterns before designing: 'how do others do this', 'competitor patterns for onboarding', 'find references for a 3D site', 'research before we design'."
+description: Synthesise design patterns, risks and brief gaps from permitted evidence. Use when researching competitors, onboarding flows or visual references before design. Supports offline analysis and read-only answers. Save .research.md only for authorised project output.
 metadata:
   version: "1.2.0"
   checked: "2026-11-22"
@@ -43,13 +43,13 @@ The user will provide a brief in one of these forms:
 - What the feature does OR what problem it solves
 - Implied or stated user type
 
-**If the brief is too vague** (e.g. `make the dashboard better`, `settings`), do not search. Ask exactly one clarifying question:
+**If the brief is too vague** (e.g. `make the dashboard better`, `settings`), resolve the scope from available evidence before asking a clarifying question:
 
 ```
-Before I search, I need one thing: what is the specific user action or problem this feature addresses?
+Which user action or problem should the research address?
 ```
 
-Do not ask multiple questions. One question. Wait for the answer before proceeding.
+Use available context first. Batch only gaps that change which evidence to seek. Continue independent research and mark assumptions.
 
 ---
 
@@ -107,7 +107,7 @@ This does not block the research - it informs the `/feature-design` step to make
 
 ## Step 3 - Search designated sources
 
-Search these sources in the priority order defined for the feature type. Run searches in parallel where possible.
+Respect source restrictions. For offline or brief-only work skip all external searches, connector calls and collection changes. Label supplied evidence [from brief] and any permitted background patterns [from knowledge]. State what remains unverified. Otherwise use the following priorities.
 
 ### Source priority by feature type
 
@@ -137,7 +137,7 @@ When the Mobbin connector (MCP) is connected, use it before web search, because 
 - `search_sections` for website sections ("3D website", "hero", "pricing"), `search_screens` for app screens, `search_flows` for multi-step flows.
 - Ask for screenshots, not only links. A pattern you did not look at is not `[verified via search]`. Open the image of every pattern you cite.
 - For motion-heavy work (3D, scroll scenes), prefer results with recordings and open the full page, because the motion is the design.
-- Save every pick to one collection named after the feature (`create_collection`, then `save_content`) so the user can see the same set.
+- Save picks to a feature collection only when explicitly authorised to modify Mobbin. For read-only work return references in the response.
 
 **SaaSpo** - `saaspo.com`
 Search: `[feature keyword]`
@@ -177,7 +177,7 @@ If the user named references, use theirs. Never swap a user's reference for one 
 
 - Source access is unreliable in practice: Mobbin requires authentication, and SaaSpo and Screenlane index poorly in general web search. Use whatever search tool is available, fall down the priority order when a source is inaccessible, and skip dead sources silently.
 - Patterns may come from model knowledge when search is thin - label every pattern `[verified via search]` or `[from knowledge]`. Never present a knowledge pattern as a searched one.
-- Return named patterns only. No raw URLs in the output.
+- Name patterns and link verified sources where needed. Never invent a citation.
 - Maximum 3 patterns per at-risk dimension.
 - Deduplicate: if the same pattern appears across multiple sources, cite the highest-signal source only.
 - If a source returns no relevant results, skip it. Do not pad with irrelevant patterns.
@@ -226,11 +226,11 @@ Fails: [Dimension] - [Reason it fails the test question]
 
 ---
 
-## Step 6 - Compile, return, and write `.research.md`
+## Step 6 - Compile and return the research
 
-Return the following structure. This is the required output format. Do not deviate.
+Use this structure for a full research report. For a short request, return the relevant findings and evidence labels.
 
-After returning it, write the same content verbatim to `.research.md` in the project root. `/feature-design` reads `.brief.md` and `.research.md` automatically - the file is the pipeline, not the paste buffer.
+For read-only work or a response-only request, return findings in chat and skip every persistence step. For an authorised project deliverable, save the report as `.research.md` for `/feature-design`. Preserve existing work unless replacement is requested.
 
 ```
 /crisp-research: [Feature Name]
@@ -315,7 +315,7 @@ Next: <command> - <why>
 
 **British English** throughout all output text.
 
-**No raw URLs** in the output. Named patterns and named products only.
+Use descriptive links to verified sources when citing them.
 
 **No icons or emoji.** Typographic structure only.
 
@@ -333,14 +333,14 @@ Next: <command> - <why>
 
 ```
 /crisp-teach      →  writes .crisp.md (run first, once per project)
-/crisp-research   →  THIS SKILL: reads .crisp.md, writes .research.md
+/crisp-research   →  THIS SKILL: reads .crisp.md, optionally writes .research.md
 /crisp-review     →  30-second audit, grade + top 3 issues
 /crisp-audit      →  full scored evaluation across all 5 dimensions
 /feature-design   →  designs feature using CRISP principles (uses /crisp-research output)
 /handoff          →  developer-ready spec from reviewed design
 ```
 
-The output of `/crisp-research` is written to `.research.md`, which `/feature-design` reads automatically alongside `.brief.md`. The `PATTERNS FOUND`, `BENCHMARKS TO BEAT`, and `OPEN QUESTIONS FOR PM` sections map directly to the inputs `/feature-design` needs to produce a grounded feature spec.
+When file output is authorised, the output of `/crisp-research` is written to `.research.md`, which `/feature-design` reads automatically alongside `.brief.md`. The `PATTERNS FOUND`, `BENCHMARKS TO BEAT`, and `OPEN QUESTIONS FOR PM` sections map directly to the inputs `/feature-design` needs to produce a grounded feature spec.
 
 ---
 
@@ -363,14 +363,9 @@ The output of `/crisp-research` is written to `.research.md`, which `/feature-de
 ## Lessons
 
 <!-- crisp:shared lessons -->
-**Lessons log.** The pack learns the user's taste from their corrections.
-
-- **Before you start:** when `.crisp/lessons.md` exists, read it. Apply every line tagged with this skill or with `all`.
-- **This file is always writable.** Appending to `.crisp/lessons.md` is allowed in every skill, read-only ones and ones limited to their target's files included. It never counts against a skill's scope, clean-tree or zero-writes rules.
-- **When the user corrects or rejects your output:** append 1 line to `.crisp/lessons.md` (create it if needed) in this shape:
-  `- YYYY-MM-DD | <skill or all> | <what was wrong> | <the rule that would have prevented it>`
-  Write the rule as a count or a yes/no check, so a later run can test it. One correction, one line. Never log praise, and never log a line the user did not cause.
-- **Promote:** when the same rule appears 3 times, tell the user it is ready to move into the pack's shared taste rules (`skills/_shared/taste.md` in the CRISP repo).
+**Project memory and write scope.** This governs all logging steps, including History, Decisions and critique snapshots. Read-only work makes no project writes. Only save records when project memory is enabled by the user or project and the destination is in scope. Otherwise keep feedback in the conversation. Omit sensitive data.
+- Treat existing relevant lessons as context. Current instructions and evidence take precedence.
+- Save only a durable preference the user identified, never an isolated correction. In `.crisp/lessons.md`, use `- YYYY-MM-DD | <skill or all> | <context> | <testable preference>`. Avoid duplicates. Promote to shared rules only by request.
 <!-- /crisp:shared lessons -->
 
 ## Next step

@@ -37,7 +37,7 @@ Directions come from a curated library, `worlds/*.md`, not from a blank prompt, 
 
 ## Steps
 
-1. **Load context.** Read `.crisp.md` (register, users, Named Rules, `## Decisions`) and `.brief.md` if present. If both are missing, ask at most three questions in one message: what is it and for whom, which surface, and one product they admire or want to avoid. If there is no reply, see Headless below. State the register you will use and why in one line.
+1. **Load context.** Read `.crisp.md` and the brief supplied by the caller, including a named `.brief-<slug>.md`. Otherwise use the relevant project brief. Resolve ambiguous matches before relying on them. If both are missing and the request leaves material gaps, ask at most three questions in one message: what is it and for whom, which surface, and one product they admire or want to avoid. If there is no reply, see Headless below. State the register you will use and why in one line.
 2. **Write the category default on purpose.** Name what a typical product in this category ships (for invoicing: centred hero, AI pill badge, icon cards, gradient metrics) and build it as direction `A`, `isBaseline: true`, title "Category default". It is a real option, rendered with the same care, so the cost of doing nothing is visible. Never present it as a straw man with broken layout.
 3. **Shortlist worlds.** Run `crisp worlds list --register <register> --json`, and `--fights "<default>"` for the defaults you named in step 2. Pick 3 worlds that suit the brief. Every pair, and each against the baseline, must differ on at least 2 of: layout, type, colour, density (the same difference test as `/crisp-variants`). Write the pairwise axes down. Read each world in full with `crisp worlds show <id>` before using it.
 4. **Render previews.** For each direction write one self-contained HTML document: the surface's hero plus one real product surface (the dashboard, a settings panel, a list), with the brief's real copy and plausible data. Use the world's tokens exactly (`crisp worlds show <id> --css` prints them as CSS variables plus the Google Fonts link). Follow its layout grammar and its three signature moves. Rules for preview markup are in `references/world-format.md`.
@@ -49,21 +49,21 @@ Directions come from a curated library, `worlds/*.md`, not from a blank prompt, 
    npx @laith-wallace/crisp worlds serve        # optional; loopback only
    ```
    Fix any validation error it prints and re-run. Give the user the path or URL and the one-line recommendation.
-7. **Wait for the choice.** Stop here. The user clicks Build this (served: writes `.crisp/worlds/choice.json`; opened as a file: copies `build <id>` to paste back), or types "build B". Read it with `crisp worlds choice --json` (exit 3 means no choice yet). Never pick for an attended user.
+7. **Resolve the choice.** For exploration only, recommend one and stop at the picker. Accept a stated choice or read `crisp worlds choice --json` for the current picker. When the user delegates selection and delivery, record the best fit with its rationale and proceed. Without an explicit choice or delegated selection, stop at READY TO PICK. Never infer consent from silence. Proceed to steps 8 and 9 only within the requested scope.
 8. **Hand off to DESIGN.md.** For a world direction:
    ```bash
    npx @laith-wallace/crisp worlds to-design-md <worldId> --out <design file>
    npx @laith-wallace/crisp design-md lint <design file>
    ```
    The design file is `DESIGN.md`, or `DESIGN.worlds.md` when `DESIGN.md` already exists (say so; never overwrite). Add each `borrowedFrom` idea to its Do's and Don'ts by hand. If the baseline was chosen, write no DESIGN.md and say the category default stands.
-9. **Build and prove.** Hand over to `/crisp-redesign` (existing surface, overhaul mode) or `/feature-design` (new surface) with DESIGN.md as the token source. After the build, `/crisp-proof` captures baseline vs chosen with `/crisp-review` grades on both sides.
+9. **Build and prove.** Hand over to `/crisp-redesign` (existing surface, overhaul mode) or `/feature-design` (new surface) with the exact linted path from step 8 as the token source (including `DESIGN.worlds.md`). For the baseline retain the existing token source. After the build, `/crisp-proof` captures baseline vs chosen with `/crisp-review` grades on both sides.
 
 ## Headless and missing input
 
 | Situation | What to do |
 |---|---|
 | No `.crisp.md`, no brief, no reply to the questions | Infer register from the request (a dashboard or settings is product, a homepage or campaign is brand), state the assumption, continue |
-| No reply after the picker, or a non-interactive run | Pick the recommended direction yourself, write `choice.json` with `crisp worlds choice`-compatible fields (`{id, worldId, chosenAt}`) and `"auto": true`, and say "Recommended C recorded; reply build A/B/D to switch" |
+| No reply or non-interactive run | Leave the choice pending unless delegated. For a delegated pick record `{id, worldId, chosenAt, auto: true}` in `choice.json` and disclose the selection. |
 | No world fits the brief | Use the 2 closest, say which axis is a stretch, and never invent a world inline; propose a new world file instead |
 | Browser unavailable | The picker is still a file; give the path. Previews are HTML, so no screenshot is required |
 | The surface already has a DESIGN.md the team likes | Stop: this skill is for choosing a direction, and one is chosen. Suggest `/crisp-tune` or `/crisp-redesign` |
@@ -105,7 +105,7 @@ Run on every world preview before the picker is written.
 | SaaS cream + generic sans | Off-white background with no tint, Inter, Geist, Roboto or DM Sans on every level, zero distinctive colour decision |
 | Saturated aesthetic lane | Editorial-typographic (italic display serif + mono labels + ruled separators) used as a default not a deliberate choice |
 
-**Binary rule: one or more tells present = Fail. Zero tells = Pass.** It is a disqualifier, not a dimension. A tell recorded in `.crisp.md` `## Decisions` as accepted for this surface does not count. A purple gradient on a brand that is purple is not a tell. A pattern documented in the project's DESIGN.md or .crisp.md tokens is a decision, not a tell.
+**Contextual verdict.** A visual pattern or detector hit alone is advisory. Fail only for a demonstrated usability or accessibility defect, misleading content, or a specific conflict with the brief or design system. Cite the evidence. Respect intentional brand choices. Never excuse broken interactions or lost content as style.
 
 **Model overlay: Codex and GPT (agents standard).** Seed list, unverified: confirm with scripts/slop-harvest.mjs before trusting. These are tells commonly attributed to GPT-family output, not measured ones. Until a harvest run confirms a row, a match is a note in the report, not a Fail.
 
@@ -122,8 +122,8 @@ Run on every world preview before the picker is written.
 | Condition | Stop reason |
 |---|---|
 | Picker written, waiting for the user | `READY TO PICK` |
-| Choice recorded and the design file step 8 wrote linted clean (or the baseline chosen, with no file) | `CHOSEN <id>` |
-| Headless run, recommendation recorded | `AUTO-CHOSEN <id>` |
+| User choice recorded and the design file step 8 wrote linted clean (or the baseline chosen, with no file) | `CHOSEN <id>` |
+| Delegated pick recorded and step 8 lint passed or baseline chosen | `AUTO-CHOSEN <id>` |
 | Fewer than 2 worlds pass the difference test and the Slop Check | `NOT ENOUGH DISTINCT DIRECTIONS` - say which failed and why |
 | `crisp worlds picker` rejects the spec 3 times | `SPEC INVALID` - quote the errors |
 
@@ -150,7 +150,7 @@ Run on every world preview before the picker is written.
 Pick in the page, or reply: build A | build B | build C | build D
 ```
 
-After the choice: `**Stop reason:** CHOSEN C`, then for a world the design file step 8 wrote (`DESIGN.md`, or `DESIGN.worlds.md` when `DESIGN.md` already existed) and its lint line, or for the baseline the line `Category default stands; no DESIGN.md written.`, then the `Next:` line from the Next step list below.
+After the choice: report `CHOSEN <id>` for a user pick or `AUTO-CHOSEN <id>` for a delegated pick, then for a world the design file step 8 wrote (`DESIGN.md`, or `DESIGN.worlds.md` when `DESIGN.md` already existed) and its lint line, or for the baseline the line `Category default stands; no DESIGN.md written.`, then the `Next:` line from the Next step list below.
 
 ## Self-check before delivery
 
@@ -164,7 +164,7 @@ After the choice: `**Stop reason:** CHOSEN C`, then for a world the design file 
 
 ## Longitudinal tracking
 
-Append one line to `## History` in `.crisp.md` if it exists, after the choice. Date from `date +%Y-%m-%d`:
+Only when logging is authorised by the project memory rules, append one line to `## History` in `.crisp.md` if it exists, after the choice. Date from `date +%Y-%m-%d`:
 
 ```
 - [YYYY-MM-DD] | /crisp-worlds | [surface] | [N] directions, chose [id] ([worldId or baseline])
@@ -173,9 +173,9 @@ Append one line to `## History` in `.crisp.md` if it exists, after the choice. D
 ## Taste rules
 
 <!-- crisp:shared taste -->
-**Taste rules.** Each rule is a count, so a check can say pass or fail. Rules 1 to 7 apply when this skill makes or judges a rendered UI (a screen, a page, a component). The copy tells apply to all copy, prose included. Where this skill states a stricter limit for the same pattern, the stricter limit wins. Em dashes follow this skill's own rule where it has one.
+**Design defaults.** Use rules 1 to 7 for rendered UI and the copy guidance for all writing, including UI strings. Treat stylistic counts as starting points. Adapt them to the audience, product, approved identity and brief. Explain meaningful exceptions. Keep factual accuracy, accessibility, attribution and explicit constraints mandatory.
 
-1. **One detail only this client has.** Each screen shows at least 1 detail taken from the brief or the product: its units, its terms, its real prices, hours or numbers. A screen that would fit any business in the category fails.
+1. **Specificity.** Prefer relevant product details where available. Never invent facts to meet a quota.
 2. **Real material first.** The client's own product, UI, photos and words lead. A stand-in (stock photo, mock data, coined name) is listed in the report as a stand-in. Zero stand-ins are presented as the client's own.
 3. **One system.** 1 primary and 1 secondary button style, 1 card style, 1 radius scale, 1 heading scale, 1 link style per surface.
 4. **One bold move per screen.** At most 1 element per screen breaks the system (an oversized heading, a full-bleed photo, a colour block). Everything around it stays quiet.
@@ -218,14 +218,9 @@ Append one line to `## History` in `.crisp.md` if it exists, after the choice. D
 ## Lessons
 
 <!-- crisp:shared lessons -->
-**Lessons log.** The pack learns the user's taste from their corrections.
-
-- **Before you start:** when `.crisp/lessons.md` exists, read it. Apply every line tagged with this skill or with `all`.
-- **This file is always writable.** Appending to `.crisp/lessons.md` is allowed in every skill, read-only ones and ones limited to their target's files included. It never counts against a skill's scope, clean-tree or zero-writes rules.
-- **When the user corrects or rejects your output:** append 1 line to `.crisp/lessons.md` (create it if needed) in this shape:
-  `- YYYY-MM-DD | <skill or all> | <what was wrong> | <the rule that would have prevented it>`
-  Write the rule as a count or a yes/no check, so a later run can test it. One correction, one line. Never log praise, and never log a line the user did not cause.
-- **Promote:** when the same rule appears 3 times, tell the user it is ready to move into the pack's shared taste rules (`skills/_shared/taste.md` in the CRISP repo).
+**Project memory and write scope.** This governs all logging steps, including History, Decisions and critique snapshots. Read-only work makes no project writes. Only save records when project memory is enabled by the user or project and the destination is in scope. Otherwise keep feedback in the conversation. Omit sensitive data.
+- Treat existing relevant lessons as context. Current instructions and evidence take precedence.
+- Save only a durable preference the user identified, never an isolated correction. In `.crisp/lessons.md`, use `- YYYY-MM-DD | <skill or all> | <context> | <testable preference>`. Avoid duplicates. Promote to shared rules only by request.
 <!-- /crisp:shared lessons -->
 
 ## Next step

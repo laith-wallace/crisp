@@ -44,7 +44,7 @@ Target-image mode replaces steps A and B of the iteration with the steps in Targ
 Check all four before iteration 1. State the result in one line each.
 
 1. `git status --porcelain` on the scope files is empty, or the user has said dirty is fine. Record `git rev-parse --short HEAD` as the start commit.
-2. The scope list is written out - every file path the loop may edit. Zero edits outside it, ever. The loop's own outputs are logs and tool output, not edits: `.crisp/lessons.md`, `.crisp/render/`, `.crisp/loop/<slug>/` in target-image mode, and on a top-level run the one `## History` line in `.crisp.md` and the `.crisp/critique/` snapshot.
+2. List permitted files, including any authorised output paths. Use temporary storage for working evidence. Respect project memory and read-only scope.
 3. `.crisp.md` is loaded, or its absence is declared and the register is inferred from the target.
 4. The target renders: a dev server answers, or the files parse. A loop over a broken build fixes nothing.
 
@@ -116,8 +116,8 @@ Rank a finding by how much of the screen it spoils, never by how easy it is to f
 Per fix, binary:
 - Cite the file:line the review cited. No location, no fix - ask the review to be specific instead.
 - Use the specialist's rules when the issue is in their domain: `/crisp-a11y` for accessibility, `/crisp-copy` for strings, `/crisp-design-eng` for motion and component craft (its `references/component-craft.md` has the code fixes). Do not reinvent them.
-- Zero new dependencies. Zero suppression comments (`crisp-disable`) to make the detector pass - a suppression needs a reason and the user's approval, outside the loop.
-- Zero edits outside the scope list (the loop's own outputs in Preconditions item 2 are logs and tool output, not edits).
+- Avoid dependencies for cosmetic fixes. Only add one for an authorised in-scope need after checking existing alternatives, security, maintenance, size and compatibility. Verify the lockfile and tests. Zero suppression comments (`crisp-disable`) to make the detector pass - a suppression needs a reason and the user's approval, outside the loop.
+- Zero edits outside the scope list.
 - The build still passes after the fix (`npm run build` or the project's equivalent, and `tsc --noEmit` where present). A fix that breaks the build is reverted before the next review.
 
 With `--commit`, one commit per iteration:
@@ -136,10 +136,10 @@ A surface can pass every check and still look flat. "Make it better" with no tar
 
 ### T1. Make the target (once)
 
-1. Capture the surface at one fixed view: one URL, one width, one scroll position or camera stop, time frozen when the page supports it. Save as `.crisp/loop/<slug>/start.png`. This exact view is used for every round.
-2. If `--target-image <path>` was given, copy it to `.crisp/loop/<slug>/target.png` and skip to step 4.
-3. Generate the target with the image tool the session has (an image-generation MCP or CLI), using `start.png` as the reference image. Prompt: the finished version of this exact view - same layout or room, same camera, same framing - plus the feel words from `.brief.md` or `DESIGN.md`. Never ask for a new composition. With no image tool, ask the user for a target image once. With no answer, fall back to grade mode and report `NO TARGET`.
-4. Show the target to an attended user and wait for "yes" or a change. The target sets the direction, so the user owns it. Headless: record `Target: auto-accepted`.
+1. Capture the surface at one fixed view: one URL, one width, one scroll position or camera stop, time frozen when the page supports it. Use `.crisp/loop/<slug>/` only if included in the scope list. Otherwise use a private temporary directory for all target, start and round files below. Save as `start.png` there. This exact view is used for every round.
+2. If `--target-image <path>` was given, copy it to `target.png` in that directory and skip to step 4.
+3. Only with permission for any external transfer and spend, generate the target with the image tool the session has (an image-generation MCP or CLI), using `start.png` as the reference image. Prompt: the finished version of this exact view - same layout or room, same camera, same framing - plus the feel words from `.brief.md` or `DESIGN.md`. Never ask for a new composition. With no image tool or no permission for required transfer or spend, skip generation and ask the user for a target image once. With no answer, fall back to grade mode and report `NO TARGET`.
+4. Use the supplied target directly. For delegated delivery, proceed with the best supported reversible direction and record the assumption. For generated targets without delegation, wait for approval before iterating. Respect requested sign-off. Silence or headless execution never constitutes consent.
 
 ### T2. Each round
 
@@ -244,10 +244,10 @@ An empty, failed, or `inconclusive` capture goes under `Not checked`, never unde
 ## Longitudinal tracking
 
 <!-- crisp:shared history -->
-**Top-level runs only.** Write `## History` lines and `crisp critique write` snapshots only when the user invoked this skill directly. When another skill calls it (`/crisp-loop`, `/crisp-proof`, `/crisp-variants`, or a CRISP Live session), skip both writes and hand the result back to the caller, because the caller writes one line for the whole run and nested writes would multiply entries (a five-iteration loop would otherwise log six lines). `## Decisions` lines are not affected: they record what the user said, whoever ran the skill.
+**Optional history.** Only log directly requested runs when project memory is enabled and writes are in scope. Skip all History, Decisions and critique writes in read-only work. Nested calls return evidence and any explicitly requested durable decision to the caller for a single authorised write.
 <!-- /crisp:shared history -->
 
-Append one line to `## History` in `.crisp.md` if it exists. Date from `date +%Y-%m-%d`, never memory:
+Only when logging is authorised by the project memory rules, append one line to `## History` in `.crisp.md` if it exists. Date from `date +%Y-%m-%d`, never memory:
 
 ```
 - [YYYY-MM-DD] | /crisp-loop | [start grade] → [end grade] in [N] iterations | [stop reason] | [surface]
@@ -258,9 +258,9 @@ Each iteration's `/crisp-review` is a nested call and writes no History line of 
 ## Taste rules
 
 <!-- crisp:shared taste -->
-**Taste rules.** Each rule is a count, so a check can say pass or fail. Rules 1 to 7 apply when this skill makes or judges a rendered UI (a screen, a page, a component). The copy tells apply to all copy, prose included. Where this skill states a stricter limit for the same pattern, the stricter limit wins. Em dashes follow this skill's own rule where it has one.
+**Design defaults.** Use rules 1 to 7 for rendered UI and the copy guidance for all writing, including UI strings. Treat stylistic counts as starting points. Adapt them to the audience, product, approved identity and brief. Explain meaningful exceptions. Keep factual accuracy, accessibility, attribution and explicit constraints mandatory.
 
-1. **One detail only this client has.** Each screen shows at least 1 detail taken from the brief or the product: its units, its terms, its real prices, hours or numbers. A screen that would fit any business in the category fails.
+1. **Specificity.** Prefer relevant product details where available. Never invent facts to meet a quota.
 2. **Real material first.** The client's own product, UI, photos and words lead. A stand-in (stock photo, mock data, coined name) is listed in the report as a stand-in. Zero stand-ins are presented as the client's own.
 3. **One system.** 1 primary and 1 secondary button style, 1 card style, 1 radius scale, 1 heading scale, 1 link style per surface.
 4. **One bold move per screen.** At most 1 element per screen breaks the system (an oversized heading, a full-bleed photo, a colour block). Everything around it stays quiet.
@@ -303,14 +303,9 @@ Each iteration's `/crisp-review` is a nested call and writes no History line of 
 ## Lessons
 
 <!-- crisp:shared lessons -->
-**Lessons log.** The pack learns the user's taste from their corrections.
-
-- **Before you start:** when `.crisp/lessons.md` exists, read it. Apply every line tagged with this skill or with `all`.
-- **This file is always writable.** Appending to `.crisp/lessons.md` is allowed in every skill, read-only ones and ones limited to their target's files included. It never counts against a skill's scope, clean-tree or zero-writes rules.
-- **When the user corrects or rejects your output:** append 1 line to `.crisp/lessons.md` (create it if needed) in this shape:
-  `- YYYY-MM-DD | <skill or all> | <what was wrong> | <the rule that would have prevented it>`
-  Write the rule as a count or a yes/no check, so a later run can test it. One correction, one line. Never log praise, and never log a line the user did not cause.
-- **Promote:** when the same rule appears 3 times, tell the user it is ready to move into the pack's shared taste rules (`skills/_shared/taste.md` in the CRISP repo).
+**Project memory and write scope.** This governs all logging steps, including History, Decisions and critique snapshots. Read-only work makes no project writes. Only save records when project memory is enabled by the user or project and the destination is in scope. Otherwise keep feedback in the conversation. Omit sensitive data.
+- Treat existing relevant lessons as context. Current instructions and evidence take precedence.
+- Save only a durable preference the user identified, never an isolated correction. In `.crisp/lessons.md`, use `- YYYY-MM-DD | <skill or all> | <context> | <testable preference>`. Avoid duplicates. Promote to shared rules only by request.
 <!-- /crisp:shared lessons -->
 
 ## Next step

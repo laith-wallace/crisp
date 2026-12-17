@@ -14,7 +14,7 @@ One place to find the right CRISP skill. Read the user's situation, name the mat
 
 | Stage | Skill | Reach for it when |
 |---|---|---|
-| Isolate | `/crisp-isolate` | Starting any task - own worktree and branch from `origin/main`, scope check against open PRs, receipt before code |
+| Isolate | `/crisp-isolate` | Isolating risky, concurrent or conflicting edits or meeting repository requirements - own worktree and branch from the verified base, scope check against open PRs, receipt before code |
 | Onboard | `/crisp-teach` | Once per project - interviews you and writes `.crisp.md`, the context every other skill reads |
 | Scope | `/crisp-brief` | A request is vague - converts it into a `.brief.md` with success criteria and scope boundaries |
 | Research | `/crisp-research` | Before designing - competitive patterns, anti-patterns, dimension risks, writes `.research.md` |
@@ -68,7 +68,7 @@ One place to find the right CRISP skill. Read the user's situation, name the mat
 | `/crisp-redesign` | Overhauling an existing UI or site without breaking what works |
 | `/crisp-audit --plans` | Tightening an existing surface without redesigning it - evidence-locked, writes plans to `design-plans/` |
 | `/crisp-funnel` | Landing pages, sales pages, funnels, conversion problems - ATM methodology |
-| `/crisp-awwwards` | A portfolio, studio, brand or launch site that must reach award-jury standard - chains brief, two references, an approved direction, one signature moment, a static build before motion, hardening, and a blind jury score weighted Design 40, Usability 30, Creativity 20, Content 10; `--review` scores an existing site |
+| `/crisp-awwwards` | A portfolio, studio, brand or launch site that must reach award-jury standard - chains brief, two references, an approved or delegated direction, one signature moment, a static build before motion, hardening, and a blind jury score weighted Design 40, Usability 30, Creativity 20, Content 10; `--review` scores an existing site |
 | `/crisp-3d` | A whole site that is one 3D scene - chains brief, reference blend, worlds, scene plan, a target-image loop per camera stop, checks and proof |
 | `/crisp-production-ready` | Pre-launch audit of the whole product - 24 lenses, HTML remediation playbook |
 
@@ -77,7 +77,7 @@ One place to find the right CRISP skill. Read the user's situation, name the mat
 | Skill | Reach for it when |
 |---|---|
 | `/crisp-doctor` | `.crisp.md` or `.crisp/config.json` might be stale, out of date, or missing fields - especially after upgrading the crisp package |
-| `/crisp-agents-md` | A repo needs an `AGENTS.md` that embeds the whole chain above (the workflow file Codex, Cursor, Copilot, Gemini, and Claude Code read), or the one it has lists skills or commands that no longer exist |
+| `/crisp-agents-md` | A repo needs an `AGENTS.md` that selects checks by risk and task (the workflow file Codex, Cursor, Copilot, Gemini, and Claude Code read), or the one it has lists skills or commands that no longer exist |
 
 If no `.crisp.md` exists yet, suggest `/crisp-teach` first - every skill above reads it.
 
@@ -85,4 +85,4 @@ If no `.crisp.md` exists yet, suggest `/crisp-teach` first - every skill above r
 
 The design detector runs without being asked once its hooks are installed (plugin installs get them automatically; the npm installer offers them). After each UI file edit it reports only the issues that edit added. Before the agent stops, the finish gate blocks on new P0/P1 findings, on a suppression added without a reason of 12+ characters, and on more than 5 suppressions added. It blocks again while the open findings change, up to 3 rounds a turn. Run it by hand with `npx @laith-wallace/crisp detect <path>`.
 
-Every skill reads `.crisp/lessons.md` (the user's past corrections) before it starts, and ends with a `Next:` line naming the skill to run after it. Design skills also read `.crisp/taste-bank/` (fill it with `/crisp-study <url> --bank`, or with a live canvas from `/crisp-study <url> --canvas`). The visual map of this pipeline is `docs/workflow-map.html`.
+Treat relevant project lessons as context and persist only authorised durable preferences. Follow each skill’s output instructions for any `Next:` line. Design skills also read `.crisp/taste-bank/` (fill it with `/crisp-study <url> --bank`, or with a live canvas from `/crisp-study <url> --canvas`). The visual map of this pipeline is `docs/workflow-map.html`.

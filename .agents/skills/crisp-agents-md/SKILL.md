@@ -42,7 +42,11 @@ done | sort -u > /tmp/agents-md-skills.tsv
 ls .cursor/rules/*.md 2>/dev/null | xargs -n1 basename 2>/dev/null | sed 's/\.md$//' >> /tmp/agents-md-skills.tsv
 
 # Repo facts
-git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null || echo "main"      # default branch
+if upstream=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null); then
+  printf '%s\n' "${upstream#origin/}"
+else
+  printf 'Provisional branch (verify before publishing): %s\n' "$(git branch --show-current || true)"
+fi
 ls package.json pnpm-lock.yaml yarn.lock package-lock.json bun.lockb Makefile Cargo.toml pyproject.toml go.mod 2>/dev/null
 node -e 'const s=require("./package.json").scripts||{};for(const k in s)console.log(k+"\t"+s[k])' 2>/dev/null   # scripts
 node -e 'const p=require("./package.json");console.log(Object.keys({...p.dependencies,...p.devDependencies}).join("\n"))' 2>/dev/null | grep -iE "^(next|react|vue|svelte|astro|vitest|jest|playwright|cypress|convex|prisma|drizzle|tailwindcss|typescript|eslint|biome)$"
@@ -56,28 +60,13 @@ command -v ffmpeg >/dev/null && echo 'ffmpeg present' || echo 'ffmpeg absent'   
 
 Never open `.env`, `.env.local`, or any file that holds values. Names come from example files only. If no example file exists, the Environment section becomes a TODO.
 
-## Step 1 - Map the beats to the CRISP workflow chain
+## Step 1 - Select checks by task
 
-Every task in the generated file moves through the same beats. This is the house chain; each beat names exactly one CRISP skill, checked against the inventory from Step 0. When a skill is not installed, write the fallback as plain instruction and do not mention the slash command.
-
-| Beat | CRISP skill | What it does in the file | Fallback when not installed |
-|---|---|---|---|
-| **Isolate** | `/crisp-isolate` | Own worktree and branch from `origin/<default>` after a scope check against open PRs and other agents' uncommitted work | "One branch per task from `origin/<default>`. Never build on `<default>`. Check open PRs for overlap first." |
-| **Scope** | `/crisp-brief` | Only when the request is vague - writes `.brief.md` with success criteria and scope. A clear bug fix skips this beat | "Restate the task as one sentence plus an observable done-condition before editing" |
-| **Build** | `/crisp-structure` | Actions own the why and when, a service layer owns the how. Decides where new code goes and flags copy-pasted mechanics | "Smallest change that passes the checks. Match the surrounding code. No duplicated mechanics." |
-| **Prove** | `/crisp-proof --runtime` | Runtime proof: recorded session with passed / failed / untested assertions, `report.md` and `manifest.json` for the PR. Capture the before while the bug still reproduces | "Run the checks. Capture before and after evidence while the bug still reproduces." |
-| **Ship** | `/crisp-proof`, then `/crisp-loop` | Before and after pairs with grades on both sides in the PR body, then review-fix-review until the target grade with zero P0 | "Plain-language PR body: what changed, how it was tested, risks. Present the PR URL." |
-| **Write** | `/crisp-unslop` | Runs over every human-facing text before it ships: commit messages, PR title and body, doc edits, the closing reply | "No em dashes, no filler openers, no recap endings, active voice." |
-
-UI extras, added to the beat when the repo has a UI and the skill is installed: `/feature-design` on Build for new UI features, `/crisp-copy` on Build for any user-facing string, `/crisp-a11y` on Prove where inputs or forms changed, `/crisp-production-ready` on Ship for launch-tagged work.
-
-Non-UI repos (CLI, API, library) keep all six beats and drop only the UI extras. Say which applies in the intro line of the Workflow section.
-
-Recorder note for Prove: `/crisp-proof --runtime` records video only when `ffmpeg` is on the machine. Check with `command -v ffmpeg`. When absent, the file says so and names the screenshot fallback, so the agent does not stall on a missing tool.
+Generate a conditional workflow from the template. Keep repository-required protections. Include only installed skills relevant to the project. Substitute plain actions when unavailable. For a question, answer without edits. For small edits, prefer targeted checks. Test changed behaviour and edge cases for features. Add visual and accessibility checks for UI and exercise contracts for APIs. Reserve release checks and publication for authorised releases. Use recording only when needed and allowed, with screenshots as an alternative when appropriate.
 
 ## Step 2 - Ask only for decisions
 
-At most two questions, one at a time, and only when Step 0 could not answer them:
+Batch only unresolved material decisions from Step 0.
 
 1. "What must an agent never do in this repo?" Skip if `CLAUDE.md`, `.cursor/rules`, or the global rules already list hard invariants for this stack.
 2. "What cannot be tested locally?" Skip if the repo has no external services (no env names ending in `_URL`, `_KEY`, `_SECRET`, `_TOKEN`).
@@ -105,7 +94,7 @@ Binary rules. Each is checked in Step 5:
 5. File length under 200 lines. Agents load this every session. Long material goes in a linked doc, not here.
 6. Every gap is written as `<!-- TODO: what is missing -->` and listed in the summary. Zero unmarked placeholders such as "list commands here".
 7. Global rules pulled from `~/.claude/CLAUDE.md` are summarised into Hard invariants only when they apply to this repo's stack (a Next.js rule does not enter a Rust repo), and are marked `(from global rules)` so the user knows other agents now see them too.
-8. The Multi-agent rules and Completing a task sections keep their order. Add lines, never remove one.
+8. Preserve existing user-owned sections and safety checks. On creation omit template examples irrelevant to this stack. Mark unverified defaults explicitly.
 
 ## Step 4 - Wire into Claude Code
 
@@ -143,7 +132,7 @@ Any failure: fix and re-run. Do not deliver with a phantom skill or an em dash.
 ## AGENTS.md: [Create / Refresh / Adopt / Check] - [repo name]
 
 **Stack:** [package manager] · [framework or "none detected"] · [test runner] · CI: [yes / no]
-**Skills wired:** [N] of 6 beats have an installed skill; [list the beats on fallback text] · ffmpeg: [present / absent, screenshot fallback]
+**Skills wired:** [installed skills used] · [applicable tasks using plain instructions]
 **Written:** AGENTS.md ([N] lines) · CLAUDE.md [created / include appended / already wired]
 
 **TODOs left in the file** (omit if none)
@@ -160,7 +149,7 @@ Zero TODOs and zero changes are valid results. Say so in one line.
 ## Examples of good vs weak output
 
 **Weak:** A Ship beat that says "Run `/crisp-loop` until grade A" in a repo where the pack is not installed. The agent will try, fail, and improvise.
-**Good:** "Open the PR with before and after evidence in the body. Present the PR URL." Plain, true, followable.
+**Good:** "When PR creation is requested, open the PR with before and after evidence in the body. Present the PR URL." Plain, true, followable.
 
 **Weak:** `DATABASE_URL=postgres://user:pass@host/db` in the Environment section.
 **Good:** `DATABASE_URL` - Postgres connection, set in Vercel, never committed.
@@ -173,20 +162,15 @@ Zero TODOs and zero changes are valid results. Say so in one line.
 After delivery, append one line to the `## History` section of `.crisp.md` if it exists. Get the date from `date +%Y-%m-%d`, never from memory:
 
 ```
-- [YYYY-MM-DD] | /crisp-agents-md | [Create/Refresh/Adopt/Check] | AGENTS.md | [N]/6 beats wired, [N] TODOs
+- [YYYY-MM-DD] | /crisp-agents-md | [Create/Refresh/Adopt/Check] | AGENTS.md | [N] applicable skills wired, [N] TODOs
 ```
 
 ## Lessons
 
 <!-- crisp:shared lessons -->
-**Lessons log.** The pack learns the user's taste from their corrections.
-
-- **Before you start:** when `.crisp/lessons.md` exists, read it. Apply every line tagged with this skill or with `all`.
-- **This file is always writable.** Appending to `.crisp/lessons.md` is allowed in every skill, read-only ones and ones limited to their target's files included. It never counts against a skill's scope, clean-tree or zero-writes rules.
-- **When the user corrects or rejects your output:** append 1 line to `.crisp/lessons.md` (create it if needed) in this shape:
-  `- YYYY-MM-DD | <skill or all> | <what was wrong> | <the rule that would have prevented it>`
-  Write the rule as a count or a yes/no check, so a later run can test it. One correction, one line. Never log praise, and never log a line the user did not cause.
-- **Promote:** when the same rule appears 3 times, tell the user it is ready to move into the pack's shared taste rules (`skills/_shared/taste.md` in the CRISP repo).
+**Project memory and write scope.** This governs all logging steps, including History, Decisions and critique snapshots. Read-only work makes no project writes. Only save records when project memory is enabled by the user or project and the destination is in scope. Otherwise keep feedback in the conversation. Omit sensitive data.
+- Treat existing relevant lessons as context. Current instructions and evidence take precedence.
+- Save only a durable preference the user identified, never an isolated correction. In `.crisp/lessons.md`, use `- YYYY-MM-DD | <skill or all> | <context> | <testable preference>`. Avoid duplicates. Promote to shared rules only by request.
 <!-- /crisp:shared lessons -->
 
 ## Next step

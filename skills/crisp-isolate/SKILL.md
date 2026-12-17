@@ -1,6 +1,6 @@
 ---
 name: crisp-isolate
-description: Start every task in its own Git worktree and branch cut from origin/main, after a scope check against open PRs and other agents' uncommitted work - so parallel agents never collide and nothing is built on main. Use at the start of any feature, fix, or task before writing code, and for cleanup once the PR merges. Claude Code and Cursor manage the worktree themselves; the scope check and verification still apply.
+description: Create and verify a task worktree and branch. Use when isolating parallel or conflicting Git edits or cleaning up verified merged work.
 metadata:
   version: "1.0.0"
   checked: "2026-11-22"
@@ -11,7 +11,7 @@ metadata:
 
 # /crisp-isolate - One Task, One Worktree, One Branch
 
-Two agents editing one checkout is a merge conflict with extra steps. Every task gets its own worktree and branch, cut from the latest `origin/main`, and nothing is ever built on `main`.
+Use isolation for concurrent edits, risky changes or repository requirements. Respect an already assigned checkout. Skip for read-only work. Follow the host worktree location and registration rules. Examples assume origin/main. Substitute the actual verified remote and base throughout.
 
 ## Harness deltas - read first
 
@@ -41,7 +41,7 @@ git worktree list                       # other agents' worktrees
 
 Binary outcome:
 - Zero overlap between the files your task needs and any open PR's changed files → proceed.
-- Any overlap → **stop and ask for direction.** Name the PR and the overlapping files. Never proceed on a guess.
+- On filename overlap, compare diffs and dependencies. Proceed with isolated independent edits. Pause only the affected work for conflicting changes or unclear ownership and name the conflict.
 - Uncommitted work in the shared checkout that is not yours → leave it untouched, work only in your own worktree.
 
 ### 3. Name the task
@@ -57,9 +57,9 @@ git worktree add <worktrees-dir>/<task-name> -b <branch-prefix>/<task-name> orig
 ```
 
 Rules:
-- `<worktrees-dir>` is gitignored (`.claude/worktrees/`, `.worktrees/`, or the repo's convention). Verify: `git check-ignore <worktrees-dir>` prints the path.
+- Use the host worktree root. For in-repo paths, verify the intended directory with `git check-ignore -- <worktrees-dir>/` before creation. If it is visible to Git, choose an external location permitted by the host.
 - `<branch-prefix>` is consistent across agents (`agent/`, `feat/`, or the repo's convention).
-- The base is always `origin/main`, never a local `main` that may be stale.
+- Verify the intended upstream base and its current commit before branching.
 
 ### 5. Enter and verify
 
@@ -102,14 +102,14 @@ Any line that cannot be filled honestly is a blocker, not a blank.
 
 ## Cleanup after merge
 
-Keep the worktree until the PR is merged or closed. Then:
+Check `gh pr view <n> --json state,mergeCommit` and compare the merged result with your changes, including squash merges. Remove only your own clean worktree and branch after verifying merge, no unique work, no active users and cleanup authorisation. Preserve closed but unmerged work.
 
 ```bash
 git worktree remove <worktrees-dir>/<task-name>
-git branch -D <branch-prefix>/<task-name>
+git branch -d <branch-prefix>/<task-name>
 ```
 
-`-D` is expected: after a squash or rebase merge, `-d` refuses even though the work is merged. Confirm the PR state first (`gh pr view <n> --json state`) - never delete a branch whose PR is still open.
+If safe deletion refuses, leave the branch intact and report why. Never force deletion.
 
 ## What comes next
 
@@ -118,14 +118,9 @@ git branch -D <branch-prefix>/<task-name>
 ## Lessons
 
 <!-- crisp:shared lessons -->
-**Lessons log.** The pack learns the user's taste from their corrections.
-
-- **Before you start:** when `.crisp/lessons.md` exists, read it. Apply every line tagged with this skill or with `all`.
-- **This file is always writable.** Appending to `.crisp/lessons.md` is allowed in every skill, read-only ones and ones limited to their target's files included. It never counts against a skill's scope, clean-tree or zero-writes rules.
-- **When the user corrects or rejects your output:** append 1 line to `.crisp/lessons.md` (create it if needed) in this shape:
-  `- YYYY-MM-DD | <skill or all> | <what was wrong> | <the rule that would have prevented it>`
-  Write the rule as a count or a yes/no check, so a later run can test it. One correction, one line. Never log praise, and never log a line the user did not cause.
-- **Promote:** when the same rule appears 3 times, tell the user it is ready to move into the pack's shared taste rules (`skills/_shared/taste.md` in the CRISP repo).
+**Project memory and write scope.** This governs all logging steps, including History, Decisions and critique snapshots. Read-only work makes no project writes. Only save records when project memory is enabled by the user or project and the destination is in scope. Otherwise keep feedback in the conversation. Omit sensitive data.
+- Treat existing relevant lessons as context. Current instructions and evidence take precedence.
+- Save only a durable preference the user identified, never an isolated correction. In `.crisp/lessons.md`, use `- YYYY-MM-DD | <skill or all> | <context> | <testable preference>`. Avoid duplicates. Promote to shared rules only by request.
 <!-- /crisp:shared lessons -->
 
 ## Next step
