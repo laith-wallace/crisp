@@ -34,7 +34,7 @@ The output is `{ findings: [...], ruleRegistryAvailable }`. Each finding has `id
 
 The severity says what should happen, not how bad it is:
 
-- **`auto`** - report only for diagnostic or read-only requests. For authorised repairs, run `npx @laith-wallace/crisp doctor --fix` once, adding the same `--target <path>` used in Step 1 so the fix lands on the workspace you checked, then report what it changed in one line. Verify the resulting diff and rerun the check.
+- **`auto`** - In diagnostic or read-only mode report the finding and skip the fix. In repair mode with write authority, run `npx @laith-wallace/crisp doctor --fix` once, adding the same `--target <path>` used in Step 1 so the fix lands on the workspace you checked, then report what it changed in one line. Verify the resulting diff and rerun the check.
 - **`mention`** - the user should know, but there's nothing to decide right now. State it in a sentence with its `fix` text.
 - **`route`** - needs a specific command, almost always `/crisp-teach`. Name it and the gap it would close. Only run it if the user asks in this turn - `/crisp-teach` is a conversation, not a repair you perform unattended.
 

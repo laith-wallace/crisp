@@ -7,7 +7,7 @@ Fill every `{{placeholder}}` from Step 0 facts or Step 2 answers. A placeholder 
 ```markdown
 # Agent workflow
 
-Choose checks by risk and scope. Respect all required repository checks.
+Choose checks by risk and scope. Respect all required repository checks. Keep this file under 200 lines and link longer details.
 
 <!-- crisp-agents-md:begin workflow -->
 ## Workflow
@@ -25,8 +25,8 @@ Choose checks by risk and scope. Respect all required repository checks.
 - Separate concurrent edits by branch. Never modify another agent’s branch, worktree or uncommitted work.
 - Compare overlapping diffs before editing. Pause only conflicting changes.
 - Never force-push to `{{default_branch}}`. Never plain `--force` anywhere; only `--force-with-lease`, only on your own task branch.
-{{With a lockfile only: Regenerate conflicts using the verified package manager. Never hand-merge.}}
-{{Dev server only: verify port ownership. Database only: never experiment against shared data.}}
+- {{With a lockfile only: Regenerate conflicts using the verified package manager. Never hand-merge.}}
+- {{Dev server only: verify port ownership. Database only: never experiment against shared data.}}
 - If a conflict cannot be resolved confidently, stop and report instead of guessing.
 
 ## Completing a task
@@ -44,14 +44,14 @@ Preserve unmerged work.
 
 | Purpose | Command |
 |---|---|
-{{Include install only for verified dependency setup.}}
+| Install | `{{verified dependency setup command}}` |
 | Build | `{{pm}} run build` |
 | Typecheck | `{{pm}} exec tsc --noEmit` |
 | Lint | `{{pm}} run lint` |
 | Test | `{{pm}} run test` |
 | Dev server | `{{pm}} run dev` |
 
-{{Only rows whose script or tool exists. Missing rows are dropped, not invented. If none exist: <!-- TODO: no scripts found in package.json - add build and test commands -->}}
+{{Include Install only for verified dependency setup. Only rows whose script or tool exists. Missing rows are dropped, not invented. If none exist: <!-- TODO: no scripts found in package.json - add build and test commands -->}}
 <!-- crisp-agents-md:end commands -->
 
 ## Hard invariants

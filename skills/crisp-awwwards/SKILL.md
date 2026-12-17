@@ -107,7 +107,7 @@ Add the budgets to the same file. They are design decisions made here, because t
 | Motion libraries | 1 | 2 |
 | Smooth-scroll engines | 1 | 1 |
 
-Record the direction, register and references. Proceed for delegated delivery. Pause for a requested checkpoint or a material unresolved decision. A headless run grants no approval.
+Record the direction, register and references. Proceed for delegated delivery. Otherwise wait for approval of the references and direction before Phase 4. Honour requested checkpoints even when delegated. In unattended runs leave any required approval pending and report the proposed direction.
 
 ## Phase 5 - the signature moment
 
@@ -281,7 +281,7 @@ An empty, failed, or `inconclusive` capture goes under `Not checked`, never unde
 ## Taste
 
 <!-- crisp:shared taste -->
-**Design defaults.** Use the counts below as starting points for rendered UI and the copy guidance for prose. Adapt them to the audience, product, approved identity and brief. Explain meaningful exceptions. Keep factual accuracy, accessibility, attribution and explicit constraints mandatory.
+**Design defaults.** Use rules 1 to 7 for rendered UI and the copy guidance for all writing, including UI strings. Treat stylistic counts as starting points. Adapt them to the audience, product, approved identity and brief. Explain meaningful exceptions. Keep factual accuracy, accessibility, attribution and explicit constraints mandatory.
 
 1. **Specificity.** Prefer relevant product details where available. Never invent facts to meet a quota.
 2. **Real material first.** The client's own product, UI, photos and words lead. A stand-in (stock photo, mock data, coined name) is listed in the report as a stand-in. Zero stand-ins are presented as the client's own.
@@ -334,7 +334,7 @@ An empty, failed, or `inconclusive` capture goes under `Not checked`, never unde
 ## Longitudinal tracking
 
 <!-- crisp:shared history -->
-**Optional history.** Only log directly requested runs when project memory is enabled and writes are in scope. Skip all History, Decisions and critique writes in read-only work. Nested calls return evidence to the caller without logging.
+**Optional history.** Only log directly requested runs when project memory is enabled and writes are in scope. Skip all History, Decisions and critique writes in read-only work. Nested calls return evidence and any explicitly requested durable decision to the caller for a single authorised write.
 <!-- /crisp:shared history -->
 
 Only when logging is authorised by the project memory rules, append one line to `## History` in `.crisp.md` if it exists. Date from `date +%Y-%m-%d`, never memory:

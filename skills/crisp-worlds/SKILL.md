@@ -37,7 +37,7 @@ Directions come from a curated library, `worlds/*.md`, not from a blank prompt, 
 
 ## Steps
 
-1. **Load context.** Read `.crisp.md` (register, users, Named Rules, `## Decisions`) and `.brief.md` if present. If both are missing and the request leaves material gaps, ask at most three questions in one message: what is it and for whom, which surface, and one product they admire or want to avoid. If there is no reply, see Headless below. State the register you will use and why in one line.
+1. **Load context.** Read `.crisp.md` and the brief supplied by the caller, including a named `.brief-<slug>.md`. Otherwise use the relevant project brief. Resolve ambiguous matches before relying on them. If both are missing and the request leaves material gaps, ask at most three questions in one message: what is it and for whom, which surface, and one product they admire or want to avoid. If there is no reply, see Headless below. State the register you will use and why in one line.
 2. **Write the category default on purpose.** Name what a typical product in this category ships (for invoicing: centred hero, AI pill badge, icon cards, gradient metrics) and build it as direction `A`, `isBaseline: true`, title "Category default". It is a real option, rendered with the same care, so the cost of doing nothing is visible. Never present it as a straw man with broken layout.
 3. **Shortlist worlds.** Run `crisp worlds list --register <register> --json`, and `--fights "<default>"` for the defaults you named in step 2. Pick 3 worlds that suit the brief. Every pair, and each against the baseline, must differ on at least 2 of: layout, type, colour, density (the same difference test as `/crisp-variants`). Write the pairwise axes down. Read each world in full with `crisp worlds show <id>` before using it.
 4. **Render previews.** For each direction write one self-contained HTML document: the surface's hero plus one real product surface (the dashboard, a settings panel, a list), with the brief's real copy and plausible data. Use the world's tokens exactly (`crisp worlds show <id> --css` prints them as CSS variables plus the Google Fonts link). Follow its layout grammar and its three signature moves. Rules for preview markup are in `references/world-format.md`.
@@ -49,14 +49,14 @@ Directions come from a curated library, `worlds/*.md`, not from a blank prompt, 
    npx @laith-wallace/crisp worlds serve        # optional; loopback only
    ```
    Fix any validation error it prints and re-run. Give the user the path or URL and the one-line recommendation.
-7. **Resolve the choice.** For exploration only, recommend one and stop at the picker. Accept a stated choice or read `crisp worlds choice --json` for the current picker. When the user delegates selection and delivery, record the best fit with its rationale and proceed. Respect reserved decisions.
+7. **Resolve the choice.** For exploration only, recommend one and stop at the picker. Accept a stated choice or read `crisp worlds choice --json` for the current picker. When the user delegates selection and delivery, record the best fit with its rationale and proceed. Without an explicit choice or delegated selection, stop at READY TO PICK. Never infer consent from silence. Proceed to steps 8 and 9 only within the requested scope.
 8. **Hand off to DESIGN.md.** For a world direction:
    ```bash
    npx @laith-wallace/crisp worlds to-design-md <worldId> --out <design file>
    npx @laith-wallace/crisp design-md lint <design file>
    ```
    The design file is `DESIGN.md`, or `DESIGN.worlds.md` when `DESIGN.md` already exists (say so; never overwrite). Add each `borrowedFrom` idea to its Do's and Don'ts by hand. If the baseline was chosen, write no DESIGN.md and say the category default stands.
-9. **Build and prove.** Hand over to `/crisp-redesign` (existing surface, overhaul mode) or `/feature-design` (new surface) with DESIGN.md as the token source. After the build, `/crisp-proof` captures baseline vs chosen with `/crisp-review` grades on both sides.
+9. **Build and prove.** Hand over to `/crisp-redesign` (existing surface, overhaul mode) or `/feature-design` (new surface) with the exact linted path from step 8 as the token source (including `DESIGN.worlds.md`). For the baseline retain the existing token source. After the build, `/crisp-proof` captures baseline vs chosen with `/crisp-review` grades on both sides.
 
 ## Headless and missing input
 
@@ -113,8 +113,8 @@ Run on every world preview before the picker is written.
 | Condition | Stop reason |
 |---|---|
 | Picker written, waiting for the user | `READY TO PICK` |
-| Choice recorded and the design file step 8 wrote linted clean (or the baseline chosen, with no file) | `CHOSEN <id>` |
-| Delegated pick recorded | `AUTO-CHOSEN <id>` |
+| User choice recorded and the design file step 8 wrote linted clean (or the baseline chosen, with no file) | `CHOSEN <id>` |
+| Delegated pick recorded and step 8 lint passed or baseline chosen | `AUTO-CHOSEN <id>` |
 | Fewer than 2 worlds pass the difference test and the Slop Check | `NOT ENOUGH DISTINCT DIRECTIONS` - say which failed and why |
 | `crisp worlds picker` rejects the spec 3 times | `SPEC INVALID` - quote the errors |
 
@@ -141,7 +141,7 @@ Run on every world preview before the picker is written.
 Pick in the page, or reply: build A | build B | build C | build D
 ```
 
-After the choice: `**Stop reason:** CHOSEN C`, then for a world the design file step 8 wrote (`DESIGN.md`, or `DESIGN.worlds.md` when `DESIGN.md` already existed) and its lint line, or for the baseline the line `Category default stands; no DESIGN.md written.`, then the `Next:` line from the Next step list below.
+After the choice: report `CHOSEN <id>` for a user pick or `AUTO-CHOSEN <id>` for a delegated pick, then for a world the design file step 8 wrote (`DESIGN.md`, or `DESIGN.worlds.md` when `DESIGN.md` already existed) and its lint line, or for the baseline the line `Category default stands; no DESIGN.md written.`, then the `Next:` line from the Next step list below.
 
 ## Self-check before delivery
 
@@ -164,7 +164,7 @@ Only when logging is authorised by the project memory rules, append one line to 
 ## Taste rules
 
 <!-- crisp:shared taste -->
-**Design defaults.** Use the counts below as starting points for rendered UI and the copy guidance for prose. Adapt them to the audience, product, approved identity and brief. Explain meaningful exceptions. Keep factual accuracy, accessibility, attribution and explicit constraints mandatory.
+**Design defaults.** Use rules 1 to 7 for rendered UI and the copy guidance for all writing, including UI strings. Treat stylistic counts as starting points. Adapt them to the audience, product, approved identity and brief. Explain meaningful exceptions. Keep factual accuracy, accessibility, attribution and explicit constraints mandatory.
 
 1. **Specificity.** Prefer relevant product details where available. Never invent facts to meet a quota.
 2. **Real material first.** The client's own product, UI, photos and words lead. A stand-in (stock photo, mock data, coined name) is listed in the report as a stand-in. Zero stand-ins are presented as the client's own.

@@ -70,7 +70,7 @@ Do not finalise an ambiguous brief until flagged items are resolved or the user 
 
 ## Readiness Gate
 
-Draft the requested brief directly when the outcome is clear. Summarise the user, problem and observable change. If decisions remain open, label a provisional draft and list them together. Wait before finalising only for reserved decisions or requested sign-off. Never infer approval from silence.
+Draft the requested brief directly when the outcome is clear. Summarise the user, problem and observable change. A final brief needs an identified user, an observable outcome and clear scope. Leave missing facts and unresolved decisions about priorities or scope together in a provisional draft. Wait before finalising only for reserved decisions or requested sign-off. Never infer approval from silence.
 
 ---
 

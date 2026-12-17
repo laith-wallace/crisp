@@ -64,7 +64,7 @@ Adjust the paths and identifiers to the repo. The counts are the evidence; a gre
 
 ## Step 2 - Binary rules
 
-Each rule is pass or fail per location. Cite file:line on every fail.
+Apply these rules where the project uses or is adopting this split. Otherwise assess equivalent boundaries in the existing architecture. Each applicable rule is pass or fail per location. Cite file:line on every fail.
 
 **Extraction**
 1. Extract only mechanics that appear in 2 or more callers. One caller = keep it in the action (over-abstraction is a finding too).

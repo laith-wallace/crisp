@@ -42,8 +42,11 @@ done | sort -u > /tmp/agents-md-skills.tsv
 ls .cursor/rules/*.md 2>/dev/null | xargs -n1 basename 2>/dev/null | sed 's/\.md$//' >> /tmp/agents-md-skills.tsv
 
 # Repo facts
-git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null | sed 's|^origin/||'
-git branch --show-current  # local fallback only when no remote default exists. Label as provisional and verify before publishing.
+if upstream=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null); then
+  printf '%s\n' "${upstream#origin/}"
+else
+  printf 'Provisional branch (verify before publishing): %s\n' "$(git branch --show-current || true)"
+fi
 ls package.json pnpm-lock.yaml yarn.lock package-lock.json bun.lockb Makefile Cargo.toml pyproject.toml go.mod 2>/dev/null
 node -e 'const s=require("./package.json").scripts||{};for(const k in s)console.log(k+"\t"+s[k])' 2>/dev/null   # scripts
 node -e 'const p=require("./package.json");console.log(Object.keys({...p.dependencies,...p.devDependencies}).join("\n"))' 2>/dev/null | grep -iE "^(next|react|vue|svelte|astro|vitest|jest|playwright|cypress|convex|prisma|drizzle|tailwindcss|typescript|eslint|biome)$"
@@ -129,7 +132,7 @@ Any failure: fix and re-run. Do not deliver with a phantom skill or an em dash.
 ## AGENTS.md: [Create / Refresh / Adopt / Check] - [repo name]
 
 **Stack:** [package manager] · [framework or "none detected"] · [test runner] · CI: [yes / no]
-**Skills wired:** [N] of 6 beats have an installed skill; [list the beats on fallback text] · ffmpeg: [present / absent, screenshot fallback]
+**Skills wired:** [installed skills used] · [applicable tasks using plain instructions]
 **Written:** AGENTS.md ([N] lines) · CLAUDE.md [created / include appended / already wired]
 
 **TODOs left in the file** (omit if none)
@@ -159,7 +162,7 @@ Zero TODOs and zero changes are valid results. Say so in one line.
 After delivery, append one line to the `## History` section of `.crisp.md` if it exists. Get the date from `date +%Y-%m-%d`, never from memory:
 
 ```
-- [YYYY-MM-DD] | /crisp-agents-md | [Create/Refresh/Adopt/Check] | AGENTS.md | [N]/6 beats wired, [N] TODOs
+- [YYYY-MM-DD] | /crisp-agents-md | [Create/Refresh/Adopt/Check] | AGENTS.md | [N] applicable skills wired, [N] TODOs
 ```
 
 ## Lessons

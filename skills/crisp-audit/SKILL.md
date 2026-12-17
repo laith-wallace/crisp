@@ -392,7 +392,7 @@ Example: `3 tone issues (gradient text, glow halo, pulsing dots) -> /crisp-tune 
 ## Longitudinal Tracking
 
 <!-- crisp:shared history -->
-**Optional history.** Only log directly requested runs when project memory is enabled and writes are in scope. Skip all History, Decisions and critique writes in read-only work. Nested calls return evidence to the caller without logging.
+**Optional history.** Only log directly requested runs when project memory is enabled and writes are in scope. Skip all History, Decisions and critique writes in read-only work. Nested calls return evidence and any explicitly requested durable decision to the caller for a single authorised write.
 <!-- /crisp:shared history -->
 
 Only when logging is authorised by the project memory rules, after delivering the audit output, append a one-line summary to the `## History` section in `.crisp.md`. Get today's date from the `date` command (`date +%Y-%m-%d`) - never from memory:
@@ -410,6 +410,8 @@ If `.crisp.md` has prior History entries, call out any dimension regressions: "Y
 
 ### Per-surface snapshot
 
+Skip this entire section unless this is a directly requested audit, project memory is enabled and snapshot writes are in scope. Read-only reviews never write snapshots.
+
 The `.crisp.md` line above is a project-wide timeline; it gets unwieldy once a project has been audited dozens of times across many surfaces. Also persist a structured, per-target snapshot so a later run can read this target's own trend without parsing prose out of a shared file. Skip this sub-step (but still do the `.crisp.md` line above) if the target is vague or root-level - `slug` returning empty means don't persist.
 
 1. Write the full report body (everything from `Method:` through the `Next` block, before any "Ask the User" follow-up) to a temp file.
@@ -424,7 +426,7 @@ The `.crisp.md` line above is a project-wide timeline; it gets unwieldy once a p
 ## Taste rules
 
 <!-- crisp:shared taste -->
-**Design defaults.** Use the counts below as starting points for rendered UI and the copy guidance for prose. Adapt them to the audience, product, approved identity and brief. Explain meaningful exceptions. Keep factual accuracy, accessibility, attribution and explicit constraints mandatory.
+**Design defaults.** Use rules 1 to 7 for rendered UI and the copy guidance for all writing, including UI strings. Treat stylistic counts as starting points. Adapt them to the audience, product, approved identity and brief. Explain meaningful exceptions. Keep factual accuracy, accessibility, attribution and explicit constraints mandatory.
 
 1. **Specificity.** Prefer relevant product details where available. Never invent facts to meet a quota.
 2. **Real material first.** The client's own product, UI, photos and words lead. A stand-in (stock photo, mock data, coined name) is listed in the report as a stand-in. Zero stand-ins are presented as the client's own.

@@ -2,6 +2,7 @@
 
 ```bash
 shots=$(mktemp -d) || exit 1
+printf 'Capture directory: %s\n' "$shots"
 npx @laith-wallace/crisp render-check "<local url>" --width 1280,375 --shots "$shots"
 ```
 

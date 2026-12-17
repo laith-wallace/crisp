@@ -14,7 +14,7 @@ One place to find the right CRISP skill. Read the user's situation, name the mat
 
 | Stage | Skill | Reach for it when |
 |---|---|---|
-| Isolate | `/crisp-isolate` | Isolating concurrent or conflicting edits - own worktree and branch from the verified base, scope check against open PRs, receipt before code |
+| Isolate | `/crisp-isolate` | Isolating risky, concurrent or conflicting edits or meeting repository requirements - own worktree and branch from the verified base, scope check against open PRs, receipt before code |
 | Onboard | `/crisp-teach` | Once per project - interviews you and writes `.crisp.md`, the context every other skill reads |
 | Scope | `/crisp-brief` | A request is vague - converts it into a `.brief.md` with success criteria and scope boundaries |
 | Research | `/crisp-research` | Before designing - competitive patterns, anti-patterns, dimension risks, writes `.research.md` |
@@ -85,4 +85,4 @@ If no `.crisp.md` exists yet, suggest `/crisp-teach` first - every skill above r
 
 The design detector runs without being asked once its hooks are installed (plugin installs get them automatically; the npm installer offers them). After each UI file edit it reports only the issues that edit added. Before the agent stops, the finish gate blocks on new P0/P1 findings, on a suppression added without a reason of 12+ characters, and on more than 5 suppressions added. It blocks again while the open findings change, up to 3 rounds a turn. Run it by hand with `npx @laith-wallace/crisp detect <path>`.
 
-Treat relevant project lessons as context and persist only authorised durable preferences. Each specialist uses the relevant project context, and ends with a `Next:` line naming the skill to run after it. Design skills also read `.crisp/taste-bank/` (fill it with `/crisp-study <url> --bank`, or with a live canvas from `/crisp-study <url> --canvas`). The visual map of this pipeline is `docs/workflow-map.html`.
+Treat relevant project lessons as context and persist only authorised durable preferences. Follow each skill’s output instructions for any `Next:` line. Design skills also read `.crisp/taste-bank/` (fill it with `/crisp-study <url> --bank`, or with a live canvas from `/crisp-study <url> --canvas`). The visual map of this pipeline is `docs/workflow-map.html`.

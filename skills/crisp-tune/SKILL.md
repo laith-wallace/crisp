@@ -144,9 +144,9 @@ Run on the baseline and on the result.
 2. Zero moves outside the chosen mode's list.
 3. Every applied move reports a before and an after count.
 4. No dial exceeds the register cap; every clamp is reported.
-5. Review new detector results in context. Preserve accessibility and task completion.
+5. Classify every new detector result in context. Report counts for confirmed defects and advisory findings. Leave zero unreviewed. Preserve accessibility and task completion.
 6. Revert a move that introduces a verified defect or violates the brief. Explain intentional stylistic choices.
-7. Change only the target files and explicitly authorised outputs. Keep temporary evidence outside the project.
+7. Change only the target files and explicitly authorised outputs (one History line and a durable lesson when permitted). Keep temporary evidence outside the project.
 8. Zero changes to copy, IA, routes, anchor IDs, or tracked element labels. Exception: `simpler` moves 1, 3 and 7 may delete copy, because distilling is their purpose; every deletion is listed in the report.
 9. Build passes after the run.
 10. `bolder` and `quieter` never run in the same pass.
@@ -198,7 +198,7 @@ If the result regressed, the first line is `REGRESSED` and the table follows.
 ## Longitudinal tracking
 
 <!-- crisp:shared history -->
-**Optional history.** Only log directly requested runs when project memory is enabled and writes are in scope. Skip all History, Decisions and critique writes in read-only work. Nested calls return evidence to the caller without logging.
+**Optional history.** Only log directly requested runs when project memory is enabled and writes are in scope. Skip all History, Decisions and critique writes in read-only work. Nested calls return evidence and any explicitly requested durable decision to the caller for a single authorised write.
 <!-- /crisp:shared history -->
 
 Only when logging is authorised by the project memory rules, append one line to `## History` in `.crisp.md` if it exists. Date from `date +%Y-%m-%d`:
@@ -214,6 +214,7 @@ Only when logging is authorised by the project memory rules, append one line to 
 
 ```bash
 shots=$(mktemp -d) || exit 1
+printf 'Capture directory: %s\n' "$shots"
 npx @laith-wallace/crisp render-check "<local url>" --width 1280,375 --shots "$shots"
 ```
 
@@ -227,7 +228,7 @@ Only after exit 0 or 2, open `$shots/render-1280.png` and `$shots/render-375.png
 ## Taste rules
 
 <!-- crisp:shared taste -->
-**Design defaults.** Use the counts below as starting points for rendered UI and the copy guidance for prose. Adapt them to the audience, product, approved identity and brief. Explain meaningful exceptions. Keep factual accuracy, accessibility, attribution and explicit constraints mandatory.
+**Design defaults.** Use rules 1 to 7 for rendered UI and the copy guidance for all writing, including UI strings. Treat stylistic counts as starting points. Adapt them to the audience, product, approved identity and brief. Explain meaningful exceptions. Keep factual accuracy, accessibility, attribution and explicit constraints mandatory.
 
 1. **Specificity.** Prefer relevant product details where available. Never invent facts to meet a quota.
 2. **Real material first.** The client's own product, UI, photos and words lead. A stand-in (stock photo, mock data, coined name) is listed in the report as a stand-in. Zero stand-ins are presented as the client's own.

@@ -70,6 +70,8 @@ A variant that only changes colour, or only reorders two items, is a tweak, not 
 
 Read `.crisp/variants.json` first; if it is missing, rebuild the list from `git status` and the `data-crisp-variants` marker, and state that you did.
 
+Before changing anything, check ownership and diffs for every file involved. If cleanup would discard subsequent edits or ownership is uncertain, stop with `CLEANUP BLOCKED`, identify the files and preserve the experiment. Never claim a clean pick until step 11 passes.
+
 9. **Keep the chosen variant.** If it is not `a`, move its implementation into the original file (same name, same export) so imports elsewhere are untouched.
 10. **Clean up only unchanged artifacts created for this experiment.** Preserve unrelated or subsequently edited work. Check ownership before removing each losing variant file, the switcher, the guard, any helper added in step 5, and `.crisp/variants.json`.
 11. **Prove zero dead code.**
@@ -117,7 +119,7 @@ Run on every variant before handover.
 5. Zero off-token values in any variant.
 6. Every variant keeps the original's props interface, copy source, tracked labels, and anchor IDs. Copy may be rearranged, not rewritten, unless the brief asks for copy variants.
 7. The switcher is unreachable in production: the production build contains 0 references to variant files or the switcher marker.
-8. Limit changes to the target, experiment files, switcher site, `.crisp/variants.json` and explicitly authorised records. Respect project memory settings.
+8. Limit changes to the target, experiment files, switcher site, `.crisp/variants.json` and, when authorised, one History entry and a durable lesson. Respect project memory settings.
 9. After the pick: `grep` for variant markers returns 0 lines, and `git diff --stat` against the start commit plus `git status --porcelain --untracked-files=all` list only the target's files, plus `.crisp.md` (its one History line) and `.crisp/lessons.md` when a lesson was logged.
 10. Build passes at handover and after the pick.
 
@@ -181,7 +183,7 @@ Next: <command> - <why>
 ## Longitudinal tracking
 
 <!-- crisp:shared history -->
-**Optional history.** Only log directly requested runs when project memory is enabled and writes are in scope. Skip all History, Decisions and critique writes in read-only work. Nested calls return evidence to the caller without logging.
+**Optional history.** Only log directly requested runs when project memory is enabled and writes are in scope. Skip all History, Decisions and critique writes in read-only work. Nested calls return evidence and any explicitly requested durable decision to the caller for a single authorised write.
 <!-- /crisp:shared history -->
 
 Only when logging is authorised by the project memory rules, append one line to `## History` in `.crisp.md` if it exists, after the pick. Date from `date +%Y-%m-%d`:
@@ -197,6 +199,7 @@ Only when logging is authorised by the project memory rules, append one line to 
 
 ```bash
 shots=$(mktemp -d) || exit 1
+printf 'Capture directory: %s\n' "$shots"
 npx @laith-wallace/crisp render-check "<local url>" --width 1280,375 --shots "$shots"
 ```
 
@@ -210,7 +213,7 @@ Only after exit 0 or 2, open `$shots/render-1280.png` and `$shots/render-375.png
 ## Taste rules
 
 <!-- crisp:shared taste -->
-**Design defaults.** Use the counts below as starting points for rendered UI and the copy guidance for prose. Adapt them to the audience, product, approved identity and brief. Explain meaningful exceptions. Keep factual accuracy, accessibility, attribution and explicit constraints mandatory.
+**Design defaults.** Use rules 1 to 7 for rendered UI and the copy guidance for all writing, including UI strings. Treat stylistic counts as starting points. Adapt them to the audience, product, approved identity and brief. Explain meaningful exceptions. Keep factual accuracy, accessibility, attribution and explicit constraints mandatory.
 
 1. **Specificity.** Prefer relevant product details where available. Never invent facts to meet a quota.
 2. **Real material first.** The client's own product, UI, photos and words lead. A stand-in (stock photo, mock data, coined name) is listed in the report as a stand-in. Zero stand-ins are presented as the client's own.

@@ -46,7 +46,7 @@ The user will provide a brief in one of these forms:
 **If the brief is too vague** (e.g. `make the dashboard better`, `settings`), resolve the scope from available evidence before asking a clarifying question:
 
 ```
-Before I search, I need one thing: what is the specific user action or problem this feature addresses?
+Which user action or problem should the research address?
 ```
 
 Use available context first. Batch only gaps that change which evidence to seek. Continue independent research and mark assumptions.

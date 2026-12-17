@@ -57,7 +57,7 @@ git worktree add <worktrees-dir>/<task-name> -b <branch-prefix>/<task-name> orig
 ```
 
 Rules:
-- Use the host worktree root. For in-repo paths, verify they are ignored first.
+- Use the host worktree root. For in-repo paths, verify the intended directory with `git check-ignore -- <worktrees-dir>/` before creation. If it is visible to Git, choose an external location permitted by the host.
 - `<branch-prefix>` is consistent across agents (`agent/`, `feat/`, or the repo's convention).
 - Verify the intended upstream base and its current commit before branching.
 
@@ -102,7 +102,7 @@ Any line that cannot be filled honestly is a blocker, not a blank.
 
 ## Cleanup after merge
 
-Remove only your own clean worktree and branch after verifying merge, no unique work, no active users and cleanup authorisation. Preserve closed but unmerged work.
+Check `gh pr view <n> --json state,mergeCommit` and compare the merged result with your changes, including squash merges. Remove only your own clean worktree and branch after verifying merge, no unique work, no active users and cleanup authorisation. Preserve closed but unmerged work.
 
 ```bash
 git worktree remove <worktrees-dir>/<task-name>

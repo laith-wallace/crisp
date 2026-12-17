@@ -136,10 +136,10 @@ A surface can pass every check and still look flat. "Make it better" with no tar
 
 ### T1. Make the target (once)
 
-1. Capture the surface at one fixed view: one URL, one width, one scroll position or camera stop, time frozen when the page supports it. Save as `.crisp/loop/<slug>/start.png`. This exact view is used for every round.
-2. If `--target-image <path>` was given, copy it to `.crisp/loop/<slug>/target.png` and skip to step 4.
-3. Only with permission for any external transfer and spend, generate the target with the image tool the session has (an image-generation MCP or CLI), using `start.png` as the reference image. Prompt: the finished version of this exact view - same layout or room, same camera, same framing - plus the feel words from `.brief.md` or `DESIGN.md`. Never ask for a new composition. With no image tool, ask the user for a target image once. With no answer, fall back to grade mode and report `NO TARGET`.
-4. Use the supplied target directly. For delegated delivery, proceed with the best supported reversible direction and record the assumption. Respect requested sign-off. Silence or headless execution never constitutes consent.
+1. Capture the surface at one fixed view: one URL, one width, one scroll position or camera stop, time frozen when the page supports it. Use `.crisp/loop/<slug>/` only if included in the scope list. Otherwise use a private temporary directory for all target, start and round files below. Save as `start.png` there. This exact view is used for every round.
+2. If `--target-image <path>` was given, copy it to `target.png` in that directory and skip to step 4.
+3. Only with permission for any external transfer and spend, generate the target with the image tool the session has (an image-generation MCP or CLI), using `start.png` as the reference image. Prompt: the finished version of this exact view - same layout or room, same camera, same framing - plus the feel words from `.brief.md` or `DESIGN.md`. Never ask for a new composition. With no image tool or no permission for required transfer or spend, skip generation and ask the user for a target image once. With no answer, fall back to grade mode and report `NO TARGET`.
+4. Use the supplied target directly. For delegated delivery, proceed with the best supported reversible direction and record the assumption. For generated targets without delegation, wait for approval before iterating. Respect requested sign-off. Silence or headless execution never constitutes consent.
 
 ### T2. Each round
 
@@ -244,7 +244,7 @@ An empty, failed, or `inconclusive` capture goes under `Not checked`, never unde
 ## Longitudinal tracking
 
 <!-- crisp:shared history -->
-**Optional history.** Only log directly requested runs when project memory is enabled and writes are in scope. Skip all History, Decisions and critique writes in read-only work. Nested calls return evidence to the caller without logging.
+**Optional history.** Only log directly requested runs when project memory is enabled and writes are in scope. Skip all History, Decisions and critique writes in read-only work. Nested calls return evidence and any explicitly requested durable decision to the caller for a single authorised write.
 <!-- /crisp:shared history -->
 
 Only when logging is authorised by the project memory rules, append one line to `## History` in `.crisp.md` if it exists. Date from `date +%Y-%m-%d`, never memory:
@@ -258,7 +258,7 @@ Each iteration's `/crisp-review` is a nested call and writes no History line of 
 ## Taste rules
 
 <!-- crisp:shared taste -->
-**Design defaults.** Use the counts below as starting points for rendered UI and the copy guidance for prose. Adapt them to the audience, product, approved identity and brief. Explain meaningful exceptions. Keep factual accuracy, accessibility, attribution and explicit constraints mandatory.
+**Design defaults.** Use rules 1 to 7 for rendered UI and the copy guidance for all writing, including UI strings. Treat stylistic counts as starting points. Adapt them to the audience, product, approved identity and brief. Explain meaningful exceptions. Keep factual accuracy, accessibility, attribution and explicit constraints mandatory.
 
 1. **Specificity.** Prefer relevant product details where available. Never invent facts to meet a quota.
 2. **Real material first.** The client's own product, UI, photos and words lead. A stand-in (stock photo, mock data, coined name) is listed in the report as a stand-in. Zero stand-ins are presented as the client's own.

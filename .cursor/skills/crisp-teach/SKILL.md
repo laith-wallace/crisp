@@ -30,7 +30,7 @@ Only ask cold the questions the code cannot answer: who the users are, the job-t
 
 ## Interview Protocol
 
-Infer facts first. Batch remaining material questions and proposed assumptions in one message. Use a section-by-section interview when requested. Do not invent benchmarks, decisions or priorities.
+Infer facts first. Batch remaining material questions and proposed assumptions in one message. Use a section-by-section interview when requested. Wait for answers on user-owned benchmarks, decisions and priorities before finalising them. Use the skipped-section rule below for unanswered items.
 
 **Skipped sections.** If the user says "skip" or "later" for a section, or no reply is possible (a headless or agent run), write that section with `<!-- TODO: <the question still open> -->` markers and carry on. A partial `.crisp.md` is more useful than none, and the TODO markers tell the next run exactly what to ask.
 

@@ -54,7 +54,7 @@ Before evaluating CRISP dimensions, run one fast check:
 | Tidy three-up | Exactly three feature cards, each with an icon tile, a two-word heading and one sentence | `icon-tile-stack` |
 <!-- /crisp:shared slop-tells -->
 
-If the target is a live codebase (markup/style files, not a screenshot or Figma link), prefer the existing local CLI. If available or installation is authorised, run `npx @laith-wallace/crisp detect --json <target>` first - it's faster than reasoning about it and it's exact. Check each finding against the contextual verdict above before grading. Skip it for screenshot-only or Figma-link targets and judge by eye instead.
+If the target is a live codebase (markup/style files, not a screenshot or Figma link), run the installed `crisp detect --json <target>` or `./node_modules/.bin/crisp detect --json <target>`. Use npx only when package download is authorised. Otherwise review manually and report the missing detector. Check each finding against the contextual verdict above before grading. Skip it for screenshot-only or Figma-link targets and judge by eye instead.
 
 If the target is a URL that renders (a dev server, a preview deployment), also run `npx @laith-wallace/crisp render-check "<url>" --width 1280,375 --json`. It measures the drawn page: overflow, cut or overlapping text, text crammed against its box, wrapped labels, small targets. Fold its findings into the issues with their rule id; a P1 render finding competes for the top 3 like any other. It needs Playwright in the project; without it, skip the run and say so in one line.
 
@@ -259,7 +259,7 @@ Direct. Specific. Actionable. No softening. If the design fails, say it fails an
 ## Longitudinal Tracking
 
 <!-- crisp:shared history -->
-**Optional history.** Only log directly requested runs when project memory is enabled and writes are in scope. Skip all History, Decisions and critique writes in read-only work. Nested calls return evidence to the caller without logging.
+**Optional history.** Only log directly requested runs when project memory is enabled and writes are in scope. Skip all History, Decisions and critique writes in read-only work. Nested calls return evidence and any explicitly requested durable decision to the caller for a single authorised write.
 <!-- /crisp:shared history -->
 
 Only when logging is authorised, append a one-line summary to the `## History` section in `.crisp.md` (if it exists). Get today's date from the `date` command (`date +%Y-%m-%d`) - never from memory:
@@ -285,7 +285,7 @@ CRISP_CRITIQUE_META='{"command":"/crisp-review","date":"<today, from date +%Y-%m
 ## Taste rules
 
 <!-- crisp:shared taste -->
-**Design defaults.** Use the counts below as starting points for rendered UI and the copy guidance for prose. Adapt them to the audience, product, approved identity and brief. Explain meaningful exceptions. Keep factual accuracy, accessibility, attribution and explicit constraints mandatory.
+**Design defaults.** Use rules 1 to 7 for rendered UI and the copy guidance for all writing, including UI strings. Treat stylistic counts as starting points. Adapt them to the audience, product, approved identity and brief. Explain meaningful exceptions. Keep factual accuracy, accessibility, attribution and explicit constraints mandatory.
 
 1. **Specificity.** Prefer relevant product details where available. Never invent facts to meet a quota.
 2. **Real material first.** The client's own product, UI, photos and words lead. A stand-in (stock photo, mock data, coined name) is listed in the report as a stand-in. Zero stand-ins are presented as the client's own.
