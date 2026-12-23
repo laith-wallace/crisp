@@ -13,6 +13,12 @@ Severity language matches the CRISP framework: P0 (breaking) / P1 (significant) 
 
 ## [Unreleased]
 
+### Next - /crisp-agents-md 1.0.2: discovery and Verify fixes
+- **P1** Discovery finds skills installed through a Claude Code plugin, so a plugin-only install no longer reports real commands as phantoms. It skips plugins that are switched off or belong to another project, and carries on with a note when the plugin registry is missing or broken.
+- **P1** The phantom check reads commands with flags (`/crisp-ghost --runtime` used to pass) and accepts the plugin prefix (`/crisp:crisp-loop`).
+- The inline bash moved to `scripts/discover.sh` and `scripts/verify.sh`, which use `mktemp`. On Refresh, `verify.sh --before <old copy>` fails if any byte outside the managed blocks changed.
+- **Not shipped:** a four-lane workflow with "Done when" lines. It tied with the current workflow text in the rollout test, so the text stays as it is.
+
 ### Next - /crisp-audit 2.0.0: /crisp-improve-ui and /crisp-ux-laws folded in, 33 skills to 31
 - **P1 (breaking command names)** `/crisp-improve-ui` is now `/crisp-audit --plans`. Its whole skill moved to `skills/crisp-audit/references/plans-mode.md` and its plan template to `skills/crisp-audit/references/plan-template.md`. The ten boundaries are unchanged: read-only on product source, no scores, plans only under `design-plans/`.
 - **P1 (breaking command names)** `/crisp-ux-laws` is now `/crisp-audit --laws`. Its content moved whole to `skills/crisp-audit/references/ux-laws.md`. A full audit now also reads that file after Step 3 and names the law behind a violation where one applies.

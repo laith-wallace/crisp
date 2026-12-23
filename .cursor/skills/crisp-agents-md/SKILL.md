@@ -2,9 +2,9 @@
 name: crisp-agents-md
 description: Generate or refresh a repo's AGENTS.md - the workflow file every coding agent reads before it touches the code. Discovers the installed skills and the repo's real facts (scripts, stack, CI, env var names), maps them onto the CRISP workflow chain (Isolate, Scope, Build, Prove, Ship, Write), and writes managed sections it can regenerate later without touching hand-written rules. Use for 'write an AGENTS.md', 'agent workflow file', 'set this repo up for agents', or when skills changed and the table is stale.
 metadata:
-  version: "1.0.1"
-  checked: "2026-11-22"
-  checked-with: "claude-opus-5-5"
+  version: "1.0.2"
+  checked: "2026-12-23"
+  checked-with: "claude-opus-5-6"
   author: Laith Wallace - FlowConverts
   inspired-by: michaelshimeles/skills AGENTS.md (workflow-beats structure)
 ---
@@ -30,33 +30,16 @@ Infer the mode from the file system. Declare it in one line and proceed.
 
 ## Step 0 - Discover (facts, never questions)
 
-Run before writing anything. Every fact below is looked up, not asked for. Save the output; the Verify step greps against it.
+Run before writing anything. Every fact below is looked up, not asked for. From the repo root, run the script in this skill's folder:
 
 ```bash
-# Skill inventory - every slash command an agent in this repo can actually call
-for d in ~/.claude/skills .claude/skills .agents/skills ~/.agents/skills; do
-  [ -d "$d" ] && for s in "$d"/*/; do
-    f="$s/SKILL.md"; [ -f "$f" ] && printf '%s\t%s\n' "$(basename "$s")" "$(grep -m1 '^description:' "$f" | cut -c14-120)"
-  done
-done | sort -u > /tmp/agents-md-skills.tsv
-ls .cursor/rules/*.md 2>/dev/null | xargs -n1 basename 2>/dev/null | sed 's/\.md$//' >> /tmp/agents-md-skills.tsv
-
-# Repo facts
-if upstream=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null); then
-  printf '%s\n' "${upstream#origin/}"
-else
-  printf 'Provisional branch (verify before publishing): %s\n' "$(git branch --show-current || true)"
-fi
-ls package.json pnpm-lock.yaml yarn.lock package-lock.json bun.lockb Makefile Cargo.toml pyproject.toml go.mod 2>/dev/null
-node -e 'const s=require("./package.json").scripts||{};for(const k in s)console.log(k+"\t"+s[k])' 2>/dev/null   # scripts
-node -e 'const p=require("./package.json");console.log(Object.keys({...p.dependencies,...p.devDependencies}).join("\n"))' 2>/dev/null | grep -iE "^(next|react|vue|svelte|astro|vitest|jest|playwright|cypress|convex|prisma|drizzle|tailwindcss|typescript|eslint|biome)$"
-ls .github/workflows 2>/dev/null                                                    # CI
-grep -hoE '^[A-Z][A-Z0-9_]+=' .env.example .env.sample .env.template 2>/dev/null | tr -d = | sort -u   # env NAMES only
-ls AGENTS.md CLAUDE.md .crisp.md .cursor/rules 2>/dev/null
-grep -c 'crisp-agents-md:begin' AGENTS.md 2>/dev/null                              # managed markers present?
-grep -n '^## ' ~/.claude/CLAUDE.md 2>/dev/null                                      # global rules other agents cannot see
-command -v ffmpeg >/dev/null && echo 'ffmpeg present' || echo 'ffmpeg absent'      # /crisp-proof --runtime recorder
+bash <this skill's folder>/scripts/discover.sh
 ```
+
+It prints the repo facts (default branch, scripts, stack, CI, env var names, agent files) and an `inventory:` line. That path is a temp file holding every skill an agent here can call, one per row: name, source, description. Keep the path; Step 5 needs it.
+
+- Skills come from the user and project skill folders, from enabled Claude Code plugins that apply to this repo, and from the pack this skill was loaded from.
+- `NOTE:` lines mean part of the lookup did not run, for example a plugin registry that is missing or cannot be parsed. Carry on and repeat each one in the summary.
 
 Never open `.env`, `.env.local`, or any file that holds values. Names come from example files only. If no example file exists, the Environment section becomes a TODO.
 
@@ -109,22 +92,22 @@ Never move existing `CLAUDE.md` content into `AGENTS.md`. That is the user's cal
 ## Step 5 - Verify
 
 ```bash
-grep -c "—" AGENTS.md                                                     # must be 0
-grep -oE '`/[a-z0-9-]+`' AGENTS.md | tr -d '`/' | sort -u | while read s; do
-  grep -q "^$s	" /tmp/agents-md-skills.tsv || echo "PHANTOM SKILL: /$s"; done   # must print nothing
-wc -l < AGENTS.md                                                         # under 200
-grep -c "TODO:" AGENTS.md                                                 # matches the count in your summary
-grep -qE '^@AGENTS\.md$' CLAUDE.md && echo "CLAUDE.md wired"
+bash <this skill's folder>/scripts/verify.sh <inventory path from Step 0>
 ```
 
-Any failure: fix and re-run. Do not deliver with a phantom skill or an em dash.
+In Refresh mode add `--before <the saved copy>`.
+
+It exits 0 with `PASS`, or prints one `FAIL` line per problem: em dashes, a command that is not installed (with or without flags, with or without a plugin prefix), a leftover `{{placeholder}}`, 200 lines or more, `CLAUDE.md` not wired, or text changed outside the managed blocks. The last line gives the TODO count, which must match your summary.
+
+Any failure: fix and re-run. Do not deliver with a `FAIL` line, with one exception: in Refresh and Adopt mode, a `FAIL` caused by hand-written text outside the managed blocks is reported to the user, not fixed. In Check mode, report the `FAIL` lines as the drift and fix nothing.
 
 ## Refresh mode
 
-1. Re-run Step 0.
-2. Rebuild only the four managed blocks.
-3. Diff the old and new block contents. Report added skills, removed skills, changed commands.
-4. Text outside the markers is never touched, even when it is wrong. Report what looks wrong instead: "Hard invariants mentions `npm test` but the script is now `pnpm test`."
+1. Save a copy first: `cp AGENTS.md "$(mktemp)"`, and note the path for `--before` in Step 5.
+2. Re-run Step 0.
+3. Rebuild only the four managed blocks.
+4. Diff the old and new block contents. Report added skills, removed skills, changed commands.
+5. Text outside the markers is never touched, even when it is wrong. Report what looks wrong instead: "Hard invariants mentions `npm test` but the script is now `pnpm test`."
 
 ## Output
 
@@ -134,6 +117,9 @@ Any failure: fix and re-run. Do not deliver with a phantom skill or an em dash.
 **Stack:** [package manager] · [framework or "none detected"] · [test runner] · CI: [yes / no]
 **Skills wired:** [installed skills used] · [applicable tasks using plain instructions]
 **Written:** AGENTS.md ([N] lines) · CLAUDE.md [created / include appended / already wired]
+
+**Lookup notes** (omit if none)
+- [each NOTE: line from Step 0]
 
 **TODOs left in the file** (omit if none)
 - Environment: no .env.example found
