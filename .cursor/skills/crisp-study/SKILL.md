@@ -60,7 +60,7 @@ Load `.crisp.md` if it exists. Its register and Named Rules decide which extract
 Steps 1 to 7 run unchanged. Then:
 
 - **Path.** Write to `.crisp/taste-bank/<slug>.md`, never to `--out`. The slug is the URL's host without `www.` (or the image file name), lowercase, hyphens only. An existing file with that slug is overwritten only after the user says so.
-- **Shape.** The same DESIGN.md format and Provenance table. The Overview keeps its "study, not clone" first sentence; its second line is `Best at: <one check another page can pass or fail>`, for example `Best at: every empty state names what is missing and gives 1 action`.
+- **Shape.** The same DESIGN.md format and Provenance table. The Overview keeps its "study, not clone" first sentence; its second line is `Best at: <one check another page can pass or fail>`, for example `Best at: every empty state names what is missing and gives 1 action`. Its third and fourth lines are `Take: <the details to study closely, zoomed in>` and `Skip: <what on this reference is weak or wrong for us>`. A bank file with no Skip line fails: no reference is good everywhere.
 - **Step 8.** Lint the bank file: `npx @laith-wallace/crisp design-md lint .crisp/taste-bank/<slug>.md`.
 - **Step 9.** Skip the `.crisp.md` pointer. Instead add 1 line to `.crisp/taste-bank/README.md` (create it with a `# Taste bank` heading if needed): `- <slug> | <source> | <the Best at line> | for: <the design skill it was saved for, or none>`. A slug already listed gets its line replaced, not repeated.
 - **No `.crisp.md` writes.** Bank mode skips Longitudinal tracking too: zero lines added to `.crisp.md`, History included.

@@ -175,6 +175,8 @@ These are not suggestions. Each has a CRISP dimension it protects, and each is c
 8. **Entry animates via `@starting-style`** - `data-mounted` fallback where support requires (R)
 9. **Lists stagger** - 30-80ms per item, decorative only, never blocking interaction (S)
 10. **Exit faster than enter** - enter 300ms, exit 150-200ms (R)
+11. **Nested panels are concentric** - when a panel sits inside another surface with a gap of 24px or less, outer radius = inner radius + gap, both edges share one stroke colour and width, and the gap measures the same on all 4 sides in the render (S)
+12. **Build from the kit's real code** - when the project has a component library or kit, use its real component code, sizes and states, restyled to the brand. 0 components rebuilt from a screenshot of the kit (I)
 
 Component-building philosophy (zero-configuration defaults, defaults-are-the-product, invisible edge-case handling, motion matched to personality) is in the same reference file - load it when building components others will consume.
 

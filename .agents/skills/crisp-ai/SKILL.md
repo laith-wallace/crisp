@@ -166,6 +166,13 @@ Good patterns:
 - Feature discovery hints after a user action: "Did you know you can ask AI to summarize this?"
 - Keyboard shortcuts for power users without cluttering the interface for novices
 
+**Composer check (chat and prompt bars).** Count each, pass or fail:
+- Adjacent composer icons (attach, permissions, mode) share 1 size, 1 stroke weight, 1 colour and even spacing.
+- Icon alone when the action is clear. When the selected value matters (model, effort level), show the value as text and drop the icon if it adds nothing.
+- The bar is flat: 0 drop shadows, and any stroke is faint (0.5px or a low-contrast colour).
+- The send button's radius is concentric with the bar (bar radius = button radius + inset).
+- Test 3 states before reporting: empty, filled, and send disabled.
+
 ---
 
 <!-- crisp:shared evidence-gate -->

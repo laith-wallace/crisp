@@ -13,6 +13,15 @@ Severity language matches the CRISP framework: P0 (breaking) / P1 (significant) 
 
 ## [Unreleased]
 
+### Next - product UI rules (pack version not bumped yet)
+Source: ideas from github.com/smmd999/product-design-rules, rewritten as counted rules. No text, images or kit code taken. Not yet run against `evals/graded`; run the `taste-*` cases before and after.
+- **P1** `slop-tells.md` gains 8 product-UI tells: decorative mono, product-UI kicker, initials avatar, default icon set, filler gradient, loud input frame, divider between options, border on everything.
+- **P1** `/crisp-redesign` always includes the core working screen with real content, caps a redesign at 2 screens unless asked, and limits Preserve-mode colour shifts to the same hue family.
+- **P2** `finish-check.md` adds a final reread: reread the rules and brief in full after the last edit, check each rule against the final screenshots, report `Reread: <n> rules checked, <n> fixed`.
+- **P2** `/crisp-design-eng` craft rules 11 and 12: concentric radii on nested panels with gaps of 24px or less, and build from the kit's real code instead of rebuilding from screenshots.
+- **P2** `/crisp-ai` composer check: matched icons, value-as-text for model and effort, flat bar, concentric send button, 3 states tested.
+- **P2** `/crisp-study --bank` files carry `Take:` and `Skip:` lines; a file with no Skip line fails.
+
 ### Next - /crisp-audit 1.5.0 (pack version not bumped yet)
 Source: "Unhobbling agent harnesses" (claude.dev, 8 Dec 2026). Not yet run against `evals/graded`; run `audit-bad-dashboard` and `decisions-suppression` before and after, and compare score and cost.
 - **P1** `/crisp-audit` no longer mandates two sub-agents on every run. It splits Assessment A and B only when independence is at risk (this session built the target, or the codebase would crowd out the design review). Otherwise both run in one context with a new `Method: single-context (<reason>)` header. `DEGRADED` now means a split was called for and could not run. This relaxes the earlier two-sub-agent mandate; revert this bullet's change if the graded evals drop.
