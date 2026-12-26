@@ -6,9 +6,9 @@ Every case is a directory holding a `prompt.md` (frontmatter = run limits, body 
 
 | Folder | Cases | What it measures |
 |---|---|---|
-| `triggering/<case>/` | 35 | A natural request (no skill name in it) makes Claude invoke that skill. One free `tool_used: Skill` grader each |
+| `triggering/<case>/` | 36 | A natural request (no skill name in it) makes Claude invoke that skill. One free `tool_used: Skill` grader each |
 | `negative/<name>/` | 5 | Ordinary coding requests where no CRISP skill may fire. `tool_used` with `min: 0`, `max: 0`, `arm: both` |
-| `graded/<name>/` | 12 | Output quality: 7 regression fixtures from `tests/fixtures/` graded against `tests/expected/`, plus 5 `taste-*` cases graded against `skills/_shared/taste.md` |
+| `graded/<name>/` | 13 | Output quality: 8 regression fixtures from `tests/fixtures/` graded against `tests/expected/`, plus 5 `taste-*` cases graded against `skills/_shared/taste.md` |
 
 Graded cases:
 
@@ -19,6 +19,7 @@ Graded cases:
 | `unslop-slop-prose` | crisp-unslop (Detect) | `slop-prose.md` | `tests/expected/slop-prose.md` |
 | `structure-duplicated-actions` | crisp-structure (Audit) | `duplicated-actions.ts` | `tests/expected/duplicated-actions.md` |
 | `audit-bad-dashboard` | crisp-audit | `bad-dashboard.md` | `tests/expected/bad-dashboard.md` |
+| `audit-payment-approval` | crisp-audit | `payment-approval.md` | `tests/expected/payment-approval.md` (judgement: what to leave out, and what a still image cannot show) |
 | `review-bad-dashboard` | crisp-review | `bad-dashboard.md` | `tests/expected/bad-dashboard.md` (grade, slop, P0 only - review returns the top 3) |
 | `decisions-suppression` | crisp-audit | `bad-dashboard.md` + `decisions/.crisp.md` | `tests/expected/decisions.md` |
 
@@ -32,9 +33,9 @@ Taste cases (the benchmark set). Each gives a short brief in `fixture/brief.md` 
 | `taste-overcorrection` | crisp-unslop (Detect) | Finds the substitute habits that bans breed |
 | `taste-feature-detail` | feature-design | Uses the client's own terms; a real empty state |
 
-Each regression case (the 7 non-taste graded cases) has a `skill-fired` indicator, `llm` rubrics for the must-find lists (split into chunks of 3 to 5 items so the judge stays stable), `llm` rubrics for the must-not-flag / fabrication checks, and free `regex` graders for binary outputs (pre-flight FAIL lines, `Grade: D`, `Suppressed by decisions: 1`, the Self-audit line, the Evidence line).
+Each regression case (the 8 non-taste graded cases) has a `skill-fired` indicator, `llm` rubrics for the must-find lists (split into chunks of 3 to 5 items so the judge stays stable), `llm` rubrics for the must-not-flag / fabrication checks, and free `regex` graders for binary outputs (pre-flight FAIL lines, `Grade: D`, `Suppressed by decisions: 1`, the Self-audit line, the Evidence line).
 
-Fixtures are copies. Six cases read theirs from a read-only `fixture/` folder (`context.add_dirs`). `decisions-suppression` needs `.crisp.md` at the project root, so its `fixture.sh` scaffold writes both files into the workspace; it only runs with `--scaffold`. If you change a file in `tests/fixtures/`, copy it into the matching `graded/*/fixture/` folder and the heredocs in `graded/decisions-suppression/fixture.sh`.
+Fixtures are copies. Seven cases read theirs from a read-only `fixture/` folder (`context.add_dirs`). `decisions-suppression` needs `.crisp.md` at the project root, so its `fixture.sh` scaffold writes both files into the workspace; it only runs with `--scaffold`. If you change a file in `tests/fixtures/`, copy it into the matching `graded/*/fixture/` folder and the heredocs in `graded/decisions-suppression/fixture.sh`.
 
 ## Run it
 
@@ -65,7 +66,7 @@ To also check that `decisions-suppression` never writes to `## Decisions`, grant
 
 ## Cost
 
-Every agent run and every `llm` judge vote is a real model call on your account. The full suite is 50 cases x 3 runs x 2 arms = 300 agent runs, plus 3 judge votes per `llm` grader per run (52 `llm` graders across the 12 graded cases: 27 in the regression cases, 25 in the taste cases). Triggering and negative cases use only free graders, so they cost just their agent runs. Set `--max-cost-usd` as a ceiling, use `--ablation none` to halve the cost when you don't need the delta, and use `--runs 1` while iterating (then confirm at 3 runs). Results land in `evals/results/<timestamp>/` (git-ignored).
+Every agent run and every `llm` judge vote is a real model call on your account. The full suite is 54 cases x 3 runs x 2 arms = 324 agent runs, plus 3 judge votes per `llm` grader per run (56 `llm` graders across the 13 graded cases: 31 in the regression cases, 25 in the taste cases). Triggering and negative cases use only free graders, so they cost just their agent runs. Set `--max-cost-usd` as a ceiling, use `--ablation none` to halve the cost when you don't need the delta, and use `--runs 1` while iterating (then confirm at 3 runs). Results land in `evals/results/<timestamp>/` (git-ignored).
 
 ## After a run
 
@@ -85,7 +86,7 @@ node scripts/gallery.mjs evals/results/<timestamp> --out gallery
 - `crisp` (router) sets `disable-model-invocation: true`, so Claude cannot pick it on its own. Its triggering case is tagged `model-invocation-disabled` and will score 0 until that flag changes. It stays in the suite as a record of the intended trigger phrasing.
 - `crisp-teach` no longer sets the flag, so its triggering case is a normal case and should pass.
 - `crisp-study`, `crisp-tune`, `crisp-stress`, and `crisp-variants` are tagged `new-skill` so they can be run on their own while their descriptions settle.
-- `crisp-study-canvas`, `crisp-proof-runtime`, `crisp-audit-plans` and `crisp-audit-laws` are second cases for the merged skills: the old `/crisp-taste`, `/crisp-evidence`, `/crisp-improve-ui` and `/crisp-ux-laws` requests must now pick `crisp-study`, `crisp-proof` and `crisp-audit`.
+- `crisp-study-canvas`, `crisp-proof-runtime`, `crisp-audit-plans` and `crisp-audit-laws` are second cases for the merged skills (`crisp-audit-calibrate` is one for calibrate mode): the old `/crisp-taste`, `/crisp-evidence`, `/crisp-improve-ui` and `/crisp-ux-laws` requests must now pick `crisp-study`, `crisp-proof` and `crisp-audit`.
 - `crisp-study` and `crisp-variants` need network or write access to do their work. Their triggering grader only checks that the skill was chosen, so no grant is needed.
 
 ## Add a case

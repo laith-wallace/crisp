@@ -27,6 +27,7 @@ Regression fixtures for the CRISP skill pack. Every time a skill is revised, re-
 | `fixtures/janky-component.css` | /crisp-design-eng | `expected/janky-component.md` |
 | `fixtures/weak-copy.md` | /crisp-copy | `expected/weak-copy.md` |
 | `fixtures/bad-dashboard.md` | /crisp-review, /crisp-audit | `expected/bad-dashboard.md` |
+| `fixtures/payment-approval.md` | /crisp-audit | `expected/payment-approval.md` |
 | `fixtures/slop-prose.md` | /crisp-unslop | `expected/slop-prose.md` |
 | `fixtures/duplicated-actions.ts` | /crisp-structure | `expected/duplicated-actions.md` |
 | `fixtures/bad-dashboard.md` + `fixtures/decisions/.crisp.md` | /crisp-review, /crisp-audit | `expected/decisions.md` |

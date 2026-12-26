@@ -2,7 +2,7 @@
 name: crisp-review
 description: "30-second CRISP design scan - a grade A-F and the top 3 issues by user impact with specific fixes. Use during rapid iteration when a full audit would slow you down: 'quick look at this', 'sanity check this screen', 'grade this'."
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   checked: "2026-11-22"
   checked-with: "claude-opus-5-5"
 ---
@@ -71,6 +71,26 @@ Scan the design against all five CRISP dimensions, but don't score each one indi
 1. Identify the **single most critical issue per dimension** (if one exists)
 2. From those, surface the **top 3 issues by user impact**
 3. Assign a **grade** that reflects the overall quality
+
+From a still image, speed, hover, loading and keyboard use cannot be seen. Do not report them as issues. Name them in the `Not tested` line.
+
+<!-- crisp:shared judgement -->
+## Judgement
+
+The checklist finds candidates. These three steps decide what each one is worth.
+
+**1. Frame the task before rating anything.** Write one line: who the user is and what they are trying to finish, how often they do it, and what a mistake costs them. Take it from `.crisp.md` and the target. Mark anything you inferred as `(assumed)` and carry on; do not stop to interview.
+
+- **Frequency weighs effort.** Extra steps in a task done many times a day rate higher. A missing shortcut on a screen used once a month is P3.
+- **Cost weighs protection.** A confirm step on a cheap, reversible action is friction. The same step before a large payment or a permanent delete is protection, so it is not a finding.
+- **Neither one lowers** a finding that blocks the user, loses their data or money, or fails accessibility.
+
+**2. Read the team's judged examples.** If `.crisp/judgement/rules.md` exists, apply its rules and cite the rule id when one changes a severity. Read the files in `.crisp/judgement/examples/` that match this surface type. Never open `.crisp/judgement/held-out/`: those screens test this skill. Current instructions and `## Decisions` win over a judgement rule.
+
+**3. Challenge every P0 and P1 once, after rating and before scoring.** State the strongest case that the design is right, using evidence from the target or `.crisp.md`. Then keep, downgrade or drop the finding. An excuse you can only imagine is not evidence, so it changes nothing. Do this in one pass, not finding by finding as you go.
+<!-- /crisp:shared judgement -->
+
+Keep the challenge internal in a quick scan. Show only the findings that survive it.
 
 ## Grading Scale
 
@@ -179,6 +199,8 @@ Keep it tight. No lengthy explanations.
 
 **Grade: [A–F]** - [One punchy verdict sentence]
 
+**Task:** [who, doing what, how often, what a mistake costs]
+
 **Strengths**
 - [What's working - 1–2 points max]
 
@@ -204,6 +226,8 @@ Keep it tight. No lengthy explanations.
 
 **Unverified**
 - [Confidence 1-4 findings that would be P0 if true - omit if none]
+
+**Not tested:** [What this target could not show - omit if nothing]
 
 **Next**
 - [N] [cluster] issues -> /crisp-[command] [mode]

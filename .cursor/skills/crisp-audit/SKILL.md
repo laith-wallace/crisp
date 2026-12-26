@@ -1,8 +1,8 @@
 ---
 name: crisp-audit
-description: "Deep evaluation of a UI design, in three modes. Default is the full CRISP audit - scores all five dimensions with P0-P3 severity, benchmarks against world-class products, and delivers a prioritised action plan. With --plans (formerly /crisp-improve-ui) it is an evidence-locked improvement audit of an existing surface - read-only on product source, keeps only findings that pass a three-proof gate, writes self-contained implementation plans to design-plans/, and preserves the product's identity. With --laws (formerly /crisp-ux-laws) it checks a component or flow against cognitive and perceptual laws - Fitts, Hick, Miller, Doherty Threshold, Von Restorff, Proximity, Common Region - with the violation and the fix. Use for a thorough design review - 'audit this', 'score this design', 'how good is this UI, really', 'improve this UI', 'tighten this up without redesigning', 'find design drift', 'why does this page feel inconsistent', 'which UX laws does this break'. For overhauls use /crisp-redesign."
+description: "Deep evaluation of a UI design, in four modes. Default is the full CRISP audit - scores all five dimensions with P0-P3 severity, benchmarks against world-class products, and delivers a prioritised action plan. With --plans (formerly /crisp-improve-ui) it is an evidence-locked improvement audit of an existing surface - read-only on product source, keeps only findings that pass a three-proof gate and writes plans to design-plans/, preserving the product's identity. With --laws (formerly /crisp-ux-laws) it checks a component or flow against cognitive and perceptual laws (Fitts, Hick, Miller, Von Restorff, Proximity). With --calibrate it records your own design calls and tests the match. Use for a thorough design review - 'audit this', 'score this design', 'how good is this UI, really', 'improve this UI', 'tighten this up without redesigning', 'find design drift', 'why does this page feel inconsistent', 'which UX laws does this break', 'learn how I score this'. For overhauls use /crisp-redesign."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   checked: "2026-11-22"
   checked-with: "claude-opus-5-5"
 ---
@@ -11,13 +11,14 @@ metadata:
 
 Analyse the provided design (screenshot, Figma link, description, or live codebase) with the critical eye of a senior product designer. If `.crisp.md` exists in the project root, load it before beginning - your analysis should be grounded in the specific product context, users, and benchmarks documented there.
 
-## Three modes
+## Four modes
 
 | The user wants | Mode | Follow |
 |---|---|---|
 | A score and a grade: "audit this", "how good is this, really" | default | this file |
 | Proven problems and plans to fix them, with no redesign: "improve this UI", "tighten this up", "find design drift", or the old `/crisp-improve-ui` command | `--plans` | `references/plans-mode.md`, in full. Its ten boundaries, steps and report replace everything below except Taste rules and Lessons. It never edits product source and never scores |
 | A design argument grounded in how people perceive and act: "which UX laws does this break", "why is this hard to click", or the old `/crisp-ux-laws` command | `--laws` | `references/ux-laws.md`. Report with its Output Format, not the audit report below |
+| The audit to judge more like the team does: "that severity is wrong, learn it", "here's how I'd score this", "how consistent is the audit" | `--calibrate` | `references/calibrate-mode.md`. It writes only under `.crisp/judgement/` |
 
 When the request could mean a score or a set of plans, ask once: "A scored audit, or proven findings with plans to fix them?"
 
@@ -26,6 +27,21 @@ A full audit also uses the laws: once Step 3 has found a violation, read `refere
 ## Surface Register
 
 `.crisp.md`'s `Register` is the project default, not a verdict on this specific target. Before scoring, check whether the target being audited actually matches it: a Product-registered project can still have a marketing landing page (`/marketing/`, `/pricing/`, `/(landing)/`, a campaign or waitlist page), and a Brand-registered project can still ship an authenticated settings screen. Infer from the target's path and content first. If inference is confident, state the surface register in one line and proceed - don't interrupt the audit to confirm the obvious. If it's genuinely ambiguous (a new route with no clear precedent, a component used in both contexts), ask once before scoring. Score this audit against the surface's actual register, not the project default, when they diverge - and say so explicitly in the output.
+
+## What This Target Can Show
+
+A dimension is scored only when the target gives evidence for or against it. Otherwise it is `Not tested`, because a guessed 7 looks the same as an earned one.
+
+| Target | Usually cannot show |
+|---|---|
+| Still image or static Figma frame | R (speed, hover, loading), keyboard use, what happens after an action |
+| Written description | Anything the text does not state |
+| Code that was not run | Real speed, rendered layout, text that is cut or overlaps |
+| Live page or recording | States and roles you could not reach, such as pages behind a login |
+
+- A dimension with even one evidenced violation is scored. `Not tested` never hides a finding.
+- Silence is not a pass and not a violation. Do not mark a dimension down because the target is quiet about it.
+- For each `Not tested` dimension, name the one thing that would settle it: a URL, a test login, a screen recording.
 
 ## Assessment Orchestration
 
@@ -116,6 +132,24 @@ Before structured analysis, capture first impressions. No grade yet, because the
 - **Strengths**: What works immediately
 - **Red Flags**: The most critical issues visible at a glance
 
+<!-- crisp:shared judgement -->
+## Judgement
+
+The checklist finds candidates. These three steps decide what each one is worth.
+
+**1. Frame the task before rating anything.** Write one line: who the user is and what they are trying to finish, how often they do it, and what a mistake costs them. Take it from `.crisp.md` and the target. Mark anything you inferred as `(assumed)` and carry on; do not stop to interview.
+
+- **Frequency weighs effort.** Extra steps in a task done many times a day rate higher. A missing shortcut on a screen used once a month is P3.
+- **Cost weighs protection.** A confirm step on a cheap, reversible action is friction. The same step before a large payment or a permanent delete is protection, so it is not a finding.
+- **Neither one lowers** a finding that blocks the user, loses their data or money, or fails accessibility.
+
+**2. Read the team's judged examples.** If `.crisp/judgement/rules.md` exists, apply its rules and cite the rule id when one changes a severity. Read the files in `.crisp/judgement/examples/` that match this surface type. Never open `.crisp/judgement/held-out/`: those screens test this skill. Current instructions and `## Decisions` win over a judgement rule.
+
+**3. Challenge every P0 and P1 once, after rating and before scoring.** State the strongest case that the design is right, using evidence from the target or `.crisp.md`. Then keep, downgrade or drop the finding. An excuse you can only imagine is not evidence, so it changes nothing. Do this in one pass, not finding by finding as you go.
+<!-- /crisp:shared judgement -->
+
+**Fresh challenge for client reports.** When the report is going to a client, or the user asks for a second opinion, run step 3 of Judgement in a fresh sub-agent. Give it the target, `.crisp.md`, and each P0 and P1 with its evidence. Leave out the scores, the grade and your reasoning. It returns keep, downgrade or drop with evidence for each, and its evidence decides. Record the result in the `Challenge:` line. With no sub-agent tool, run it here and write `Challenge: degraded (same context)`.
+
 ## Step 2: Severity Rating
 
 Rate each violation using this scale:
@@ -148,6 +182,8 @@ Rate each dimension 1–10 and identify specific violations. Use the failure ind
 
 **Scoring rule (mechanical - do not score by feel):** identify the dimension's violations first, rate their severity (Step 2), then compute the score: start at 10, subtract 3 per P0, 2 per P1, and 1 per P2 (P3s subtract nothing), floor at 1. Scores derived this way are reproducible - which is what makes the History tracking in `.crisp.md` meaningful across runs.
 
+**Not tested dimensions.** Leave them out of the total and show what is left, for example `31/40, R not tested`. The /50 table below then does not apply: use the P0/P1 count grade and mark it `provisional`. Never scale a partial total up to 50, and never compare it with a full one.
+
 **Grade mapping (/50, audit only):**
 
 | Total /50 | Grade |
@@ -174,15 +210,17 @@ Grades are countable, not vibes. Rate every issue P0-P3 first, then the grade fo
 This rule is shared by `/crisp-review` and `/crisp-audit`, so History entries from both are comparable. A skill that also scores dimensions out of 50 takes the lower of its /50 grade and this count grade.
 <!-- /crisp:shared grade-scale -->
 
+**Pattern ids.** Each fail indicator has an id. Put it on the finding (`[C-01]`), so the same problem can be counted across audits and matched on the next run. Use the plain dimension tag (`[C]`) when nothing fits, and never invent an id. Ids are permanent: new indicators take the next number and a retired number is not reused.
+
 ### C - Contextual
 **Test:** Can the user tell where they are and what this page does within 5 seconds?
 
 Fail indicators:
-- Generic empty states ("No data available" vs. "You haven't added any deals yet. Add your first one to start tracking.")
-- Missing breadcrumbs or location signals on deep pages
-- Page title or heading doesn't reflect what the user is doing
-- No orientation after a user action ("What just happened?")
-- Missing states - empty, sparse, dense, or error states are undesigned; developers will invent them, and invented states are always wrong
+- **C-01** Generic empty states ("No data available" vs. "You haven't added any deals yet. Add your first one to start tracking.")
+- **C-02** Missing breadcrumbs or location signals on deep pages
+- **C-03** Page title or heading doesn't reflect what the user is doing
+- **C-04** No orientation after a user action ("What just happened?")
+- **C-05** Missing states - empty, sparse, dense, or error states are undesigned; developers will invent them, and invented states are always wrong
 
 Violation examples:
 - Generic "Success" message → Fails C. Tell the user exactly what changed.
@@ -192,12 +230,12 @@ Violation examples:
 **Test:** Does the UI update immediately on every interaction?
 
 Fail indicators:
-- Spinner appears on filter changes, tab switches, or any action the user can predict the result of
-- Click-wait-update patterns where the user has to wait to see their action reflected
-- No hover feedback on interactive elements
-- No loading skeleton - blank space appears while content loads
-- Dead zones - areas that look interactive are not clickable; misleads intent and wastes user actions
-- Unstable skeletons - loading skeleton layout differs from the final content, causing layout shift on load
+- **R-01** Spinner appears on filter changes, tab switches, or any action the user can predict the result of
+- **R-02** Click-wait-update patterns where the user has to wait to see their action reflected
+- **R-03** No hover feedback on interactive elements
+- **R-04** No loading skeleton - blank space appears while content loads
+- **R-05** Dead zones - areas that look interactive are not clickable; misleads intent and wastes user actions
+- **R-06** Unstable skeletons - loading skeleton layout differs from the final content, causing layout shift on load
 
 Violation examples:
 - Spinner on search → Fails R. Use debounced optimistic filtering.
@@ -207,10 +245,10 @@ Violation examples:
 **Test:** Are we showing insight, not raw data?
 
 Fail indicators:
-- Numbers displayed without context, comparison, or suggested action
-- Blank/empty forms when we already know the user's data
-- No next-best-action when the user reaches a dead end
-- We know the user's history but present them a generic experience
+- **I-01** Numbers displayed without context, comparison, or suggested action
+- **I-02** Blank/empty forms when we already know the user's data
+- **I-03** No next-best-action when the user reaches a dead end
+- **I-04** We know the user's history but present them a generic experience
 
 Violation examples:
 - "1,247" with no label, no comparison, no action → Fails I.
@@ -220,11 +258,11 @@ Violation examples:
 **Test:** Are we fitting into their day - not forcing them into ours?
 
 Fail indicators:
-- Redirect to a portal or separate app for a task the user considers routine
-- Forced login to complete an action that could be handled inline or via email
-- Custom UI components that break familiar mental models (e.g. a custom dropdown that doesn't behave like a dropdown)
-- Unnecessary page reloads for contextual tasks
-- Pre-disabled submit - the submit button is disabled until all fields are filled, hiding which fields are required and preventing error discovery
+- **S-01** Redirect to a portal or separate app for a task the user considers routine
+- **S-02** Forced login to complete an action that could be handled inline or via email
+- **S-03** Custom UI components that break familiar mental models (e.g. a custom dropdown that doesn't behave like a dropdown)
+- **S-04** Unnecessary page reloads for contextual tasks
+- **S-05** Pre-disabled submit - the submit button is disabled until all fields are filled, hiding which fields are required and preventing error discovery
 
 Violation examples:
 - "Open in portal to approve" → Fails S. Inline approval card, one click.
@@ -234,10 +272,10 @@ Violation examples:
 **Test:** Is complexity hidden appropriately for each user type?
 
 Fail indicators:
-- All settings visible to all users regardless of role or experience level
-- No keyboard shortcuts for power users
-- No undo - destructive actions are permanent without confirmation
-- Advanced options surfaced to novices who don't need them
+- **P-01** All settings visible to all users regardless of role or experience level
+- **P-02** No keyboard shortcuts for power users
+- **P-03** No undo - destructive actions are permanent without confirmation
+- **P-04** Advanced options surfaced to novices who don't need them
 
 Violation examples:
 - 23 settings on the main view → Fails P. Surface 3–5, collapse the rest.
@@ -314,7 +352,8 @@ Method: [one of the three header lines above]
 Result: [Pass / Fail]
 [If Fail - list specific tells before anything else]
 
-**Grade: [A–F]** - [One-line verdict]
+**Grade: [A–F]** - [One-line verdict] [add "(provisional: X not tested)" when a dimension is Not tested]
+Task: [who, doing what] | Frequency: [how often] | Cost of a mistake: [what they lose]
 
 ### 30-Second Impression
 Strengths: [2–3 bullet points]
@@ -329,6 +368,16 @@ Red Flags: [2–3 bullet points]
 | Seamless    | /10   | [Most critical S failure]            |
 | Powerful    | /10   | [Most critical P failure]            |
 | **Total**   | **/50** |                                    |
+[For a Not tested dimension: `Not tested` as the score, and what would settle it as the key violation. Total out of the tested dimensions only.]
+
+Challenge: [N] kept, [N] downgraded, [N] dropped [add "fresh reviewer" or "degraded (same context)" for client reports]
+Trade-off: [the principle this design should favour here, the one it gives up, and why - or "None: no two principles conflict"]
+
+### Since Last Audit
+[Only when a previous snapshot of this target exists - omit otherwise]
+| Finding | Then | Now | Evidence |
+|---|---|---|---|
+| [pattern id + short name] | [P0-P3] | [Fixed / Partly fixed / Open / Not re-tested] | [what shows it now] |
 
 ### Emotional Journey
 Anxiety peak: [Where in the flow does anxiety spike]
@@ -339,10 +388,12 @@ Gap: [Any moment that feels unaddressed, or "None identified"]
 
 ### Violations by Priority
 **P0 - Fix immediately**
-- [Dimension tag] [Specific violation] → [Specific fix]
+- [Pattern id] [Specific violation] → [Specific fix]
+  Predicts: [what users will do because of it] | Check: [the one measure or test that would confirm it]
 
 **P1 - Fix this sprint**
-- [Dimension tag] [Specific violation] → [Specific fix]
+- [Pattern id] [Specific violation] → [Specific fix]
+  Predicts: [...] | Check: [...]
 
 **P2–P3 - Backlog**
 - [List]
@@ -389,6 +440,8 @@ The `Next` block turns the audit into an action. Group the reported findings int
 
 Example: `3 tone issues (gradient text, glow halo, pulsing dots) -> /crisp-tune quieter`.
 
+A prediction names a behaviour ("users leave at the delivery step"), never an invented number. When the result comes in, `/crisp-audit --calibrate` records whether it was right.
+
 ## Analysis Style
 
 - British English in all output.
@@ -415,7 +468,13 @@ Example:
 - 2026-03-31 | /crisp-audit | C:7 R:8 I:5 S:9 P:6 | Grade: B | Top issue: [I] Numbers without context on dashboard
 ```
 
-If `.crisp.md` has prior History entries, call out any dimension regressions: "Your I score has dropped from 7 to 5 since the last audit - the Intelligent dimension has regressed."
+Write an untested dimension as `R:n/t`.
+
+If `.crisp.md` has prior History entries, call out any dimension regressions, comparing only dimensions scored in both runs: "Your I score has dropped from 7 to 5 since the last audit - the Intelligent dimension has regressed."
+
+### Checking earlier findings
+
+Before writing the report, run `npx @laith-wallace/crisp critique trend "<resolved target>" 1`. Reading is allowed in read-only work. If it returns a `file`, open `.crisp/critique/<file>`, look for each P0 and P1 it lists, and fill in **Since Last Audit**. `Fixed` needs evidence from this run: a finding you did not look at, or could not reach, is `Not re-tested`. For before and after pictures, use `/crisp-proof`.
 
 ### Per-surface snapshot
 
