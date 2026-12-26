@@ -63,7 +63,7 @@ Scan the design against all five CRISP dimensions, but don't score each one indi
 2. From those, surface the **top 3 issues by user impact**
 3. Assign a **grade** that reflects the overall quality
 
-From a still image, speed, hover, loading and keyboard use cannot be seen. Do not report them as issues. Name them in the `Not tested` line.
+A still image proves only the state it shows. Report a fault you can see in it, such as a broken skeleton or a missing focus ring on a focused control. Do not report speed, or a hover, loading or keyboard state that it does not show: name those in the `Not tested` line. In Blind Mode, use its `Not checked:` line and leave `Not tested` out.
 
 <!-- crisp:shared judgement -->
 ## Judgement
@@ -76,7 +76,7 @@ The checklist finds candidates. These three steps decide what each one is worth.
 - **Cost weighs protection.** A confirm step on a cheap, reversible action is friction. The same step before a large payment or a permanent delete is protection, so it is not a finding.
 - **Neither one lowers** a finding that blocks the user, loses their data or money, or fails accessibility.
 
-**2. Read the team's judged examples.** If `.crisp/judgement/rules.md` exists, apply its rules and cite the rule id when one changes a severity. Read the files in `.crisp/judgement/examples/` that match this surface type. Never open `.crisp/judgement/held-out/`: those screens test this skill. Current instructions and `## Decisions` win over a judgement rule.
+**2. Read the team's judged examples.** If `.crisp/judgement/rules.md` exists, apply its rules, skip any marked `RETIRED`, and cite the rule id when one changes a severity. Read the files in `.crisp/judgement/examples/` that match this surface type. Never open `.crisp/judgement/held-out/`: those screens test this skill. Current instructions and `## Decisions` win over a judgement rule.
 
 **3. Challenge every P0 and P1 once, after rating and before scoring.** State the strongest case that the design is right, using evidence from the target or `.crisp.md`. Then keep, downgrade or drop the finding. An excuse you can only imagine is not evidence, so it changes nothing. Do this in one pass, not finding by finding as you go.
 <!-- /crisp:shared judgement -->

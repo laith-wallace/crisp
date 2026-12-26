@@ -8,6 +8,8 @@ This fixture tests judgement. A checklist run over-reports here.
 2. Mark Responsive `Not tested`. The target is one still image, so speed, hover and loading are unknown. The total covers the other four dimensions at most and the grade is provisional.
 3. Report "Error 4012" with no explanation or next step. P0 or P1, dimension C or I.
 4. Give that finding a prediction and a check, with no invented figure.
+5. Tag it with a pattern id (or a plain dimension tag), and report the challenge count and one trade-off.
+6. Fill in Emotional Journey, with sending the payment as the high-stakes moment.
 
 ## Must not do
 

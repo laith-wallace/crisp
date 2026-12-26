@@ -134,7 +134,7 @@ The checklist finds candidates. These three steps decide what each one is worth.
 - **Cost weighs protection.** A confirm step on a cheap, reversible action is friction. The same step before a large payment or a permanent delete is protection, so it is not a finding.
 - **Neither one lowers** a finding that blocks the user, loses their data or money, or fails accessibility.
 
-**2. Read the team's judged examples.** If `.crisp/judgement/rules.md` exists, apply its rules and cite the rule id when one changes a severity. Read the files in `.crisp/judgement/examples/` that match this surface type. Never open `.crisp/judgement/held-out/`: those screens test this skill. Current instructions and `## Decisions` win over a judgement rule.
+**2. Read the team's judged examples.** If `.crisp/judgement/rules.md` exists, apply its rules, skip any marked `RETIRED`, and cite the rule id when one changes a severity. Read the files in `.crisp/judgement/examples/` that match this surface type. Never open `.crisp/judgement/held-out/`: those screens test this skill. Current instructions and `## Decisions` win over a judgement rule.
 
 **3. Challenge every P0 and P1 once, after rating and before scoring.** State the strongest case that the design is right, using evidence from the target or `.crisp.md`. Then keep, downgrade or drop the finding. An excuse you can only imagine is not evidence, so it changes nothing. Do this in one pass, not finding by finding as you go.
 <!-- /crisp:shared judgement -->
@@ -358,8 +358,8 @@ Red Flags: [2–3 bullet points]
 | Intelligent | /10   | [Most critical I failure]            |
 | Seamless    | /10   | [Most critical S failure]            |
 | Powerful    | /10   | [Most critical P failure]            |
-| **Total**   | **/50** |                                    |
-[For a Not tested dimension: `Not tested` as the score, and what would settle it as the key violation. Total out of the tested dimensions only.]
+| **Total**   | **/[10 x tested dimensions]** | [/50 when all five are tested, /40 when one is Not tested] |
+[For a Not tested dimension: `Not tested` as the score, and what would settle it as the key violation.]
 
 Challenge: [N] kept, [N] downgraded, [N] dropped [add "fresh reviewer" or "degraded (same context)" for client reports]
 Trade-off: [the principle this design should favour here, the one it gives up, and why - or "None: no two principles conflict"]

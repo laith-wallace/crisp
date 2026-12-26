@@ -36,7 +36,7 @@ Turn the user's critique into one file, `examples/<surface-type>-<slug>.md`. Kee
 Surface: <list / form / dashboard / landing page / ...>
 Source: <screenshot path or URL>
 Task: <who, doing what> | Frequency: <...> | Cost of a mistake: <...>
-Grade: <A-F>
+Grade: <A-F> | Judged from: <still image / live page / recording> | Not tested: <dimensions, or none>
 
 ## Findings, most important first
 1. [<pattern id or dimension>] <problem> | <P0-P3> | <the user's reason>
@@ -50,14 +50,14 @@ Grade: <A-F>
 
 Ask for "Not a problem" and "Trade-off" if the critique skipped them. They hold most of the judgement. Read the file back and save it once the user agrees it is what they meant.
 
-For a held-out screen, use the same format and save it to `held-out/` **before** any audit of that screen has run in front of the user. A score given after seeing the audit is anchored to it.
+For a held-out screen, use the same format and save it to `held-out/` **before** any audit of that screen runs. If one has already run, save it to `examples/` instead, because a score given after an audit cannot test it.
 
 ## 2. Record a correction
 
 Append one line to `corrections.md`, with the date from `date +%Y-%m-%d`:
 
 ```
-- YYYY-MM-DD | <surface> | audit said: <finding, severity> | user says: <finding, severity> | because: <reason>
+- YYYY-MM-DD | <surface> | audit said: <finding, severity> | user says: <finding, severity, or "not a problem"> | because: <reason>
 ```
 
 One correction is an example, not a rule. When a second correction gives the same reason, propose a rule and ask the user to approve the wording. Only approved rules go into `rules.md`:
@@ -68,14 +68,15 @@ One correction is an example, not a rule. When a second correction gives the sam
 
 Example: `- J-01 | Screens used monthly or less | Rate missing shortcuts P3 | Nobody learns a shortcut they use 12 times a year | from: 2026-01-10, 2026-01-22`
 
-Never reuse a retired rule's number. If two rules conflict, show both to the user and ask which wins.
+If two rules conflict, show both to the user and ask which wins. Write the answer into the losing rule's "when it applies", or retire it. A retired rule keeps its line, marked `- J-02 | RETIRED YYYY-MM-DD | <reason>`, so audits skip it and its number is never reused.
 
-A finding the team accepts on one surface belongs in `.crisp.md` `## Decisions`. A rule belongs here only when it should change the rating on screens nobody has seen yet.
+Accepting a finding the team already has belongs in `.crisp.md` `## Decisions`. This mode does not write there: give the user the line and let them add it, or ask for it as a separate step. A rule belongs here only when it should change the rating on screens nobody has seen yet.
 
 ## 3. Test agreement
 
-1. List the held-out files by name only. Run the default audit on each screen in a fresh sub-agent that gets the target, `.crisp.md` and the normal audit files. Tell it not to open `held-out/` or `corrections.md`. With no sub-agent tool, run it in this context before opening the user's file, and mark the result `degraded (same context)`.
-2. Open the user's file and compare:
+1. Take only the `Surface`, `Source` and `Task` lines from each held-out file, without reading the rest: `grep -hE '^(Surface|Source|Task):' <file>`. The grade and findings below them are the answers.
+2. Run the default audit on each `Source` in a fresh sub-agent. Give it those three lines, `.crisp.md` and the normal audit files. Never give it the held-out file or its path, and tell it not to open `held-out/` or `corrections.md`. With no sub-agent tool, run it in this context before opening the user's file, and mark the result `degraded (same context)`. If the user's answers are already in this conversation, a same-context run tests nothing, so stop and say so.
+3. Open the user's file and compare:
 
 | Measure | How to count it |
 |---|---|
@@ -83,16 +84,16 @@ A finding the team accepts on one surface belongs in `.crisp.md` `## Decisions`.
 | Severity match | Of the findings both named, the share with the same severity |
 | False alarms | Audit P0s and P1s the user lists under "Not a problem" or rejects |
 | Misses | User P0s and P1s the audit did not report |
-| Grade match | Same grade, or how many steps apart |
+| Grade match | Same grade, or how many steps apart. Only when both tested the same dimensions; otherwise write `not comparable` |
 
-3. Report per screen and in total, with the counts beside any percentage ("7 of 12", not only "58%"). Five screens is a small sample, so describe it as a check and not as an accuracy rate.
-4. For each miss and false alarm, name the example or rule that would have prevented it. Offer it as a correction. Do not add it yourself.
+4. Report per screen and in total, with the counts beside any percentage ("7 of 12", not only "58%"). Five screens is a small sample, so describe it as a check and not as an accuracy rate.
+5. For each miss and false alarm, name the example or rule that would have prevented it. Offer it as a correction. Do not add it yourself.
 
 Once the team uses a held-out screen to write a rule, it no longer tests anything. Move it to `examples/` and ask for a new one.
 
 ## 4. Test spread
 
-Run the default audit three times on one unchanged target, each in a fresh sub-agent. Report the lowest and highest total, the range for each dimension, and how many of the top 3 findings appear in all three runs. To compare two versions of CRISP, use the same target and the same model for both, and name each version.
+Run the default audit three times on one unchanged target, each in a fresh sub-agent. With no sub-agent tool, run them in sequence and mark the result `degraded (same context)`, because later runs have seen the earlier ones. Report the lowest and highest total only when all three runs tested the same dimensions; otherwise write `totals not comparable`. Always report the range for each dimension, and how many of the top 3 findings appear in all three runs. To compare two versions of CRISP, use the same target and the same model for both, and name each version.
 
 A dimension that is `Not tested` in one run and scored in another is a finding about the audit. Report it.
 

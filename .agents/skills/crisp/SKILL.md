@@ -49,7 +49,7 @@ One place to find the right CRISP skill. Read the user's situation, name the mat
 | They said | Pick | Not |
 |---|---|---|
 | "grade this", "quick look" | `/crisp-review` | `/crisp-audit` (that is the full /50 score) |
-| "that severity is wrong, learn it", "here's how I'd score this" | `/crisp-audit --calibrate` | a `## Decisions` line in `.crisp.md` (that settles one finding on one surface) |
+| "that severity is wrong, learn it", "here's how I'd score this" | `/crisp-audit --calibrate` | a `## Decisions` line in `.crisp.md` (that settles a finding already raised, on one surface or all) |
 | "improve this UI", "tighten it up", "find design drift" | `/crisp-audit --plans` | `/crisp-audit` alone (that scores; plans mode proves findings and writes plans) or `/crisp-redesign` (that changes identity) |
 | "make it bolder", "tone it down" | `/crisp-tune` | `/crisp-redesign` (that changes identity) |
 | "show me directions" before anything exists | `/crisp-worlds` | `/crisp-variants` (that varies one component in code) |
