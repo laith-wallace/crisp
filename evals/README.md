@@ -64,6 +64,20 @@ claude plugin eval . --scaffold --trust-plugin --json results.json \
 
 To also check that `decisions-suppression` never writes to `## Decisions`, grant edits for that run: `claude plugin eval . --case decisions-suppression --scaffold --allow-tools Edit Write`. Without the grant the `decisions-log-untouched` and `no-file-edits` graders pass trivially.
 
+## On GitHub
+
+`.github/workflows/evals.yml` runs on every pull request that changes `skills/` or `evals/graded/`. It picks the graded cases tagged with the changed skills, runs each once, and runs a failing case 3 more times before it fails the check. It names any changed skill that no graded case covers. Start it by hand from the Actions tab to run all 13.
+
+It needs an `ANTHROPIC_API_KEY` repository secret. Without one it shows a warning and tests nothing.
+
+```bash
+# See what a branch would run, free
+node scripts/eval-changed.mjs --base main --list
+
+# Run it
+node scripts/eval-changed.mjs --base main
+```
+
 ## Cost
 
 Every agent run and every `llm` judge vote is a real model call on your account. The full suite is 54 cases x 3 runs x 2 arms = 324 agent runs, plus 3 judge votes per `llm` grader per run (57 `llm` graders across the 13 graded cases: 32 in the regression cases, 25 in the taste cases). Triggering and negative cases use only free graders, so they cost just their agent runs. Set `--max-cost-usd` as a ceiling, use `--ablation none` to halve the cost when you don't need the delta, and use `--runs 1` while iterating (then confirm at 3 runs). Results land in `evals/results/<timestamp>/` (git-ignored).

@@ -1,0 +1,43 @@
+# Checks that a changed skill still finds what it should. Runs only the graded cases that cover
+# the skills in the pull request. Each case makes paid Claude calls.
+name: evals
+
+on:
+  pull_request:
+    paths:
+      - 'skills/**'
+      - 'evals/graded/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evals-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  graded:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      # Empty on pull requests from forks: GitHub does not share secrets with them
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Show which cases apply
+        shell: bash
+        run: node scripts/eval-changed.mjs ${{ github.event_name == 'pull_request' && '--base "origin/$GITHUB_BASE_REF"' || '--all' }} --list | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Say so when there is no key
+        if: env.ANTHROPIC_API_KEY == ''
+        run: echo "::warning title=Quality tests did not run::There is no ANTHROPIC_API_KEY secret here, so no skill was tested."
+      - name: Run the cases
+        if: env.ANTHROPIC_API_KEY != ''
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          node scripts/eval-changed.mjs ${{ github.event_name == 'pull_request' && '--base "origin/$GITHUB_BASE_REF"' || '--all' }}
