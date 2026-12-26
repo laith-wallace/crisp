@@ -19,7 +19,7 @@ as the agent works and reports only the problems that edit added.
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/crisp-teach`    | Onboards the AI to your product - users, design system, benchmarks. Writes `.crisp.md` which all other commands read automatically. Run once per project. |
 | `/crisp-review`   | 30-second scan. Returns a grade A–F and your top 3 issues with specific fixes. Use during rapid iteration.                                                |
-| `/crisp-audit`    | Full CRISP evaluation. Scores all five dimensions, rates violations P0–P3, and benchmarks against Stripe, Linear, Notion, Asana, and Slack. With `--plans` (formerly `/crisp-improve-ui`) it is an evidence-locked improvement audit. Read-only on product source: traces the rendered path, keeps only findings that pass a three-proof gate (contract, runtime, correction), tags each with a CRISP dimension and P0–P3 severity, then writes self-contained execution plans to `design-plans/`. Improves a surface without replacing its identity. With `--laws` (formerly `/crisp-ux-laws`) it grounds a design argument in cognitive laws (Fitts, Hick, Miller, Jakob, and more) with the specific violation and fix. |
+| `/crisp-audit`    | Full CRISP evaluation. Checks all five dimensions, scores the ones the target can show, rates violations P0–P3, and benchmarks against Stripe, Linear, Notion, Asana, and Slack. With `--plans` (formerly `/crisp-improve-ui`) it is an evidence-locked improvement audit. Read-only on product source: traces the rendered path, keeps only findings that pass a three-proof gate (contract, runtime, correction), tags each with a CRISP dimension and P0–P3 severity, then writes self-contained execution plans to `design-plans/`. Improves a surface without replacing its identity. With `--laws` (formerly `/crisp-ux-laws`) it grounds a design argument in cognitive laws (Fitts, Hick, Miller, Jakob, and more) with the specific violation and fix. With `--calibrate` it records your own scored screens and corrections in `.crisp/judgement/`, then tests how often the audit agrees with you. |
 | `/feature-design` | Designs a new feature from scratch using CRISP principles - user flows, component decisions, compliance checks, and open questions.                       |
 | `/handoff`        | Converts a reviewed design into a developer-ready spec - states, tokens, interactions, edge cases, accessibility, and exact copy.                         |
 
@@ -205,6 +205,7 @@ are grounded in your specific context, not generic advice.
 /crisp-teach       ->  writes .crisp.md (run once)
 /crisp-review      ->  quick scan, grade A–F + top 3 issues
 /crisp-audit       ->  full scored evaluation across all 5 dimensions
+/crisp-audit --calibrate  ->  teach it your design calls, then test how often it agrees (optional)
 /crisp-stress      ->  worst-case data stress test (optional pass)
 /crisp-tune        ->  bolder, quieter, or simpler (optional pass)
 /crisp-design-eng  ->  motion, micro-interaction + craft polish (optional pass)

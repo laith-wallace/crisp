@@ -13,6 +13,17 @@ Severity language matches the CRISP framework: P0 (breaking) / P1 (significant) 
 
 ## [Unreleased]
 
+### Next - /crisp-audit 2.1.0, /crisp-review 1.5.0: judgement layer
+The audit already had countable scores and an evidence gate. This adds the parts that decide what a finding is worth, and a way to test that against a person.
+- **P1** New shared block `judgement.md` in both skills: frame the task (who, how often, what a mistake costs) before rating, read the team's judged examples, then challenge every P0 and P1 once before scoring. A downgrade needs evidence. Frequency and cost never lower a blocker, a data or money loss, or an accessibility failure.
+- **P1** `/crisp-audit` marks a dimension `Not tested` when the target cannot show it (speed and hover in a still image). The total then covers tested dimensions only and the grade is the P0/P1 count grade, marked provisional. The shared grade scale is unchanged, and fully tested targets score as before. History writes `n/t` for an untested dimension.
+- **New** `/crisp-audit --calibrate` (`references/calibrate-mode.md`) records the user's scored screens, corrections and real outcomes in `.crisp/judgement/`, and measures agreement on held-out screens and spread over repeat runs. It ships empty: no scores or rules are invented for the user. A rule needs two corrections with the same reason and the user's approval.
+- **P2** Permanent pattern ids on every fail indicator (`C-01` to `P-04`), so findings can be counted across audits and matched between runs.
+- **P2** Audit reports gain a task line, a challenge count, one named trade-off, a prediction with the check that would confirm it on each P0 and P1, and **Since Last Audit** (Fixed, Partly fixed, Open, Not re-tested) when an earlier snapshot exists.
+- **P2** Client reports get the challenge from a fresh sub-agent. Other runs do it inline, so a normal audit does not pay for a second context.
+- New graded case `audit-payment-approval` and triggering case `crisp-audit-calibrate`.
+- Not yet run against `evals/graded`: run `audit-bad-dashboard`, `decisions-suppression`, `review-bad-dashboard` and `audit-payment-approval` before merging.
+
 ### Next - /crisp-agents-md 1.0.2: discovery and Verify fixes
 - **P1** Discovery finds skills installed through a Claude Code plugin, so a plugin-only install no longer reports real commands as phantoms. It skips plugins that are switched off or belong to another project, and carries on with a note when the plugin registry is missing or broken.
 - **P1** The phantom check reads commands with flags (`/crisp-ghost --runtime` used to pass) and accepts the plugin prefix (`/crisp:crisp-loop`).

@@ -15,6 +15,7 @@ Edit the block here, never inside a skill. `npm run sync` rewrites every marked 
 | `severity.md` | /crisp-audit, /crisp-review, /crisp-stress |
 | `grade-scale.md` | /crisp-audit, /crisp-review |
 | `slop-tells.md` | /crisp-audit, /crisp-review, /crisp-redesign, /crisp-funnel, /crisp-tune, /crisp-variants (/crisp-audit's plans mode uses the audit's copy) |
+| `judgement.md` | /crisp-audit, /crisp-review |
 | `evidence-gate.md` | /crisp-audit, /crisp-review, /crisp-a11y, /crisp-ai |
 | `decisions.md` | /crisp-audit, /crisp-review, /crisp-a11y, /crisp-ai (/crisp-audit's plans mode uses the audit's copy) |
 | `history.md` | /crisp-audit, /crisp-review, /crisp-loop, /crisp-proof, /crisp-tune, /crisp-variants, /crisp-3d, /crisp-awwwards |
