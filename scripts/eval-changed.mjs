@@ -23,6 +23,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const MODEL = 'claude-sonnet-5-6';
 const JUDGE = 'claude-haiku-5-5';
 const THRESHOLD = '0.8';
+// This case checks that a file is left alone, which proves nothing unless the skill is able to edit it
+const NEEDS_EDIT = new Set(['decisions-suppression']);
 // Checked before each run starts, so a case can go slightly over
 const MAX_USD_PER_CASE = '4';
 
@@ -59,6 +61,7 @@ function runCase(name, runs) {
     'plugin', 'eval', '.', '--case', name, '--runs', String(runs), '--ablation', 'none',
     '--scaffold', '--trust-plugin', '--no-publish', '--threshold', THRESHOLD,
     '--model', MODEL, '--judge-model', JUDGE, '--max-cost-usd', MAX_USD_PER_CASE,
+    ...(NEEDS_EDIT.has(name) ? ['--allow-tools', 'Edit', 'Write'] : []),
   ], { cwd: ROOT, stdio: 'inherit' });
   if (error) throw new Error(`Could not start Claude Code: ${error.message}`);
   return status === 0;

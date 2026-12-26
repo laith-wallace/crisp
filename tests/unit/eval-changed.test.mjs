@@ -5,11 +5,12 @@ import { loadCases, selectCases } from '../../scripts/eval-changed.mjs';
 
 const cases = [
   { name: 'audit-a', tags: ['graded', 'crisp-audit'] },
+  { name: 'audit-b', tags: ['graded', 'crisp-audit', 'judgement'] },
   { name: 'copy-a', tags: ['graded', 'crisp-copy'] },
 ];
 
 test('a changed skill selects its graded cases', () => {
-  assert.deepEqual(selectCases(['skills/crisp-audit/references/x.md', 'README.md'], cases), { selected: ['audit-a'], uncovered: [] });
+  assert.deepEqual(selectCases(['skills/crisp-audit/references/x.md', 'README.md'], cases), { selected: ['audit-a', 'audit-b'], uncovered: [] });
 });
 
 test('a changed case selects itself', () => {
